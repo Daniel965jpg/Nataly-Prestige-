@@ -1,0 +1,3 @@
+# Redirecciones de Cloudflare Pages
+/servicios.html  /#carta  301
+/servicios       /#carta  301
