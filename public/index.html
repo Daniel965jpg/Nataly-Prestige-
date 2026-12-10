@@ -364,17 +364,22 @@
             <span class="rating__meta">· <span data-cfg="confianza.numResenas">95</span> reseñas (publicadas en Google · a <span data-cfg="confianza.fecha">10 de diciembre de 2026</span>)</span>
           </p>
         </header>
-        <div class="reviews reveal" data-carousel hidden>
-          <ul class="reviews__track" data-reviews tabindex="0" aria-label="Reseñas de clientas en Google"></ul>
-          <div class="reviews__nav">
-            <button type="button" data-dir="-1" aria-label="Reseñas anteriores"><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-arrow"></use></svg></button>
-            <button type="button" data-dir="1" aria-label="Más reseñas"><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-arrow"></use></svg></button>
+        <!-- Carrusel: script.js crea una tarjeta por reseña y un punto por posición.
+             Deslizar (scroll-snap), botones, puntos y flechas del teclado con el foco en las tarjetas. -->
+        <div class="reviews reveal" data-carousel role="region" aria-roledescription="carrusel" aria-label="Reseñas de clientas en Google" hidden>
+          <ul class="reviews__track" data-reviews tabindex="0" aria-label="Reseñas. Usa las flechas izquierda y derecha para moverte."></ul>
+          <div class="reviews__controls">
+            <div class="reviews__dots" data-dots role="group" aria-label="Elegir reseña"></div>
+            <div class="reviews__nav">
+              <button type="button" data-dir="-1" aria-label="Reseña anterior"><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-arrow"></use></svg></button>
+              <button type="button" data-dir="1" aria-label="Reseña siguiente"><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-arrow"></use></svg></button>
+            </div>
           </div>
         </div>
-        <p class="reviews__source reveal">Reseñas publicadas en Google por clientas del centro de Bellvitge y copiadas tal cual. Puedes leerlas todas en nuestra ficha.</p>
-        <a class="link-arrow mt-m" href="https://g.page/r/CSb-3YBS3acOEBM/review" data-cfg-href="redes.resenasGoogle" target="_blank" rel="noopener">Ver todas en Google
-          <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-arrow"></use></svg>
-        </a>
+        <div class="reviews__foot reveal">
+          <p class="reviews__source">Reseñas publicadas en Google por clientas del centro de Bellvitge y copiadas tal cual. Puedes leerlas todas en nuestra ficha.</p>
+          <a class="btn btn--outline" href="https://g.page/r/CSb-3YBS3acOEBM/review" data-cfg-href="redes.resenasGoogle" target="_blank" rel="noopener">Ver todas en Google</a>
+        </div>
       </div>
     </section>
 

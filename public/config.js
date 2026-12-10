@@ -20,9 +20,7 @@
 
    PENDIENTE DE RELLENAR CON LA PROPIETARIA
    ---------------------------------------------------------------------
-   [ ] resenas.lista .......... las 6 reseñas LITERALES de Google (texto exacto, nombre con inicial,
-                                tratamiento y mes). Mientras esté vacía, el carrusel no se muestra
-                                (sí la nota y el enlace a la ficha).
+   [x] resenas.lista .......... 6 reseñas LITERALES de Google cargadas el 10/12/2026.
    [ ] reservas.tipos.* ....... (opcional) evento concreto por tratamiento: URL completa
                                 o solo el slug ("hifu" → https://cal.com/natalyprestige/hifu).
    [ ] duraciones.* ........... minutos de HIFU, limpieza y micropigmentación.
@@ -211,13 +209,15 @@ window.NP_CONFIG = {
      ninguna, el carrusel no se muestra (la nota y el enlace a Google sí).
      tratamiento y mes son opcionales ("" = no se muestran). */
   resenas: {
+    /* Copiadas el 10/12/2026 de la ficha de Google de Bellvitge, con sus erratas originales.
+       "\n" = salto de línea tal y como lo escribió la clienta. */
     lista: [
-      { texto: "[PEGAR TEXTO LITERAL DE GOOGLE]", nombre: "Laura L.",     tratamiento: "", mes: "" },
-      { texto: "[PEGAR TEXTO LITERAL DE GOOGLE]", nombre: "Santi R.",     tratamiento: "", mes: "" },
-      { texto: "[PEGAR TEXTO LITERAL DE GOOGLE]", nombre: "Silvia G.",    tratamiento: "", mes: "" },
-      { texto: "[PEGAR TEXTO LITERAL DE GOOGLE]", nombre: "Kathy U.",     tratamiento: "", mes: "" },
-      { texto: "[PEGAR TEXTO LITERAL DE GOOGLE]", nombre: "Núria A.",     tratamiento: "", mes: "" },
-      { texto: "[PEGAR TEXTO LITERAL DE GOOGLE]", nombre: "Esperanza D.", tratamiento: "", mes: "" }
+      { texto: "He ido hoy ha hacerme HIFU facial, Nataliya es muy profesional y agradable, me ha hecho el tratamiento y al salir ya noto los primeros efectos del tratamiento, la recomiendo, repetiré seguro.", nombre: "Laura L.", tratamiento: "", mes: "" },
+      { texto: "Limpieza facial profunda y trato de 10 por parte de Natalia, repetiré y recomendable.\nGracias Natalia 🙏🏼✨", nombre: "Santi R.", tratamiento: "", mes: "" },
+      { texto: "Ha sido mi primera visita al centro, he ido hacerme HIFU facial, me ha encantado tanto el tratamiento como la atención recibida.\nYa tenéis una clienta más!!!", nombre: "Silvia G.", tratamiento: "", mes: "" },
+      { texto: "Desde que solicite la cita me atendieron de manera personalizada y rápida, el lugar con muy buen ambiente la señorita que me hizo el tratamiento de hifu muy amable me hizo limpieza previa. Regresare seguro", nombre: "Kathy U.", tratamiento: "", mes: "" },
+      { texto: "He hecho una sesiin de HIFU en el local de Bellvitge y la atención ha sido genial. Ya he pedido cita para una proxima vez. 100% recomendable.", nombre: "Núria A.", tratamiento: "", mes: "" },
+      { texto: "Limpieza facial perfecta con gran profesionalidad , la experiencia ha sido todo un placer.", nombre: "Esperanza D.", tratamiento: "", mes: "" }
     ]
   },
 

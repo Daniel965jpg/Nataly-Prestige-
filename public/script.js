@@ -125,42 +125,152 @@
   });
 
   /* Carrusel de reseñas: se construye con resenas.lista (textos literales de Google).
-     Lista vacía = el carrusel queda oculto. Deslizar con el dedo (scroll-snap) y flechas en escritorio;
-     sin pase automático. */
+     Lista vacía = el carrusel queda oculto. Sin pase automático.
+     · Deslizar con el dedo o el trackpad (scroll-snap nativo).
+     · Anterior / Siguiente avanzan una tarjeta y se desactivan en los extremos.
+     · Un punto por posición alcanzable (6 en móvil, 5 con 2 tarjetas, 4 con 3 tarjetas).
+     · Flechas, Inicio y Fin con el foco en la pista. */
   var track = document.querySelector("[data-reviews]");
   var reviews = (C.resenas && C.resenas.lista) || [];
+  var SPRITE = "./assets/icons/sprite.svg";
+  var svgIcon = function (id) {
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("class", "icon");
+    svg.setAttribute("aria-hidden", "true");
+    var use = document.createElementNS(ns, "use");
+    use.setAttribute("href", SPRITE + "#" + id);
+    svg.appendChild(use);
+    return svg;
+  };
+  var el = function (tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  };
+
   if (track && reviews.length) {
-    reviews.forEach(function (r) {
-      if (!r || !r.texto || /^\s*\[PEGAR/i.test(r.texto)) return;   // nunca publicar placeholders
-      var li = document.createElement("li");
-      li.className = "review";
-      var stars = document.createElement("p");
-      stars.className = "review__stars";
-      stars.setAttribute("aria-label", "5 estrellas");
-      stars.textContent = "★★★★★";
-      var q = document.createElement("blockquote");
-      q.className = "review__text";
-      q.textContent = "«" + r.texto + "»";
-      var who = document.createElement("p");
-      who.className = "review__who";
-      who.textContent = [r.nombre, r.tratamiento, r.mes].filter(Boolean).join(" · ");
+    var valid = reviews.filter(function (r) {
+      return r && r.texto && !/^\s*\[PEGAR/i.test(r.texto);          // nunca publicar placeholders
+    });
+    valid.forEach(function (r, i) {
+      var li = el("li", "review");
+      li.setAttribute("role", "group");
+      li.setAttribute("aria-roledescription", "reseña");
+      li.setAttribute("aria-label", (i + 1) + " de " + valid.length);
+
+      var stars = el("p", "review__stars");
+      stars.setAttribute("role", "img");
+      stars.setAttribute("aria-label", "5 de 5 estrellas");
+      for (var s = 0; s < 5; s++) stars.appendChild(svgIcon("i-star-fill"));
+
+      var q = el("blockquote", "review__text", "«" + String(r.texto).trim() + "»");
+
+      var who = el("p", "review__who");
+      var nombre = String(r.nombre || "").trim();
+      var initial = el("span", "review__initial", nombre.charAt(0).toUpperCase());
+      initial.setAttribute("aria-hidden", "true");
+      var meta = el("span");
+      meta.appendChild(el("span", "review__name", nombre));
+      meta.appendChild(el("span", "review__src",
+        ["Publicada en Google", r.tratamiento, r.mes].filter(Boolean).join(" · ")));
+      who.appendChild(initial);
+      who.appendChild(meta);
+
       li.appendChild(stars);
       li.appendChild(q);
       li.appendChild(who);
       track.appendChild(li);
     });
+
     var carousel = track.closest("[data-carousel]");
     if (carousel && track.children.length) {
       carousel.hidden = false;
-      $$("[data-dir]", carousel).forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var step = track.clientWidth * 0.9 * Number(btn.getAttribute("data-dir"));
-          track.scrollBy({ left: step, behavior: reduceMotion() ? "auto" : "smooth" });
-        });
-      });
+      initCarousel(carousel, track);
     }
   }
+
   function reduceMotion() { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+
+  function initCarousel(carousel, track) {
+    var slides = Array.prototype.slice.call(track.children);
+    var dotsBox = carousel.querySelector("[data-dots]");
+    var prev = carousel.querySelector('[data-dir="-1"]');
+    var next = carousel.querySelector('[data-dir="1"]');
+    var positions = 1;   // posiciones alcanzables con el ancho actual
+    var current = -1;
+    var dots = [];
+
+    var maxScroll = function () { return Math.max(0, track.scrollWidth - track.clientWidth); };
+    var step = function () {
+      return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth;
+    };
+    var offsetOf = function (i) {
+      return Math.min(maxScroll(), slides[Math.max(0, i)].offsetLeft - slides[0].offsetLeft);
+    };
+
+    function buildDots() {
+      var perView = Math.max(1, Math.round(track.clientWidth / step()));
+      var n = maxScroll() <= 1 ? 1 : Math.max(1, slides.length - perView + 1);
+      if (n === positions && dots.length) return;
+      positions = n;
+      dotsBox.textContent = "";
+      dots = [];
+      for (var i = 0; i < n; i++) {
+        var b = el("button");
+        b.type = "button";
+        b.setAttribute("aria-label", n === slides.length
+          ? "Ver reseña " + (i + 1) + " de " + slides.length
+          : "Ver reseñas desde la " + (i + 1));
+        b.addEventListener("click", goTo.bind(null, i));
+        dotsBox.appendChild(b);
+        dots.push(b);
+      }
+      dotsBox.hidden = n < 2;
+      current = -1;
+      sync();
+    }
+
+    function indexFromScroll() {
+      var x = track.scrollLeft;
+      if (x >= maxScroll() - 2) return positions - 1;   // al final siempre se marca el último punto
+      return Math.min(positions - 1, Math.max(0, Math.round(x / step())));
+    }
+
+    function sync() {
+      var i = indexFromScroll();
+      if (i === current) return;
+      current = i;
+      dots.forEach(function (d, k) {
+        if (k === i) d.setAttribute("aria-current", "true");
+        else d.removeAttribute("aria-current");
+      });
+      slides.forEach(function (s, k) { s.classList.toggle("is-current", k === i); });
+      if (prev) prev.disabled = i <= 0;
+      if (next) next.disabled = i >= positions - 1;
+    }
+
+    function goTo(i) {
+      i = Math.max(0, Math.min(positions - 1, i));
+      track.scrollTo({ left: i === positions - 1 ? maxScroll() : offsetOf(i), behavior: reduceMotion() ? "auto" : "smooth" });
+    }
+
+    if (prev) prev.addEventListener("click", function () { goTo(current - 1); });
+    if (next) next.addEventListener("click", function () { goTo(current + 1); });
+
+    track.addEventListener("keydown", function (e) {
+      var map = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: positions - 1 };
+      if (!(e.key in map)) return;
+      e.preventDefault();
+      goTo(map[e.key]);
+    });
+
+    track.addEventListener("scroll", sync, { passive: true });
+    if ("onscrollend" in window) track.addEventListener("scrollend", sync);
+    window.addEventListener("resize", buildDots, { passive: true });
+    buildDots();
+  }
 
   /* ---------- 2. Menú móvil ---------- */
   var header = document.querySelector(".site-header");
