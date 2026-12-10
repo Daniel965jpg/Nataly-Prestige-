@@ -9,16 +9,17 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#fffdf8">
 
-  <!-- Open Graph / redes. TODO OG: cuando exista una foto REAL del local, añadir
-       <meta property="og:image" content="https://natalyprestige.com/assets/img/og/og-cover.jpg"> (+ width/height)
-       y cambiar twitter:card a "summary_large_image" (ver assets/img/og/README.md). Nunca fotos de stock. -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="Nataly Prestige">
   <meta property="og:title" content="Nataly Prestige · Centro de estética avanzada en Bellvitge">
   <meta property="og:description" content="HIFU facial, limpieza facial profunda en 8 pasos y micropigmentación con valoración previa. Bonos 5+1 y tarjeta regalo. Metro L1 Bellvitge.">
   <meta property="og:url" content="https://natalyprestige.com/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://natalyprestige.com/assets/img/og/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cabina de Nataly Prestige en Bellvitge, L'Hospitalet">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/playfair-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -51,9 +52,16 @@
         "parentOrganization": { "@id": "https://natalyprestige.com/#org" },
         "url": "https://natalyprestige.com/",
         "logo": "https://natalyprestige.com/favicon.svg",
+        "image": "https://natalyprestige.com/assets/img/local/fachada-ermita-bellvitge.webp",
         "telephone": "+34640642555",
         "email": "info@natalyprestige.com",
         "priceRange": "€€",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "bestRating": "5",
+          "reviewCount": "95"
+        },
         "currenciesAccepted": "EUR",
         "paymentAccepted": "Efectivo, tarjeta, Bizum",
         "address": {
@@ -76,6 +84,12 @@
             "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
             "opens": "10:00",
             "closes": "20:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "10:00",
+            "closes": "14:00"
           }
         ],
         "hasMap": "https://www.google.com/maps/place/Nataly+Prestige+Bellvitge/@41.3478632,2.1060124,17z/data=!3m1!4b1!4m6!3m5!1s0x12a499f0b7741961:0xea7dd5280ddfe26!8m2!3d41.3478632!4d2.1085873",
@@ -96,8 +110,9 @@
             { "@type": "Offer", "price": "175", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Bono 5+1 radiofrecuencia facial" } },
             { "@type": "Offer", "price": "150", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Bono 5+1 presoterapia" } },
             { "@type": "Offer", "price": "375", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Bono 5+1 tratamiento antiacné" } },
-            { "@type": "Offer", "price": "45", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Eliminación con láser" } },
-            { "@type": "Offer", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "30", "priceCurrency": "EUR" }, "itemOffered": { "@type": "Service", "name": "Fotodepilación" } }
+            { "@type": "Offer", "price": "35", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Radiofrecuencia facial" } },
+            { "@type": "Offer", "price": "75", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Tratamiento antiacné" } },
+            { "@type": "Offer", "price": "30", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Presoterapia" } }
           ]
         }
       },
@@ -105,7 +120,7 @@
         "@type": "BeautySalon",
         "@id": "https://natalyprestige.com/#lescorts",
         "name": "Nataly Prestige Les Corts",
-        "description": "Local secundario de Nataly Prestige. Centro principal en Bellvitge. En Les Corts, solo con cita previa por WhatsApp con 24 h de antelación.",
+        "description": "Local secundario de Nataly Prestige, solo con cita previa por WhatsApp y con 24 h de antelación. El centro principal está en Bellvitge (L'Hospitalet).",
         "parentOrganization": { "@id": "https://natalyprestige.com/#org" },
         "url": "https://natalyprestige.com/",
         "logo": "https://natalyprestige.com/favicon.svg",
@@ -147,7 +162,7 @@
         <li><a href="#carta">Carta</a></li>
         <li><a href="/nosotros">Nosotros</a></li>
         <li><a href="#donde">Contacto</a></li>
-        <li><a class="btn btn--primary" href="https://wa.me/34640642555" data-book="general" target="_blank" rel="noopener">Reservar cita</a></li>
+        <li><a class="btn btn--primary" href="https://cal.com/natalyprestige" data-book="general" target="_blank" rel="noopener">Reservar cita</a></li>
       </ul>
     </nav>
   </header>
@@ -164,10 +179,10 @@
             <span data-hero="2">en Bellvitge</span>
           </h1>
           <span class="hero__rule" data-hero="3" aria-hidden="true"></span>
-          <p class="hero__lead" data-hero="4">HIFU facial, limpieza poro a poro y micropigmentación con protocolo escrito, valoración previa y seguimiento a los siete días. Centro principal en Bellvitge. En Les Corts, con cita previa.</p>
+          <p class="hero__lead" data-hero="4">HIFU facial, limpieza poro a poro y micropigmentación con protocolo escrito, valoración previa y seguimiento a los siete días. Centro principal en Bellvitge. En Les Corts, solo con cita previa.</p>
           <p class="hero__anchor" data-hero="4">HIFU desde 100 € <span aria-hidden="true">·</span> Limpieza 60 € <span aria-hidden="true">·</span> Micropigmentación 250 €</p>
           <div class="btn-row" data-hero="5">
-            <a class="btn btn--primary" href="https://wa.me/34640642555" data-book="general" target="_blank" rel="noopener">
+            <a class="btn btn--primary" href="https://cal.com/natalyprestige" data-book="general" target="_blank" rel="noopener">
               <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-calendar"></use></svg>Reservar cita
             </a>
             <a class="btn btn--wa" href="https://wa.me/34640642555" data-wa="general" target="_blank" rel="noopener">
@@ -181,28 +196,28 @@
             </li>
             <li><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-route"></use></svg>Metro L1 Bellvitge</li>
           </ul>
-          <!-- BARRA DE CONFIANZA · Oculta hasta rellenar confianza.notaGoogle en config.js con la nota REAL
-               de la ficha de Google (nunca inventada ni redondeada). numResenas es opcional. -->
-          <ul class="hero__trust" data-hero="6" data-cfg-wrap data-cfg-show hidden>
-            <li><span data-cfg="confianza.notaGoogle"></span>/5 en Google<span data-cfg-wrap data-cfg-show hidden> (<span data-cfg="confianza.numResenas"></span> reseñas)</span></li>
+          <!-- BARRA DE CONFIANZA · Nota REAL de la ficha de Google de Bellvitge (confianza.* en config.js),
+               sin redondear. Si cambia, actualizar también aggregateRating en el JSON-LD. -->
+          <ul class="hero__trust" data-hero="6" data-cfg-wrap>
+            <li><a class="u-line" href="#opiniones"><span data-cfg="confianza.notaGoogle">4,9</span> ★ · <span data-cfg="confianza.numResenas">95</span> reseñas en Google</a></li>
             <li>Precios publicados</li>
             <li>Valoración previa</li>
             <li>Seguimiento a los 7 días</li>
           </ul>
         </div>
 
-        <!-- MARCO DEL HERO · Para poner una foto o un vídeo real del local, pégalo DENTRO de .hero__media
-             (sustituye el monograma y el pie). Sin capas oscuras encima. Ejemplos:
-             <img src="./assets/img/hero/hero-bellvitge.webp" width="840" height="1050" fetchpriority="high" decoding="async"
-                  alt="Cabina de tratamiento facial de Nataly Prestige en Bellvitge, L'Hospitalet">
+        <!-- MARCO DEL HERO · Foto real: assets/img/hero/hero-bellvitge.webp (840×1050). Si el archivo aún no está,
+             script.js quita la imagen y se ve el monograma. Sin capas oscuras encima. Para un vídeo en bucle:
              <video autoplay muted loop playsinline preload="metadata" poster="./assets/img/hero/hero-bellvitge.webp"
                     width="840" height="1050" aria-hidden="true"><source src="./assets/video/hero-loop.mp4" type="video/mp4"></video> -->
-        <div class="hero__frame" data-hero="2" aria-hidden="true">
+        <div class="hero__frame" data-hero="2">
           <div class="hero__media">
+            <img class="media-photo" src="./assets/img/hero/hero-bellvitge.webp" width="840" height="1050" fetchpriority="high" decoding="async"
+                 alt="Cabina de tratamiento facial de Nataly Prestige en Bellvitge, L'Hospitalet">
             <span class="hero__mono" translate="no">NP</span>
             <span class="hero__caption">Bellvitge, L'Hospitalet</span>
           </div>
-          <svg class="hero__seal" viewBox="0 0 140 140" width="128" height="128" focusable="false">
+          <svg class="hero__seal" viewBox="0 0 140 140" width="128" height="128" focusable="false" aria-hidden="true">
             <defs><path id="seal-path" d="M70 70m-51 0a51 51 0 1 1 102 0a51 51 0 1 1-102 0"/></defs>
             <circle class="seal-bg" cx="70" cy="70" r="68"/>
             <circle class="seal-ring" cx="70" cy="70" r="62"/>
@@ -230,10 +245,10 @@
           <article class="row reveal" id="hifu" aria-labelledby="hifu-title">
             <div>
               <h3 id="hifu-title"><a href="/hifu">HIFU facial</a></h3>
-              <p class="row__sub">Firmeza de óvalo, papada y cuello, sin agujas</p>
+              <p class="row__sub">HIFU facial completo, con limpieza, mascarilla y LED</p>
             </div>
             <div class="row__body">
-              <p>Ultrasonido focalizado para trabajar la firmeza del rostro y el cuello. Pensado para cuando notas la piel menos tensa y no quieres pasar por quirófano.</p>
+              <p>Ultrasonido focalizado para trabajar la firmeza del óvalo, la papada y el cuello, sin agujas. Se nota calor o una molestia leve; paramos cuando lo necesites.</p>
               <p class="treatment__meta" data-cfg-wrap>
                 <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-clock"></use></svg>
                 <span data-cfg="duraciones.hifu"></span>
@@ -255,7 +270,7 @@
                 <div><dt>solo rostro</dt><dd>100 €</dd></div>
               </dl>
               <div class="row__actions">
-                <a class="btn btn--primary" href="https://wa.me/34640642555" data-book="hifu" target="_blank" rel="noopener">Reservar HIFU</a>
+                <a class="btn btn--primary" href="https://cal.com/natalyprestige" data-book="hifu" target="_blank" rel="noopener">Reservar HIFU</a>
                 <a class="row__link u-line" href="/hifu">Todo sobre el HIFU</a>
               </div>
             </div>
@@ -268,7 +283,7 @@
               <p class="row__sub">Extracción manual, hecha con calma</p>
             </div>
             <div class="row__body">
-              <p>La limpieza de siempre, sin prisas: espátula ultrasónica, extracción poro a poro y aparatología para cerrar, calmar e hidratar la piel.</p>
+              <p>La limpieza de siempre, en 8 pasos y sin prisas: exfoliación, espátula ultrasónica, extracción poro a poro, alta frecuencia, ampolla con radiofrecuencia, mascarilla y fototerapia.</p>
               <p class="treatment__meta" data-cfg-wrap>
                 <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-clock"></use></svg>
                 <span data-cfg="duraciones.limpieza"></span>
@@ -276,7 +291,7 @@
               <details class="more">
                 <summary>Ver los 8 pasos del protocolo <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
                 <ol class="protocol">
-                  <li>Preparación</li>
+                  <li>Preparación de la piel</li>
                   <li>Exfoliación con partículas</li>
                   <li>Espátula ultrasónica</li>
                   <li>Extracción poro a poro</li>
@@ -291,8 +306,9 @@
               <dl class="prices">
                 <div><dt>sesión completa</dt><dd>60 €</dd></div>
               </dl>
+              <p class="first-visit">54 € en tu primera visita (10 %, no acumulable)</p>
               <div class="row__actions">
-                <a class="btn btn--primary" href="https://wa.me/34640642555" data-book="limpieza" target="_blank" rel="noopener">Reservar limpieza</a>
+                <a class="btn btn--primary" href="https://cal.com/natalyprestige" data-book="limpieza" target="_blank" rel="noopener">Reservar limpieza</a>
                 <a class="row__link u-line" href="/limpieza-facial">Todo sobre la limpieza</a>
               </div>
             </div>
@@ -305,7 +321,7 @@
               <p class="row__sub">Cejas, labios y eyeliner con diseño previo</p>
             </div>
             <div class="row__body">
-              <p>Siempre empezamos con una valoración previa<span data-cfg-wrap data-cfg-show hidden> (<span data-cfg="valoracion.micropigmentacion"></span>)</span>: estudiamos tu piel, dibujamos la forma contigo y firmas el consentimiento antes de empezar.</p>
+              <p>Siempre empezamos con una valoración previa<span data-cfg-wrap data-cfg-show hidden> <span data-cfg="valoracion.micropigmentacion"></span></span> de 20 minutos: estudiamos tu piel, dibujamos la forma contigo y firmas el consentimiento antes de empezar.</p>
               <details class="more">
                 <summary>Ver todos los precios <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
                 <ul class="price-rows">
@@ -316,7 +332,7 @@
                   <li><span>Línea entre pestañas</span><span>120 €</span></li>
                   <li><span>Retoque</span><span>70 €</span></li>
                 </ul>
-                <p class="note">Valoración previa incluida antes de cualquier trabajo.</p>
+                <p class="note">Siempre con valoración previa gratuita de 20 minutos.</p>
               </details>
             </div>
             <div class="row__aside">
@@ -325,7 +341,7 @@
                 <div><dt>línea entre pestañas</dt><dd>120 €</dd></div>
               </dl>
               <div class="row__actions">
-                <a class="btn btn--primary" href="https://wa.me/34640642555" data-book="micro" target="_blank" rel="noopener">Pedir valoración</a>
+                <a class="btn btn--primary" href="https://cal.com/natalyprestige" data-book="micro" target="_blank" rel="noopener">Pedir valoración</a>
                 <a class="row__link u-line" href="/micropigmentacion">Todo sobre la micropigmentación</a>
               </div>
             </div>
@@ -334,8 +350,36 @@
       </div>
     </section>
 
+    <!-- ================= OPINIONES =================
+         Nota y número reales de la ficha de Google de Bellvitge (confianza.* en config.js).
+         El carrusel se construye con resenas.lista de config.js: SOLO textos literales de Google.
+         Nunca llamarlas "verificadas" ni redondear la nota. -->
+    <section class="section section--cream" id="opiniones" aria-labelledby="opiniones-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Opiniones en Google</p>
+          <h2 id="opiniones-title">Lo que dicen <em>nuestras clientas</em></h2>
+          <p class="rating">
+            <span class="rating__score"><span data-cfg="confianza.notaGoogle">4,9</span> <span class="rating__star" aria-hidden="true">★</span></span>
+            <span class="rating__meta">· <span data-cfg="confianza.numResenas">95</span> reseñas (publicadas en Google · a <span data-cfg="confianza.fecha">10 de diciembre de 2026</span>)</span>
+          </p>
+        </header>
+        <div class="reviews reveal" data-carousel hidden>
+          <ul class="reviews__track" data-reviews tabindex="0" aria-label="Reseñas de clientas en Google"></ul>
+          <div class="reviews__nav">
+            <button type="button" data-dir="-1" aria-label="Reseñas anteriores"><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-arrow"></use></svg></button>
+            <button type="button" data-dir="1" aria-label="Más reseñas"><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-arrow"></use></svg></button>
+          </div>
+        </div>
+        <p class="reviews__source reveal">Reseñas publicadas en Google por clientas del centro de Bellvitge y copiadas tal cual. Puedes leerlas todas en nuestra ficha.</p>
+        <a class="link-arrow mt-m" href="https://g.page/r/CSb-3YBS3acOEBM/review" data-cfg-href="redes.resenasGoogle" target="_blank" rel="noopener">Ver todas en Google
+          <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-arrow"></use></svg>
+        </a>
+      </div>
+    </section>
+
     <!-- ================= CÓMO TRABAJAMOS ================= -->
-    <section class="section section--cream" id="como-trabajamos" aria-labelledby="como-title">
+    <section class="section" id="como-trabajamos" aria-labelledby="como-title">
       <div class="container">
         <header class="section__head reveal">
           <p class="eyebrow">Cómo trabajamos</p>
@@ -359,17 +403,16 @@
     </section>
 
     <!-- ================= QUIÉN TE ATIENDE =================
-         Foto: sube assets/img/local/nataly-bellvitge.webp (1200×1500, real, sin filtros) y sustituye
-         el monograma y el pie de .person__media por:
-         <img src="./assets/img/local/nataly-bellvitge.webp" width="1200" height="1500" loading="lazy" decoding="async"
-              alt="Nataliya Perliy, especialista en estética avanzada, en Nataly Prestige Bellvitge (L'Hospitalet)">
+         Foto: assets/img/local/nataly-bellvitge.webp (1200×1500, real, sin filtros). Si aún no está, se ve el monograma.
          Experiencia y formación se rellenan en config.js (equipo.*): mientras estén vacías no se muestran. -->
     <section class="section" id="quien" aria-labelledby="quien-title">
       <div class="container person">
         <div class="person__frame reveal">
           <div class="hero__media person__media">
-            <span class="hero__mono" translate="no">NP</span>
-            <span class="hero__caption">Nataliya, en Bellvitge</span>
+            <img class="media-photo" src="./assets/img/local/nataly-bellvitge.webp" width="1200" height="1500" loading="lazy" decoding="async"
+                 alt="Nataliya Perliy, especialista en estética avanzada, en Nataly Prestige Bellvitge (L'Hospitalet)">
+            <span class="hero__mono" translate="no" aria-hidden="true">NP</span>
+            <span class="hero__caption" aria-hidden="true">Nataliya, en Bellvitge</span>
           </div>
         </div>
         <div class="reveal">
@@ -379,7 +422,7 @@
           <dl class="person__facts">
             <div data-cfg-wrap data-cfg-show hidden><dt>Experiencia</dt><dd data-cfg="equipo.experiencia"></dd></div>
             <div data-cfg-wrap data-cfg-show hidden><dt>Formación</dt><dd data-cfg="equipo.formacion"></dd></div>
-            <div><dt>Dónde</dt><dd>Centro principal en Bellvitge. En Les Corts, con cita previa.</dd></div>
+            <div><dt>Dónde</dt><dd>Centro principal en Bellvitge. En Les Corts, solo con cita previa.</dd></div>
           </dl>
           <a class="link-arrow mt-m" href="/nosotros">Conoce el centro
             <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-arrow"></use></svg>
@@ -438,11 +481,22 @@
             </tbody>
           </table>
           <div class="bonos-foot">
-            <p>Pago por adelantado. Consulta la validez y el uso en las <a href="/condiciones">condiciones de los bonos</a>.</p>
+            <p>Pago por adelantado. Válidos 12 meses. Los bonos no admiten descuentos adicionales. Consulta el uso en las <a href="/condiciones">condiciones de los bonos</a>.</p>
             <a class="btn btn--wa" href="https://wa.me/34640642555" data-wa="bono" target="_blank" rel="noopener">
               <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-whatsapp"></use></svg>Dudas sobre los bonos
             </a>
           </div>
+        </div>
+
+        <!-- DESCUENTOS · Regla de la carta oficial: uno por visita, no acumulables. -->
+        <div class="mt-m reveal" id="descuentos">
+          <h3 class="split__sub">Descuentos <em>(no acumulables)</em></h3>
+          <p class="note">Un solo descuento por visita. Ninguno se aplica sobre bonos 5+1, tarjetas regalo ni packs.</p>
+          <ul class="offers mt-s">
+            <li><strong>10 % en tu primera visita</strong><span>Comprobamos tu teléfono en el centro antes de aplicarlo. Por ejemplo, la limpieza facial te sale a 54 €.</span></li>
+            <li><strong>Trae a una amiga</strong><span>10 € para cada una, en servicios de 40 € o más.</span></li>
+            <li><strong>Un descuento por visita</strong><span>Si te corresponde más de uno, aplicamos el que más te convenga. Sin descuentos en bonos, tarjetas regalo ni packs.</span></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -460,6 +514,7 @@
             <li><span>Cualquier bono 5+1</span><span>desde 150 €</span></li>
             <li><span>Importe libre <small>tú eliges la cantidad</small></span><span>Libre</span></li>
           </ul>
+          <p class="note">Válida 12 meses. Digital por WhatsApp en el momento o impresa en el centro. Sin descuentos adicionales.</p>
           <ol class="gift__steps">
             <li><span><strong>Elige</strong> tratamiento, bono o importe</span></li>
             <li><span><strong>Paga por Bizum</strong> desde WhatsApp</span></li>
@@ -502,7 +557,7 @@
     <section class="section section--cream" id="plasmage" aria-labelledby="plasmage-title">
       <div class="container split">
         <header class="reveal">
-          <p class="eyebrow">Solo con valoración previa</p>
+          <p class="eyebrow">Valoración gratuita</p>
           <h2 id="plasmage-title">Plasmage, <em>solo después de verte</em></h2>
         </header>
         <div class="reveal">
@@ -512,9 +567,9 @@
             <li>Cicatrices</li>
             <li>Manchas</li>
           </ul>
-          <p class="lead">En una valoración presencial revisamos la zona, te contamos qué podemos hacer y qué no, y te damos un presupuesto cerrado. Si no eres candidata, te lo decimos.<span data-cfg-wrap data-cfg-show hidden> La valoración es <span data-cfg="valoracion.plasmage"></span>.</span></p>
+          <p class="lead">En una valoración presencial revisamos la zona, te contamos qué podemos hacer y qué no, y te damos un presupuesto cerrado. Si no eres candidata, te lo decimos.<span data-cfg-wrap data-cfg-show hidden> La valoración es <span data-cfg="valoracion.plasmage">gratuita</span>.</span></p>
           <div class="btn-row mt-m">
-            <a class="btn btn--primary" href="https://wa.me/34640642555" data-book="plasmage" target="_blank" rel="noopener">Pedir valoración</a>
+            <a class="btn btn--primary" href="https://cal.com/natalyprestige" data-book="plasmage" target="_blank" rel="noopener">Pedir valoración gratuita</a>
           </div>
         </div>
       </div>
@@ -530,7 +585,8 @@
         <header class="section__head reveal">
           <p class="eyebrow">Resultados reales</p>
           <h2 id="resultados-title">Clientas de <em>Nataly Prestige</em></h2>
-          <p>Fotos hechas en el centro, publicadas con el consentimiento de cada clienta. Los resultados varían según la piel.</p>
+          <p>Fotos hechas en el centro, publicadas con el consentimiento firmado de cada clienta.</p>
+          <p class="note">Los resultados varían según la piel.</p>
         </header>
         <div class="media-grid" data-stagger>
           <figure class="zoom reveal">
@@ -559,20 +615,6 @@
     </section>
     ================= FIN VÍDEOS ================= -->
 
-    <!-- ================= OPINIONES (DESACTIVADO) =================
-         Usar solo reseñas reales de Google copiadas con permiso y el enlace a la ficha.
-         Nunca inventar ni redondear la nota. Rellenar redes.resenasGoogle en config.js.
-    <section class="section section--cream" id="opiniones" aria-labelledby="opiniones-title">
-      <div class="container">
-        <header class="section__head reveal">
-          <p class="eyebrow">Opiniones</p>
-          <h2 id="opiniones-title">Lo que dicen <em>nuestras clientas</em></h2>
-        </header>
-        <blockquote class="about-quote reveal">«Texto literal de la reseña.» <footer class="note">Nombre, Google</footer></blockquote>
-        <a class="link-arrow mt-m" href="#" data-cfg-href="redes.resenasGoogle" target="_blank" rel="noopener">Ver todas en Google</a>
-      </div>
-    </section>
-    ================= FIN OPINIONES ================= -->
 
     <!-- ================= CARTA COMPLETA ================= -->
     <section class="section" id="carta" aria-labelledby="carta-title">
@@ -583,23 +625,19 @@
           <p>Precios con IVA incluido.</p>
         </header>
 
+        <!-- Carta oficial (base-conocimiento-nataly.md, 10/12/2026). Sin Dermapen, peelings, láser ni fotodepilación
+             hasta confirmar por escrito la cobertura de la póliza de responsabilidad civil. -->
         <div class="accordion reveal">
           <details name="carta" open>
-            <summary>Facial y aparatología <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
+            <summary>Facial <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
             <div class="accordion__body">
               <ul class="price-rows">
-                <li><span><a href="/hifu">HIFU facial con cuello</a></span><span>120 €</span></li>
+                <li><span><a href="/hifu">HIFU facial completo, rostro y cuello</a> <small>limpieza profunda, HIFU, mascarilla y fototerapia LED</small></span><span>120 €</span></li>
                 <li><span><a href="/hifu">HIFU facial sin cuello</a></span><span>100 €</span></li>
-                <li><span><a href="/limpieza-facial">Limpieza facial profunda poro a poro</a> <small>8 pasos</small></span><span>60 €</span></li>
-                <li><span>Tratamiento antiacné</span><span>75 €</span></li>
-                <li><span>Radiofrecuencia facial</span><span>35 €</span></li>
-                <!-- [CONFIRMAR] Precios de peelings según la carta cerrada; mientras tanto, "Consultar". -->
-                <li><span>Peeling químico</span><span>Consultar</span></li>
-                <li><span>Peeling de carbono</span><span>Consultar</span></li>
-                <!-- [CONFIRMAR] Activar cuando se confirme la cobertura de la póliza de responsabilidad civil:
-                <li><span>Dermapen</span><span>70 €</span></li>
-                -->
-                <li><span>Plasmage <small>párpados sin cirugía, cicatrices y manchas<span data-cfg-wrap data-cfg-show hidden> · valoración <span data-cfg="valoracion.plasmage"></span></span></small></span><span>Tras valoración</span></li>
+                <li><span><a href="/limpieza-facial">Limpieza facial profunda poro a poro</a> <small>8 pasos · 54 € en tu primera visita</small></span><span>60 €</span></li>
+                <li><span>Radiofrecuencia facial <small>bono 5+1: 175 €</small></span><span>35 €</span></li>
+                <li><span>Tratamiento antiacné <small>bono 5+1: 375 €</small></span><span>75 €</span></li>
+                <li><span>Plasmage <small>párpados sin cirugía, cicatrices y manchas</small></span><span>Valoración gratuita</span></li>
               </ul>
             </div>
           </details>
@@ -609,47 +647,22 @@
               <ul class="price-rows" aria-label="Micropigmentación">
                 <li><span>Cejas</span><span>250 €</span></li>
                 <li><span>Labios</span><span>250 €</span></li>
-                <!-- [CONFIRMAR] Precio de cada eyeliner por separado (hoy ambos 250 €). -->
                 <li><span>Eyeliner clásico</span><span>250 €</span></li>
                 <li><span>Eyeliner difuminado</span><span>250 €</span></li>
                 <li><span>Línea entre pestañas</span><span>120 €</span></li>
                 <li><span>Retoque</span><span>70 €</span></li>
               </ul>
-              <p class="note">Valoración previa incluida<span data-cfg-wrap data-cfg-show hidden> (<span data-cfg="valoracion.micropigmentacion"></span>)</span>. <a href="/micropigmentacion">Cómo trabajamos la micropigmentación</a></p>
-            </div>
-          </details>
-          <details name="carta">
-            <summary>Láser y fotodepilación <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
-            <div class="accordion__body">
-              <ul class="price-rows">
-                <li><span>Eliminación con láser</span><span>45 €</span></li>
-                <!-- [CONFIRMAR] Precio del rejuvenecimiento láser según la carta cerrada. -->
-                <li><span>Rejuvenecimiento láser</span><span>Consultar</span></li>
-                <li><span>Fotodepilación <small>precio según zona</small></span><span>desde 30 €</span></li>
-              </ul>
+              <p class="note">Siempre con valoración previa gratuita de 20 minutos. <a href="/micropigmentacion">Cómo trabajamos la micropigmentación</a></p>
             </div>
           </details>
           <details name="carta">
             <summary>Corporal <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
             <div class="accordion__body">
               <ul class="price-rows">
-                <li><span>Presoterapia</span><span>30 €</span></li>
-                <li><span>Bono 5+1 presoterapia</span><span>150 €</span></li>
-                <!-- [CONFIRMAR] Precios del masaje y nombre y precio de los dos tratamientos reductores de la carta cerrada.
-                     Rellenar y quitar el comentario de las dos filas de reductores:
-                <li><span>Reductor [nombre 1]</span><span>00 €</span></li>
-                <li><span>Reductor [nombre 2]</span><span>00 €</span></li>
-                -->
-                <li><span>Masaje descontracturante</span><span>Consultar</span></li>
-              </ul>
-            </div>
-          </details>
-          <details name="carta">
-            <summary>Manos <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
-            <div class="accordion__body">
-              <!-- [CONFIRMAR] Precio de la manicura rusa con la propietaria: rellenar precios.manicuraRusa en config.js -->
-              <ul class="price-rows">
-                <li><span><a href="/manicura-rusa">Manicura rusa</a> <small>en seco, con esmaltado semipermanente</small></span><span data-cfg="precios.manicuraRusa">Consultar</span></li>
+                <li><span>Masaje descontracturante <small>1 h</small></span><span>40 €</span></li>
+                <li><span>Masaje reductor con electroestimulación <small>1 h</small></span><span>40 €</span></li>
+                <li><span>Masaje reductor con presoterapia <small>1 h</small></span><span>40 €</span></li>
+                <li><span>Presoterapia <small>bono 5+1: 150 €</small></span><span>30 €</span></li>
               </ul>
             </div>
           </details>
@@ -658,20 +671,39 @@
             <div class="accordion__body">
               <ul class="price-rows">
                 <li><span>Lifting de pestañas</span><span>45 €</span></li>
-                <li><span>Extensiones de pestañas <small>según técnica</small></span><span>45 – 65 €</span></li>
+                <li><span>Extensiones 1D</span><span>45 €</span></li>
+                <li><span>Extensiones 2–3D</span><span>55 €</span></li>
+                <li><span>Extensiones 3–5D</span><span>65 €</span></li>
               </ul>
             </div>
           </details>
           <details name="carta">
-            <summary>Cejas y depilación con cera <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
+            <summary>Depilación con cera · mujer <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
             <div class="accordion__body">
-              <!-- [CONFIRMAR] Desglose por zona (cejas, cera de mujer y de hombre). Hoy solo consta el rango de 8 a 25 €. -->
               <ul class="price-rows">
-                <li><span>Diseño de cejas y depilación con cera <small>mujer y hombre · según zona</small></span><span>8 – 25 €</span></li>
+                <li><span>Cejas</span><span>10 €</span></li>
+                <li><span>Axilas</span><span>8 €</span></li>
+                <li><span>Ingles brasileñas</span><span>12 €</span></li>
+                <li><span>Piernas completas</span><span>15 €</span></li>
+                <li><span>Ingles completas</span><span>20 €</span></li>
+              </ul>
+            </div>
+          </details>
+          <details name="carta">
+            <summary>Depilación con cera · hombre <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
+            <div class="accordion__body">
+              <ul class="price-rows">
+                <li><span>Cejas</span><span>10 €</span></li>
+                <li><span>Pecho</span><span>10 €</span></li>
+                <li><span>Axilas</span><span>10 €</span></li>
+                <li><span>Piernas</span><span>20 €</span></li>
+                <li><span>Espalda</span><span>20 €</span></li>
+                <li><span>Pubis completo</span><span>25 €</span></li>
               </ul>
             </div>
           </details>
         </div>
+        <p class="note center">Descuentos no acumulables: uno por visita y ninguno sobre bonos, tarjetas regalo ni packs. <a href="#descuentos">Ver descuentos</a></p>
       </div>
     </section>
 
@@ -686,6 +718,10 @@
 
         <div class="locations">
           <article class="location reveal" aria-labelledby="loc-bellvitge">
+            <figure class="location__photo">
+              <img class="media-photo" src="./assets/img/local/fachada-ermita-bellvitge.webp" width="1200" height="900" loading="lazy" decoding="async"
+                   alt="Fachada de Nataly Prestige en C/ de l'Ermita de Bellvitge, 27, L'Hospitalet de Llobregat">
+            </figure>
             <span class="location__tag">Centro principal</span>
             <h3 id="loc-bellvitge">Bellvitge, L'Hospitalet</h3>
             <address>
@@ -699,7 +735,7 @@
               </div>
               <div>
                 <dt><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-clock"></use></svg>Horario</dt>
-                <dd><ul class="hours" data-horario="bellvitge"><li><span>Lunes a viernes</span><span>10:00 – 20:00</span></li></ul></dd>
+                <dd><ul class="hours" data-horario="bellvitge"><li><span>Lunes a viernes</span><span>10:00 – 20:00</span></li><li><span>Sábados</span><span>10:00 – 14:00</span></li></ul></dd>
               </div>
             </dl>
             <div class="btn-row">
@@ -714,7 +750,7 @@
           </article>
 
           <article class="location reveal" aria-labelledby="loc-lescorts" data-show="locales.lesCorts.activo">
-            <span class="location__tag">Local secundario · con cita previa</span>
+            <span class="location__tag">Local secundario · solo con cita previa</span>
             <h3 id="loc-lescorts">Les Corts, Barcelona</h3>
             <address>
               <span data-cfg="locales.lesCorts.calle">C/ de Berlín, 86</span><br>
@@ -731,7 +767,7 @@
               </div>
               <div data-cfg-wrap>
                 <dt><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-calendar"></use></svg>Reserva</dt>
-                <dd data-cfg="locales.lesCorts.cita">Solo con cita previa por WhatsApp, con 24 h de antelación. No disponible en la reserva online.</dd>
+                <dd data-cfg="locales.lesCorts.cita">Solo con cita previa, por WhatsApp y con 24 h de antelación. No disponible en la reserva online.</dd>
               </div>
             </dl>
             <div class="btn-row">
@@ -761,7 +797,7 @@
           </details>
           <details name="faq">
             <summary>¿Duele el HIFU? <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
-            <div class="accordion__body"><p>Se nota calor y alguna molestia puntual, sobre todo en zonas cercanas al hueso. Es tolerable, no usa agujas y paramos cuando lo necesites. Antes de la sesión revisamos contigo si hay alguna contraindicación.</p></div>
+            <div class="accordion__body"><p>Se nota calor o una molestia leve, sobre todo cerca del hueso; paramos cuando lo necesites. No usa agujas. Antes de la sesión revisamos contigo si hay alguna contraindicación.</p></div>
           </details>
           <details name="faq">
             <summary>¿Por qué la micropigmentación lleva valoración previa? <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
@@ -770,6 +806,14 @@
           <details name="faq">
             <summary>¿Cómo funcionan los bonos 5+1? <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
             <div class="accordion__body"><p>Pagas cinco sesiones por adelantado y la sexta es gratis. Tienes todos los detalles de validez y uso en las <a href="/condiciones">condiciones de los bonos</a>.</p></div>
+          </details>
+          <details name="faq">
+            <summary>¿Hay descuento en la primera visita? <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
+            <div class="accordion__body"><p>Sí, un 10 % en tu primera visita: la limpieza facial profunda te sale a 54 € en lugar de 60 €. Lo aplicamos después de comprobar tu teléfono en el centro.</p><p>Los descuentos no se acumulan: uno por visita, y ninguno sobre bonos 5+1, tarjetas regalo ni packs. Si vienes con una amiga, tenéis 10 € cada una en servicios de 40 € o más.</p></div>
+          </details>
+          <details name="faq">
+            <summary>¿Cuál es el horario? <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
+            <div class="accordion__body"><p>En Bellvitge, de lunes a viernes de 10:00 a 20:00 y los sábados de 10:00 a 14:00, siempre con cita previa. En Les Corts atendemos solo con cita previa por WhatsApp.</p></div>
           </details>
           <details name="faq">
             <summary>¿Aceptáis tarjeta o Bizum? <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
@@ -781,7 +825,7 @@
           </details>
           <details name="faq">
             <summary>¿Es fácil aparcar en Bellvitge? <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
-            <div class="accordion__body"><p>Estamos en la zona de l'Ermita. Suele haber aparcamiento gratuito en los alrededores, aunque te recomendamos venir con unos minutos de margen. Si vienes en metro, la parada es Bellvitge (L1).</p></div>
+            <div class="accordion__body"><p>Estamos en la zona de l'Ermita, a un paso del metro Bellvitge (L1). Si vienes en coche, calcula unos minutos de margen para aparcar en los alrededores.</p></div>
           </details>
         </div>
       </div>
@@ -794,7 +838,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="nav__logo" href="/">NP <small>Nataly Prestige</small></a>
-          <p>Estética avanzada con protocolo. Centro principal en Bellvitge (L'Hospitalet). En Les Corts (Barcelona), con cita previa.</p>
+          <p>Estética avanzada con protocolo. Centro principal en Bellvitge (L'Hospitalet). En Les Corts (Barcelona), solo con cita previa.</p>
           <div class="footer-social">
             <a href="https://www.instagram.com/nataly.prestige/" data-cfg-href="redes.instagram" target="_blank" rel="noopener" aria-label="Instagram de Nataly Prestige">
               <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-instagram"></use></svg>
@@ -847,7 +891,7 @@
   <nav class="mobile-bar" aria-label="Contacto rápido">
     <a href="tel:+34640642555" data-tel><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-phone"></use></svg>Llamar</a>
     <a class="is-wa" href="https://wa.me/34640642555" data-wa="general" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-whatsapp"></use></svg>WhatsApp</a>
-    <a class="is-book" href="https://wa.me/34640642555" data-book="general" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-calendar"></use></svg>Reservar</a>
+    <a class="is-book" href="https://cal.com/natalyprestige" data-book="general" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-calendar"></use></svg>Reservar</a>
   </nav>
 </body>
 </html>

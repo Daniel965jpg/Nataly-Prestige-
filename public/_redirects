@@ -1,3 +1,6 @@
 # Redirecciones de Cloudflare Pages
+# NO añadir reglas del tipo "/links /links.html": Pages ya sirve los .html sin extensión
+# (y redirige /links.html → /links), así que esa regla provoca un bucle (error 10021).
+# La redirección www → raíz se hace con una regla de Cloudflare (Rules → Redirect Rules), no aquí.
 /servicios.html  /#carta  301
 /servicios       /#carta  301

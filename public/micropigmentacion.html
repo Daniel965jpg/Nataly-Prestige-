@@ -8,14 +8,17 @@
   <link rel="canonical" href="https://natalyprestige.com/micropigmentacion">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#fffdf8">
-  <!-- TODO OG: cuando haya foto REAL del tratamiento, añadir og:image (assets/img/og/) y twitter:card "summary_large_image". -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="Nataly Prestige">
   <meta property="og:title" content="Micropigmentación en Bellvitge (L&#x27;Hospitalet) | Nataly Prestige">
   <meta property="og:description" content="Micropigmentación de cejas, labios y eyeliner en Bellvitge (L&#x27;Hospitalet): 250 €, línea entre pestañas 120 €. Diseño a medida y valoración previa.">
   <meta property="og:url" content="https://natalyprestige.com/micropigmentacion">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://natalyprestige.com/assets/img/og/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cabina de Nataly Prestige en Bellvitge, L'Hospitalet">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/playfair-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -148,7 +151,7 @@
         <li><a href="/#carta">Carta</a></li>
         <li><a href="/nosotros">Nosotros</a></li>
         <li><a href="/#donde">Contacto</a></li>
-        <li><a class="btn btn--primary" href="https://wa.me/34640642555" data-book="micro" target="_blank" rel="noopener">Reservar cita</a></li>
+        <li><a class="btn btn--primary" href="https://cal.com/natalyprestige" data-book="micro" target="_blank" rel="noopener">Reservar cita</a></li>
       </ul>
     </nav>
   </header>
@@ -172,7 +175,7 @@
             <span data-hero="2">en Bellvitge</span>
           </h1>
           <span class="hero__rule" data-hero="3" aria-hidden="true"></span>
-          <p class="hero__lead" data-hero="4">Diseño previo a medida y valoración previa<span data-cfg-wrap data-cfg-show hidden> (<span data-cfg="valoracion.micropigmentacion"></span>)</span> antes de empezar: estudiamos tu piel, dibujamos la forma contigo y firmas el consentimiento informado. Solo después fijamos la fecha.</p>
+          <p class="hero__lead" data-hero="4">Diseño previo a medida y valoración previa<span data-cfg-wrap data-cfg-show hidden> <span data-cfg="valoracion.micropigmentacion">gratuita</span></span> de 20 minutos antes de empezar: estudiamos tu piel, dibujamos la forma contigo y firmas el consentimiento informado. Solo después fijamos la fecha.</p>
           <dl class="prices hero__prices" data-hero="5">
             <div><dt>cejas, labios o eyeliner</dt><dd>250 €</dd></div>
             <div><dt>línea entre pestañas</dt><dd>120 €</dd></div>
@@ -183,7 +186,7 @@
             <span data-cfg="duraciones.micropigmentacion"></span>
           </p>
           <div class="btn-row" data-hero="6">
-            <a class="btn btn--primary" href="https://wa.me/34640642555" data-book="micro" target="_blank" rel="noopener">
+            <a class="btn btn--primary" href="https://cal.com/natalyprestige" data-book="micro" target="_blank" rel="noopener">
               <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-calendar"></use></svg>Pedir valoración
             </a>
             <a class="btn btn--wa" href="https://wa.me/34640642555" data-wa="micro" target="_blank" rel="noopener">
@@ -203,12 +206,14 @@
              (sustituye el monograma y el pie). Ejemplo:
              <img src="./assets/img/tratamientos/micropigmentacion-bellvitge.webp" width="840" height="1050" fetchpriority="high" decoding="async"
                   alt="Micropigmentación en Nataly Prestige Bellvitge, L'Hospitalet"> -->
-        <div class="hero__frame" data-hero="2" aria-hidden="true">
+        <div class="hero__frame" data-hero="2">
           <div class="hero__media">
-            <span class="hero__mono" translate="no">NP</span>
-            <span class="hero__caption">Diseño a medida</span>
+            <img class="media-photo" src="./assets/img/tratamientos/micropigmentacion-bellvitge.webp" width="840" height="1050" fetchpriority="high" decoding="async"
+                 alt="Diseño previo de cejas para micropigmentación en Nataly Prestige Bellvitge, L'Hospitalet">
+            <span class="hero__mono" translate="no" aria-hidden="true">NP</span>
+            <span class="hero__caption" aria-hidden="true">Diseño a medida</span>
           </div>
-          <svg class="hero__seal" viewBox="0 0 140 140" width="128" height="128" focusable="false">
+          <svg class="hero__seal" viewBox="0 0 140 140" width="128" height="128" focusable="false" aria-hidden="true">
             <defs><path id="seal-path" d="M70 70m-51 0a51 51 0 1 1 102 0a51 51 0 1 1-102 0"/></defs>
             <circle class="seal-bg" cx="70" cy="70" r="68"/>
             <circle class="seal-ring" cx="70" cy="70" r="62"/>
@@ -236,7 +241,6 @@
           <ul class="price-rows">
             <li><span>Cejas</span><span>250 €</span></li>
             <li><span>Labios</span><span>250 €</span></li>
-            <!-- [CONFIRMAR] Precio de cada eyeliner por separado (hoy ambos 250 €). -->
             <li><span>Eyeliner clásico</span><span>250 €</span></li>
             <li><span>Eyeliner difuminado</span><span>250 €</span></li>
             <li><span>Línea entre pestañas</span><span>120 €</span></li>
@@ -273,7 +277,7 @@
           </li>
           <li class="step reveal">
             <h3>Cuidados y retoque</h3>
-            <p>Te damos las instrucciones de cuidado por escrito y, cuando la piel ha curado, valoramos si hace falta retoque.</p>
+            <p>Te damos las instrucciones de cuidado por escrito y, cuando la piel se ha recuperado, valoramos si hace falta retoque.</p>
           </li>
         </ol>
       </div>
@@ -325,10 +329,11 @@
             <ul class="checks">
             <li>Sigue las instrucciones de cuidado que te damos por escrito.</li>
             <li>Los primeros días el color se ve más intenso; después se suaviza.</li>
-            <li>Evita sol, piscina y sauna mientras la piel cura. A los siete días te escribimos.</li>
+            <li>Evita sol, piscina y sauna mientras la piel se recupera. A los siete días te escribimos.</li>
             </ul>
           </div>
         </div>
+        <p class="note center mt-m reveal">Los resultados varían según la piel.</p>
       </div>
     </section>
 
@@ -346,7 +351,7 @@
           </details>
           <details name="faq">
             <summary>¿Qué incluye el precio? <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
-            <div class="accordion__body"><p>El diseño a medida y la sesión de micropigmentación. La valoración previa está incluida<span data-cfg-wrap data-cfg-show hidden> (<span data-cfg="valoracion.micropigmentacion"></span>)</span> y el retoque, si hace falta, cuesta 70 €.</p></div>
+            <div class="accordion__body"><p>El diseño a medida y la sesión de micropigmentación. La valoración previa de 20 minutos es <span data-cfg="valoracion.micropigmentacion">gratuita</span> y el retoque, si hace falta, cuesta 70 €.</p></div>
           </details>
           <details name="faq">
             <summary>¿Cuánto dura la micropigmentación? <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
@@ -354,7 +359,7 @@
           </details>
           <details name="faq">
             <summary>¿Duele? <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
-            <div class="accordion__body"><p>Se nota una molestia que varía según la zona y la persona. Trabajamos con calma y paramos cuando lo necesites.</p></div>
+            <div class="accordion__body"><p>Se nota una molestia leve que varía según la zona y la persona. Trabajamos con calma y paramos cuando lo necesites.</p></div>
           </details>
           <details name="faq">
             <summary>¿Qué es la línea entre pestañas? <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
@@ -370,7 +375,7 @@
         <h2 id="cta-title" class="reveal">Reserva en Bellvitge</h2>
         <p class="lead mt-s reveal">C/ de l'Ermita de Bellvitge, 27, a un paso del metro L1. Escríbenos y te buscamos hueco.</p>
         <div class="btn-row mt-m reveal">
-          <a class="btn btn--primary" href="https://wa.me/34640642555" data-book="micro" target="_blank" rel="noopener">
+          <a class="btn btn--primary" href="https://cal.com/natalyprestige" data-book="micro" target="_blank" rel="noopener">
             <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-calendar"></use></svg>Pedir valoración
           </a>
           <a class="btn btn--wa" href="https://wa.me/34640642555" data-wa="micro" target="_blank" rel="noopener">
@@ -383,7 +388,6 @@
           <ul>
             <li><a class="u-line" href="/hifu">HIFU facial</a></li>
             <li><a class="u-line" href="/limpieza-facial">Limpieza facial profunda poro a poro</a></li>
-            <li><a class="u-line" href="/manicura-rusa">Manicura rusa</a></li>
             <li><a class="u-line" href="/#bonos">Bonos 5+1</a></li>
           </ul>
         </nav>
@@ -397,7 +401,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="nav__logo" href="/">NP <small>Nataly Prestige</small></a>
-          <p>Estética avanzada con protocolo. Centro principal en Bellvitge (L'Hospitalet). En Les Corts (Barcelona), con cita previa.</p>
+          <p>Estética avanzada con protocolo. Centro principal en Bellvitge (L'Hospitalet). En Les Corts (Barcelona), solo con cita previa.</p>
           <div class="footer-social">
             <a href="https://www.instagram.com/nataly.prestige/" data-cfg-href="redes.instagram" target="_blank" rel="noopener" aria-label="Instagram de Nataly Prestige">
               <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-instagram"></use></svg>
@@ -450,7 +454,7 @@
   <nav class="mobile-bar" aria-label="Contacto rápido">
     <a href="tel:+34640642555" data-tel><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-phone"></use></svg>Llamar</a>
     <a class="is-wa" href="https://wa.me/34640642555" data-wa="micro" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-whatsapp"></use></svg>WhatsApp</a>
-    <a class="is-book" href="https://wa.me/34640642555" data-book="micro" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-calendar"></use></svg>Reservar</a>
+    <a class="is-book" href="https://cal.com/natalyprestige" data-book="micro" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-calendar"></use></svg>Reservar</a>
   </nav>
 </body>
 </html>

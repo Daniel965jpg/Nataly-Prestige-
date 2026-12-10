@@ -8,14 +8,17 @@
   <link rel="canonical" href="https://natalyprestige.com/limpieza-facial">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#fffdf8">
-  <!-- TODO OG: cuando haya foto REAL del tratamiento, añadir og:image (assets/img/og/) y twitter:card "summary_large_image". -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="Nataly Prestige">
   <meta property="og:title" content="Limpieza facial profunda en Bellvitge | Nataly Prestige">
   <meta property="og:description" content="Limpieza facial profunda poro a poro en Bellvitge (L&#x27;Hospitalet) por 60 €: 8 pasos con espátula ultrasónica, extracción poro a poro, radiofrecuencia y fototerapia. Metro L1.">
   <meta property="og:url" content="https://natalyprestige.com/limpieza-facial">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://natalyprestige.com/assets/img/og/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cabina de Nataly Prestige en Bellvitge, L'Hospitalet">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/playfair-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -112,7 +115,7 @@
         <li><a href="/#carta">Carta</a></li>
         <li><a href="/nosotros">Nosotros</a></li>
         <li><a href="/#donde">Contacto</a></li>
-        <li><a class="btn btn--primary" href="https://wa.me/34640642555" data-book="limpieza" target="_blank" rel="noopener">Reservar cita</a></li>
+        <li><a class="btn btn--primary" href="https://cal.com/natalyprestige" data-book="limpieza" target="_blank" rel="noopener">Reservar cita</a></li>
       </ul>
     </nav>
   </header>
@@ -136,16 +139,17 @@
             <span data-hero="2">poro a poro</span>
           </h1>
           <span class="hero__rule" data-hero="3" aria-hidden="true"></span>
-          <p class="hero__lead" data-hero="4">La limpieza de siempre, sin prisas: extracción manual poro a poro y aparatología para cerrar, calmar e hidratar la piel. Ocho pasos, siempre en el mismo orden.</p>
+          <p class="hero__lead" data-hero="4">La limpieza de siempre, sin prisas: preparación, exfoliación, espátula ultrasónica, extracción poro a poro, alta frecuencia, ampolla con radiofrecuencia, mascarilla y fototerapia. Ocho pasos, siempre en el mismo orden.</p>
           <dl class="prices hero__prices" data-hero="5">
             <div><dt>sesión completa</dt><dd>60 €</dd></div>
+            <div><dt>primera visita (10 %, no acumulable)</dt><dd>54 €</dd></div>
           </dl>
           <p class="treatment__meta hero__duration" data-cfg-wrap>
             <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-clock"></use></svg>
             <span data-cfg="duraciones.limpieza"></span>
           </p>
           <div class="btn-row" data-hero="6">
-            <a class="btn btn--primary" href="https://wa.me/34640642555" data-book="limpieza" target="_blank" rel="noopener">
+            <a class="btn btn--primary" href="https://cal.com/natalyprestige" data-book="limpieza" target="_blank" rel="noopener">
               <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-calendar"></use></svg>Reservar limpieza
             </a>
             <a class="btn btn--wa" href="https://wa.me/34640642555" data-wa="limpieza" target="_blank" rel="noopener">
@@ -165,12 +169,14 @@
              (sustituye el monograma y el pie). Ejemplo:
              <img src="./assets/img/tratamientos/limpieza-facial-bellvitge.webp" width="840" height="1050" fetchpriority="high" decoding="async"
                   alt="Limpieza facial profunda poro a poro en Nataly Prestige Bellvitge, L'Hospitalet"> -->
-        <div class="hero__frame" data-hero="2" aria-hidden="true">
+        <div class="hero__frame" data-hero="2">
           <div class="hero__media">
-            <span class="hero__mono" translate="no">NP</span>
-            <span class="hero__caption">Hecha con calma</span>
+            <img class="media-photo" src="./assets/img/tratamientos/limpieza-facial-bellvitge.webp" width="840" height="1050" fetchpriority="high" decoding="async"
+                 alt="Limpieza facial profunda poro a poro con espátula ultrasónica en Nataly Prestige Bellvitge, L'Hospitalet">
+            <span class="hero__mono" translate="no" aria-hidden="true">NP</span>
+            <span class="hero__caption" aria-hidden="true">Hecha con calma</span>
           </div>
-          <svg class="hero__seal" viewBox="0 0 140 140" width="128" height="128" focusable="false">
+          <svg class="hero__seal" viewBox="0 0 140 140" width="128" height="128" focusable="false" aria-hidden="true">
             <defs><path id="seal-path" d="M70 70m-51 0a51 51 0 1 1 102 0a51 51 0 1 1-102 0"/></defs>
             <circle class="seal-bg" cx="70" cy="70" r="68"/>
             <circle class="seal-ring" cx="70" cy="70" r="62"/>
@@ -193,13 +199,11 @@
         </header>
         <div class="prose-cols reveal">
           <p>Una limpieza en cabina en la que retiramos los puntos negros y las impurezas uno a uno, con las manos, después de prepararla con exfoliación y espátula ultrasónica. Después cerramos, calmamos e hidratamos para que salgas con la piel cómoda.</p>
-          <p>Es el tratamiento con el que te recomendamos empezar si nunca te has hecho una limpieza profesional o hace tiempo de la última.</p>
-          <h3 class="split__sub">Puede encajarte si</h3>
-          <ul class="checks">
-            <li>Tienes puntos negros o poros obstruidos</li>
-            <li>Notas la piel apagada o con textura</li>
-            <li>Hace meses que no te haces una limpieza profesional</li>
-            <li>Quieres preparar la piel antes de otro tratamiento</li>
+          <p>Es un buen punto de partida para conocer el centro y también para preparar la piel antes de otro tratamiento.</p>
+          <h3 class="split__sub">Precio</h3>
+          <ul class="price-rows">
+            <li><span>Sesión completa, 8 pasos</span><span>60 €</span></li>
+            <li><span>Primera visita <small>10 %, no acumulable; comprobamos tu teléfono en el centro</small></span><span>54 €</span></li>
           </ul>
         </div>
       </div>
@@ -215,7 +219,7 @@
         </header>
         <ol class="step-list" data-stagger>
           <li class="step reveal">
-            <h3>Preparación</h3>
+            <h3>Preparación de la piel</h3>
             <p>Retiramos el maquillaje y preparamos la piel para trabajarla.</p>
           </li>
           <li class="step reveal">
@@ -300,6 +304,7 @@
             </ul>
           </div>
         </div>
+        <p class="note center mt-m reveal">Los resultados varían según la piel.</p>
       </div>
     </section>
 
@@ -316,16 +321,16 @@
             <div class="accordion__body"><p>Depende de tu piel. Muchas clientas vuelven cada uno o dos meses; en la primera sesión te recomendamos una frecuencia según lo que veamos.</p></div>
           </details>
           <details name="faq">
-            <summary>¿Duele la extracción? <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
-            <div class="accordion__body"><p>Puede molestar en zonas como la nariz o la barbilla. Trabajamos con calma y paramos cuando lo necesites.</p></div>
+            <summary>¿Molesta la extracción? <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
+            <div class="accordion__body"><p>Se nota una molestia leve en zonas como la nariz o la barbilla. Trabajamos con calma y paramos cuando lo necesites.</p></div>
           </details>
           <details name="faq">
             <summary>¿Me quedará la piel roja? <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
             <div class="accordion__body"><p>Es normal una rojez leve unas horas, sobre todo donde ha habido más extracción. Por eso te recomendamos no maquillarte hasta el día siguiente.</p></div>
           </details>
           <details name="faq">
-            <summary>¿Sirve si tengo acné? <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
-            <div class="accordion__body"><p>Si tienes acné activo, la limpieza puede no ser lo más indicado. Para esos casos tenemos el tratamiento antiacné, también en <a href="/#bonos">bono 5+1</a>. Te lo valoramos sin compromiso.</p></div>
+            <summary>¿Y con acné activo? <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
+            <div class="accordion__body"><p>Con acné activo, la limpieza puede no ser lo más indicado. Para esos casos está el tratamiento antiacné (75 € la sesión), también en <a href="/#bonos">bono 5+1</a>. Te lo valoramos sin compromiso.</p></div>
           </details>
           <details name="faq">
             <summary>¿Puedo regalarla? <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
@@ -341,7 +346,7 @@
         <h2 id="cta-title" class="reveal">Reserva en Bellvitge</h2>
         <p class="lead mt-s reveal">C/ de l'Ermita de Bellvitge, 27, a un paso del metro L1. Escríbenos y te buscamos hueco.</p>
         <div class="btn-row mt-m reveal">
-          <a class="btn btn--primary" href="https://wa.me/34640642555" data-book="limpieza" target="_blank" rel="noopener">
+          <a class="btn btn--primary" href="https://cal.com/natalyprestige" data-book="limpieza" target="_blank" rel="noopener">
             <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-calendar"></use></svg>Reservar limpieza
           </a>
           <a class="btn btn--wa" href="https://wa.me/34640642555" data-wa="limpieza" target="_blank" rel="noopener">
@@ -354,7 +359,6 @@
           <ul>
             <li><a class="u-line" href="/hifu">HIFU facial</a></li>
             <li><a class="u-line" href="/micropigmentacion">Micropigmentación</a></li>
-            <li><a class="u-line" href="/manicura-rusa">Manicura rusa</a></li>
             <li><a class="u-line" href="/#bonos">Bonos 5+1</a></li>
           </ul>
         </nav>
@@ -368,7 +372,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="nav__logo" href="/">NP <small>Nataly Prestige</small></a>
-          <p>Estética avanzada con protocolo. Centro principal en Bellvitge (L'Hospitalet). En Les Corts (Barcelona), con cita previa.</p>
+          <p>Estética avanzada con protocolo. Centro principal en Bellvitge (L'Hospitalet). En Les Corts (Barcelona), solo con cita previa.</p>
           <div class="footer-social">
             <a href="https://www.instagram.com/nataly.prestige/" data-cfg-href="redes.instagram" target="_blank" rel="noopener" aria-label="Instagram de Nataly Prestige">
               <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-instagram"></use></svg>
@@ -421,7 +425,7 @@
   <nav class="mobile-bar" aria-label="Contacto rápido">
     <a href="tel:+34640642555" data-tel><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-phone"></use></svg>Llamar</a>
     <a class="is-wa" href="https://wa.me/34640642555" data-wa="limpieza" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-whatsapp"></use></svg>WhatsApp</a>
-    <a class="is-book" href="https://wa.me/34640642555" data-book="limpieza" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-calendar"></use></svg>Reservar</a>
+    <a class="is-book" href="https://cal.com/natalyprestige" data-book="limpieza" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-calendar"></use></svg>Reservar</a>
   </nav>
 </body>
 </html>

@@ -12,11 +12,13 @@
 
   /* ---------- 1. Datos desde config.js ----------
      <body data-utm-source="instagram"> (p. ej. /links) cambia el origen de los enlaces de Cal.com
-     (utm_source=instagram&utm_medium=bio) y añade data-wa-suffix al final de los mensajes de WhatsApp. */
+     (utm_source=instagram&utm_medium=bio). <body data-origen="instagram"> elige el final de los
+     mensajes de WhatsApp en whatsapp.origen (por defecto "web"), para saber de dónde llega cada chat. */
   var body = document.body;
   var utmSource = body.getAttribute("data-utm-source") || "";
-  var waSuffix = body.getAttribute("data-wa-suffix") || "";
   var wa = C.whatsapp || {};
+  var origenes = wa.origen || {};
+  var waSuffix = origenes[body.getAttribute("data-origen") || "web"] || "";
   var waUrl = function (key) {
     var msgs = wa.mensajes || {};
     var text = (msgs[key] || msgs.general || "") + waSuffix;
@@ -113,6 +115,52 @@
   });
 
   $$("[data-year]").forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
+
+  /* Fotos reales dentro de los marcos (.media-photo): si el archivo aún no existe,
+     se quita la imagen y queda el marco con el monograma, sin icono roto. */
+  $$("img.media-photo").forEach(function (img) {
+    var drop = function () { img.remove(); };
+    if (img.complete && img.naturalWidth === 0) drop();
+    else img.addEventListener("error", drop);
+  });
+
+  /* Carrusel de reseñas: se construye con resenas.lista (textos literales de Google).
+     Lista vacía = el carrusel queda oculto. Deslizar con el dedo (scroll-snap) y flechas en escritorio;
+     sin pase automático. */
+  var track = document.querySelector("[data-reviews]");
+  var reviews = (C.resenas && C.resenas.lista) || [];
+  if (track && reviews.length) {
+    reviews.forEach(function (r) {
+      if (!r || !r.texto || /^\s*\[PEGAR/i.test(r.texto)) return;   // nunca publicar placeholders
+      var li = document.createElement("li");
+      li.className = "review";
+      var stars = document.createElement("p");
+      stars.className = "review__stars";
+      stars.setAttribute("aria-label", "5 estrellas");
+      stars.textContent = "★★★★★";
+      var q = document.createElement("blockquote");
+      q.className = "review__text";
+      q.textContent = "«" + r.texto + "»";
+      var who = document.createElement("p");
+      who.className = "review__who";
+      who.textContent = [r.nombre, r.tratamiento, r.mes].filter(Boolean).join(" · ");
+      li.appendChild(stars);
+      li.appendChild(q);
+      li.appendChild(who);
+      track.appendChild(li);
+    });
+    var carousel = track.closest("[data-carousel]");
+    if (carousel && track.children.length) {
+      carousel.hidden = false;
+      $$("[data-dir]", carousel).forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var step = track.clientWidth * 0.9 * Number(btn.getAttribute("data-dir"));
+          track.scrollBy({ left: step, behavior: reduceMotion() ? "auto" : "smooth" });
+        });
+      });
+    }
+  }
+  function reduceMotion() { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
 
   /* ---------- 2. Menú móvil ---------- */
   var header = document.querySelector(".site-header");

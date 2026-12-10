@@ -14,26 +14,22 @@
    ===================================================================== */
 
 /* =====================================================================
-   PENDIENTE DE RELLENAR CON LA PROPIETARIA (antes de publicar)
+   FUENTE ÚNICA DE VERDAD: base-conocimiento-nataly.md (10/12/2026), incluida en
+   "Nataly Prestige · Guía operativa de marketing". Si cambia un precio, cámbialo
+   allí, aquí y en el HTML (carta de index.html y JSON-LD) el mismo día.
+
+   PENDIENTE DE RELLENAR CON LA PROPIETARIA
    ---------------------------------------------------------------------
-   [ ] reservas.calcom ........ URL pública de Cal.com, p. ej. "https://cal.com/natalyprestige".
-                                En cuanto se rellene, TODOS los botones "Reservar" / "Pedir
-                                valoración" de la web abren Cal.com con
-                                ?utm_source=web&utm_medium=boton (ver reservas.utm).
+   [ ] resenas.lista .......... las 6 reseñas LITERALES de Google (texto exacto, nombre con inicial,
+                                tratamiento y mes). Mientras esté vacía, el carrusel no se muestra
+                                (sí la nota y el enlace a la ficha).
    [ ] reservas.tipos.* ....... (opcional) evento concreto por tratamiento: URL completa
                                 o solo el slug ("hifu" → https://cal.com/natalyprestige/hifu).
-   [ ] duraciones.* ........... minutos de HIFU, limpieza, micropigmentación y manicura.
+   [ ] duraciones.* ........... minutos de HIFU, limpieza y micropigmentación.
    [ ] precios.manicuraRusa ... precio (y actualizar el JSON-LD de manicura-rusa.html).
-   [ ] valoracion.* ........... "gratuita" o importe descontable.
-   [ ] bonos / tarjetaRegalo .. caducidad en meses y si los bonos son nominativos.
-   [ ] locales.bellvitge ...... ¿abre sábados? (horario) y minutos a pie del metro.
-   [ ] locales.lesCorts ....... código postal, transporte y horario.
-   [ ] redes.resenasGoogle .... enlace "Escribir una reseña" de la ficha de Bellvitge.
+   [ ] locales.lesCorts ....... transporte.
    [ ] equipo.* ............... experiencia y formación reales de Nataliya (sección "Quién te atiende").
-   [ ] confianza.notaGoogle ... nota REAL de la ficha de Google (p. ej. "4,9"). Al rellenarla
-                                aparece la barra de confianza del hero de index.html.
-   Mientras reservas.calcom esté vacío, los botones de reserva abren WhatsApp
-   con el mensaje adecuado a cada tratamiento: la web funciona igual.
+   [ ] legal.autorizacionMicro  nº de autorización sanitaria de micropigmentación (Bellvitge).
    ===================================================================== */
 
 window.NP_CONFIG = {
@@ -46,20 +42,26 @@ window.NP_CONFIG = {
     visible: "640 64 25 55"     // cómo se lee en la web
   },
 
-  /* --- WhatsApp: número sin "+" y mensajes ya escritos por botón --- */
+  /* --- WhatsApp: número sin "+" y mensajes ya escritos por botón ---
+     "origen" se añade al final de cada mensaje para saber de dónde viene la conversación:
+     " (web)" en toda la web y " (Instagram)" en /links (<body data-origen="instagram">). */
   whatsapp: {
     numero: "34640642555",
+    origen: {
+      web: " (web)",
+      instagram: " (Instagram)"
+    },
     mensajes: {
       general:    "Hola Nataly, me gustaría pedir cita.",
-      hifu:       "Hola Nataly, me interesa el HIFU facial. ¿Qué huecos tienes?",
-      limpieza:   "Hola Nataly, quiero reservar la limpieza facial profunda.",
-      micro:      "Hola Nataly, quiero pedir una valoración de micropigmentación.",
+      hifu:       "Hola Nataly, me interesa el HIFU de rostro y cuello. ¿Qué huecos tienes?",
+      limpieza:   "Hola Nataly, quiero reservar la limpieza facial de 8 pasos.",
+      micro:      "Hola Nataly, quiero pedir la valoración gratuita de micropigmentación.",
       plasmage:   "Hola Nataly, quiero pedir una valoración gratuita de Plasmage.",
       bono:       "Hola Nataly, quiero comprar un bono 5+1. ¿Me cuentas cómo va?",
       bonoRadiofrecuencia: "Hola Nataly, quiero el bono 5+1 de radiofrecuencia facial (175 €). ¿Cómo lo pago?",
       bonoPresoterapia:    "Hola Nataly, quiero el bono 5+1 de presoterapia (150 €). ¿Cómo lo pago?",
       bonoAntiacne:        "Hola Nataly, quiero el bono 5+1 del tratamiento antiacné (375 €). ¿Cómo lo pago?",
-      regalo:     "Hola Nataly, quiero encargar una tarjeta regalo.",
+      regalo:     "Hola, quiero una tarjeta regalo. ¿Me cuentas cómo funciona?",
       lesCorts:   "Hola Nataly, quiero pedir cita en Les Corts (C/ de Berlín, 86).",
       manicura:   "Hola Nataly, me interesa la manicura rusa. ¿Qué huecos tienes?",
       valoracion: "Hola Nataly, quiero pedir una valoración."
@@ -67,13 +69,13 @@ window.NP_CONFIG = {
   },
 
   /* --- Reserva online (Cal.com) ---
-     [CONFIRMAR] Pega aquí el enlace público de Cal.com (p. ej. "https://cal.com/natalyprestige").
-     Debe empezar por https://. Mientras esté vacío, TODOS los botones "Reservar" abren WhatsApp.
+     Debe empezar por https://. Si se vacía, TODOS los botones "Reservar" abren WhatsApp.
      En "tipos" puedes poner, por tratamiento, una URL completa o solo el slug del evento
      ("hifu" → calcom + "/hifu"); si un tipo está vacío se usa "calcom".
-     "utm" se añade a todos los enlaces de Cal.com (sin duplicar parámetros ya presentes). */
+     "utm" se añade a todos los enlaces de Cal.com (sin duplicar parámetros ya presentes).
+     Les Corts NO se reserva por Cal.com: solo por WhatsApp. */
   reservas: {
-    calcom: "",
+    calcom: "https://cal.com/natalyprestige",
     tipos: {
       general: "",
       hifu: "",
@@ -95,28 +97,44 @@ window.NP_CONFIG = {
     limpieza: "",           // [CONFIRMAR] p. ej. "75 min"
     micropigmentacion: "",  // [CONFIRMAR] p. ej. "2–3 h"
     manicuraRusa: "",       // [CONFIRMAR] p. ej. "90 min"
-    valoracion: "20 min"    // [CONFIRMAR]
+    valoracion: "20 min"    // valoración previa gratuita de 20 minutos (carta oficial)
   },
 
-  /* --- Precios pendientes (vacío = se muestra "Consultar") --- */
+  /* --- Carta oficial (IVA incluido). Referencia para mantener el HTML y el JSON-LD al día. --- */
   precios: {
-    manicuraRusa: ""        // [CONFIRMAR] con la propietaria, p. ej. "25 €". Actualizar también el JSON-LD de manicura-rusa.html
+    hifuRostroCuello: "120 €",   // incluye limpieza profunda, HIFU en rostro y cuello, mascarilla y fototerapia LED
+    hifuRostro: "100 €",         // sin cuello
+    limpieza: "60 €",            // 8 pasos
+    limpiezaPrimeraVisita: "54 €", // con el 10 % de primera visita
+    micropigmentacion: "250 €",  // cejas, labios, eyeliner clásico o difuminado
+    lineaPestanas: "120 €",
+    retoqueMicro: "70 €",
+    radiofrecuencia: "35 €",
+    antiacne: "75 €",
+    presoterapia: "30 €",
+    manicuraRusa: ""             // [CONFIRMAR] no está en la carta oficial; vacío = "Consultar"
+  },
+
+  /* --- Descuentos (NO acumulables): se muestran en index.html, limpieza-facial.html y condiciones.html --- */
+  descuentos: {
+    primeraVisita: "10 %",       // se comprueba el teléfono en el centro antes de aplicarlo
+    amiga: "10 €",               // para cada una, solo en servicios de 40 € o más
+    amigaMinimo: "40 €"
   },
 
   /* --- Valoración previa --- */
   valoracion: {
-    // [CONFIRMAR] "gratuita" o "20 €, que se descuentan si reservas el tratamiento"
     micropigmentacion: "gratuita",
     plasmage: "gratuita"
   },
 
   /* --- Bonos 5+1 y tarjeta regalo (se usan en condiciones.html) --- */
   bonos: {
-    caducidadMeses: 12,     // [CONFIRMAR]
+    caducidadMeses: 12,
     nominativos: true       // [CONFIRMAR] true = solo para la persona titular
   },
   tarjetaRegalo: {
-    caducidadMeses: 12      // [CONFIRMAR]
+    caducidadMeses: 12
   },
 
   /* --- Locales ---
@@ -128,11 +146,12 @@ window.NP_CONFIG = {
       calle: "C/ de l'Ermita de Bellvitge, 27, Local 27A",
       cp: "08907",
       ciudad: "L'Hospitalet de Llobregat",
-      transporte: "Metro L1 Bellvitge",   // [CONFIRMAR] añadir minutos a pie si se quiere
+      transporte: "Metro L1 Bellvitge",
       // Coordenadas exactas de la ficha oficial de Google "Nataly Prestige Bellvitge"
       geo: { lat: 41.3478632, lng: 2.1085873 },
       horario: [
-        ["Lunes a viernes", "10:00 – 20:00"]   // [CONFIRMAR] ¿sábados?
+        ["Lunes a viernes", "10:00 – 20:00"],
+        ["Sábados", "10:00 – 14:00"]
       ],
       // Enlace oficial de la ficha de Google Maps (también en el JSON-LD "hasMap")
       maps: "https://www.google.com/maps/place/Nataly+Prestige+Bellvitge/@41.3478632,2.1060124,17z/data=!3m1!4b1!4m6!3m5!1s0x12a499f0b7741961:0xea7dd5280ddfe26!8m2!3d41.3478632!4d2.1085873",
@@ -147,8 +166,8 @@ window.NP_CONFIG = {
       transporte: "",        // [CONFIRMAR] p. ej. "Metro L3 Les Corts"
       // Coordenadas de OpenStreetMap para C/ de Berlín, 86-88 (también en el JSON-LD "#lescorts")
       geo: { lat: 41.3850282, lng: 2.1420827 },
-      // Local secundario: SOLO con cita previa por WhatsApp. No se reserva por Cal.com.
-      cita: "Solo con cita previa por WhatsApp, con 24 h de antelación. No disponible en la reserva online.",
+      // Local secundario: SOLO con cita previa por WhatsApp. No se reserva por Cal.com. Nunca anunciarlo como centro principal.
+      cita: "Solo con cita previa, por WhatsApp y con 24 h de antelación. No disponible en la reserva online.",
       horario: [],           // vacío = "Con cita previa"
       maps: "https://www.google.com/maps/search/?api=1&query=Nataly+Prestige+Carrer+de+Berl%C3%ADn+86+Barcelona",
       ruta: "https://www.google.com/maps/dir/?api=1&destination=Carrer+de+Berl%C3%ADn+86,+Barcelona"
@@ -174,17 +193,37 @@ window.NP_CONFIG = {
     formacion: ""            // [CONFIRMAR] p. ej. "Técnica superior en estética · Certificación en micropigmentación (Decret 90/2008)"
   },
 
-  /* --- Barra de confianza del hero (index.html) ---
-     Se muestra SOLO cuando notaGoogle tiene la nota REAL de la ficha de Google.
-     Nunca inventar ni redondear la nota. numResenas es opcional. */
+  /* --- Barra de confianza del hero y sección Opiniones (index.html) ---
+     Nota y número REALES de la ficha de Google de Bellvitge, copiados sin redondear.
+     Si cambian, actualizar también "aggregateRating" en el JSON-LD de index.html y la fecha. */
   confianza: {
-    notaGoogle: "",          // [CONFIRMAR] p. ej. "4,9"
-    numResenas: ""           // [CONFIRMAR] p. ej. "37"
+    notaGoogle: "4,9",
+    numResenas: "95",
+    fecha: "10 de diciembre de 2026"
+  },
+
+  /* --- Reseñas para el carrusel de index.html ---
+     SOLO reseñas reales de la ficha de Google de Bellvitge, copiadas LITERALMENTE (sin corregir
+     ni acortar), con permiso de la clienta. Nunca inventarlas ni llamarlas "verificadas".
+     Formato de cada una:
+       { texto: "…texto exacto…", nombre: "Laura M.", tratamiento: "Limpieza facial", mes: "noviembre de 2026" }
+     Una reseña cuyo texto siga siendo "[PEGAR TEXTO LITERAL DE GOOGLE]" NO se publica; si no queda
+     ninguna, el carrusel no se muestra (la nota y el enlace a Google sí).
+     tratamiento y mes son opcionales ("" = no se muestran). */
+  resenas: {
+    lista: [
+      { texto: "[PEGAR TEXTO LITERAL DE GOOGLE]", nombre: "Laura L.",     tratamiento: "", mes: "" },
+      { texto: "[PEGAR TEXTO LITERAL DE GOOGLE]", nombre: "Santi R.",     tratamiento: "", mes: "" },
+      { texto: "[PEGAR TEXTO LITERAL DE GOOGLE]", nombre: "Silvia G.",    tratamiento: "", mes: "" },
+      { texto: "[PEGAR TEXTO LITERAL DE GOOGLE]", nombre: "Kathy U.",     tratamiento: "", mes: "" },
+      { texto: "[PEGAR TEXTO LITERAL DE GOOGLE]", nombre: "Núria A.",     tratamiento: "", mes: "" },
+      { texto: "[PEGAR TEXTO LITERAL DE GOOGLE]", nombre: "Esperanza D.", tratamiento: "", mes: "" }
+    ]
   },
 
   /* --- Redes --- */
   redes: {
     instagram: "https://www.instagram.com/nataly.prestige/",
-    resenasGoogle: ""        // [CONFIRMAR] enlace "Escribir una reseña" de la ficha de Bellvitge
+    resenasGoogle: "https://g.page/r/CSb-3YBS3acOEBM/review"   // ficha de Google de Bellvitge (ver y escribir reseñas)
   }
 };
