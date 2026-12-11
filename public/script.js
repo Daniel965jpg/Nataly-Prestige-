@@ -125,7 +125,7 @@
   });
 
   /* Carrusel de reseñas: se construye con resenas.lista (textos literales de Google).
-     Lista vacía = el carrusel queda oculto. Sin pase automático.
+     Lista vacía = el carrusel queda oculto. Pase automático solo en escritorio (ver más abajo).
      · Deslizar con el dedo o el trackpad (scroll-snap nativo).
      · Anterior / Siguiente avanzan una tarjeta y se desactivan en los extremos.
      · Un punto por posición alcanzable (6 en móvil, 5 con 2 tarjetas, 4 con 3 tarjetas).
@@ -268,9 +268,136 @@
 
     track.addEventListener("scroll", sync, { passive: true });
     if ("onscrollend" in window) track.addEventListener("scrollend", sync);
-    window.addEventListener("resize", buildDots, { passive: true });
+    window.addEventListener("resize", function () { buildDots(); measureMarquee(); }, { passive: true });
     buildDots();
+
+    /* Escritorio: desplazamiento continuo y lento (animación CSS sobre transform, sin rAF).
+       Se duplican las tarjetas como clones inertes y ocultos al lector de pantalla; cada tarjeta se
+       desplaza el ancho de una vuelta (--marquee-shift) y vuelve a empezar sin salto.
+       Pausa: hover y foco (CSS) y botón visible con aria-pressed. Móvil: carrusel táctil intacto. */
+    var toggleBtn = carousel.querySelector("[data-marquee-toggle]");
+    var toggleLabel = toggleBtn && toggleBtn.querySelector("[data-marquee-label]");
+    var mq = window.matchMedia("(min-width: 1000px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    var clones = [];
+
+    function measureMarquee() {
+      if (!clones.length) return;
+      var shift = slides.length * step();
+      // Empieza una tarjeta a la izquierda: así el margen izquierdo de la pantalla nunca queda vacío.
+      carousel.style.setProperty("--marquee-start", (-step()) + "px");
+      carousel.style.setProperty("--marquee-shift", (-shift) + "px");
+      carousel.style.setProperty("--marquee-dur", (slides.length * 9) + "s");
+    }
+
+    function setPaused(paused) {
+      if (!toggleBtn) return;
+      carousel.classList.toggle("is-paused", paused);
+      toggleBtn.setAttribute("aria-pressed", String(paused));
+      toggleLabel.textContent = paused ? "Reanudar reseñas" : "Pausar reseñas";
+    }
+
+    function applyMarquee() {
+      var on = mq.matches && slides.length > 3 && !!toggleBtn;
+      if (on && !clones.length) {
+        slides.forEach(function (s) {
+          var c = s.cloneNode(true);
+          c.setAttribute("aria-hidden", "true");
+          c.setAttribute("inert", "");
+          c.classList.remove("is-current");
+          track.appendChild(c);
+          clones.push(c);
+        });
+        track.scrollLeft = 0;
+        carousel.classList.add("is-marquee");
+        toggleBtn.hidden = false;
+        setPaused(false);
+        measureMarquee();
+      } else if (!on && clones.length) {
+        clones.forEach(function (c) { c.remove(); });
+        clones = [];
+        carousel.classList.remove("is-marquee", "is-paused");
+        if (toggleBtn) toggleBtn.hidden = true;
+        positions = 0;
+        buildDots();
+      }
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", function () {
+        setPaused(toggleBtn.getAttribute("aria-pressed") !== "true");
+      });
+    }
+    if (mq.addEventListener) mq.addEventListener("change", applyMarquee);
+    applyMarquee();
   }
+
+  /* Carta por pestañas (patrón ARIA tabs). Sin JS se ven todas las categorías con su título.
+     Flechas izquierda/derecha, Inicio y Fin mueven entre pestañas; #carta-xxx en la URL abre esa pestaña. */
+  $$("[data-tabs]").forEach(function (box) {
+    var list = box.querySelector("[data-tablist]");
+    var tabs = $$("[data-tab]", box);
+    if (!list || !tabs.length) return;
+    list.setAttribute("role", "tablist");
+    list.hidden = false;
+    // Flecha tenue "hay más pestañas" en móvil (decorativa; se oculta al llegar al final de la fila).
+    var bar = document.createElement("div");
+    bar.className = "menu-tabs__bar";
+    list.parentNode.insertBefore(bar, list);
+    bar.appendChild(list);
+    var more = document.createElement("span");
+    more.className = "menu-tabs__more";
+    more.setAttribute("aria-hidden", "true");
+    bar.appendChild(more);
+    var updateMore = function () {
+      list.toggleAttribute("data-more", list.scrollWidth - list.clientWidth - list.scrollLeft > 8);
+    };
+    list.addEventListener("scroll", updateMore, { passive: true });
+    window.addEventListener("resize", updateMore, { passive: true });
+    var panels = tabs.map(function (t) {
+      var panel = document.getElementById(t.getAttribute("data-tab"));
+      t.id = "tab-" + panel.id;
+      t.setAttribute("role", "tab");
+      t.setAttribute("aria-controls", panel.id);
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", t.id);
+      panel.tabIndex = 0;
+      return panel;
+    });
+    function select(i, focus) {
+      tabs.forEach(function (t, k) {
+        var on = k === i;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[k].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+      // En móvil la fila de pestañas se desplaza: deja visible la pestaña elegida (sin mover la página).
+      if (list.scrollWidth > list.clientWidth) {
+        list.scrollTo({ left: Math.max(0, tabs[i].offsetLeft - list.offsetLeft - 24), behavior: reduceMotion() ? "auto" : "smooth" });
+      }
+    }
+    // Si la fila está fija (se había bajado leyendo un panel largo), al cambiar de pestaña se vuelve
+    // al inicio de la carta para que el panel nuevo empiece arriba y no haya saltos de altura.
+    var keepTop = function () {
+      var header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 0;
+      var top = box.getBoundingClientRect().top;
+      if (top < header) window.scrollTo({ top: window.scrollY + top - header, behavior: "auto" });
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { keepTop(); select(i, false); });
+      t.addEventListener("keydown", function (e) {
+        var n = tabs.length;
+        var map = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 };
+        if (!(e.key in map)) return;
+        e.preventDefault();
+        select(map[e.key], true);
+      });
+    });
+    var fromHash = panels.map(function (p) { return "#" + p.id; }).indexOf(location.hash);
+    box.classList.add("is-ready");
+    select(fromHash > -1 ? fromHash : 0, false);
+    updateMore();
+  });
 
   /* ---------- 2. Menú móvil ---------- */
   var header = document.querySelector(".site-header");

@@ -99,6 +99,8 @@
   .section { padding-block: var(--section); }
   .section--cream { background: var(--cream); }
   .section--line { border-top: 1px solid var(--line); }
+  /* Dos secciones blancas seguidas (sin crema ni línea): un solo padding entre ellas, no el doble. */
+  .section:not(.section--cream, .section--line) + .section:not(.section--cream, .section--line) { padding-top: 0; }
 
   .section__head { max-width: 760px; margin-bottom: clamp(40px, 6vw, 64px); }
   .section__head--center { margin-inline: auto; text-align: center; }
@@ -169,6 +171,15 @@
   }
   .link-arrow .icon { transition: transform .3s var(--ease); }
   .link-arrow:hover .icon { transform: translateX(4px); }
+
+  /* Áreas táctiles ≥ 44 px en enlaces sueltos de texto, sin cambiar su tamaño visual ni el subrayado. */
+  .row__link, .link-arrow, .location__map, .related a, .crumbs a, .hero__meta a, .hero__trust a,
+  .row h3 a, .nav__logo, .footer-bottom a, .links__foot a { position: relative; }
+  .row__link::before, .link-arrow::before, .location__map::before, .related a::before, .crumbs a::before,
+  .hero__meta a::before, .hero__trust a::before, .row h3 a::before, .nav__logo::before,
+  .footer-bottom a::before, .links__foot a::before {
+    content: ""; position: absolute; left: -6px; right: -6px; top: 50%; height: 44px; transform: translateY(-50%);
+  }
 
   /* Subrayado dorado animado (menú y enlaces editoriales) */
   .u-line { position: relative; text-decoration: none; }
@@ -577,6 +588,67 @@
   .faq summary { font-size: clamp(1.1rem, 1.8vw, 1.3rem); }
   @keyframes fade-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
+  /* ----- Carta por pestañas -----
+     Sin JS: todas las categorías seguidas con su título. Con JS (.js + [data-tabs].is-ready):
+     fila de pestañas desplazable en móvil (scroll-snap) y un panel visible cada vez. */
+  .menu-tabs { border-top: 1px solid var(--gold); }
+  .menu-tabs__bar { position: relative; }
+  .menu-tabs__list {
+    display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1); padding: 14px var(--gutter) 0; scroll-padding-inline: var(--gutter);
+    border-bottom: 1px solid var(--line);
+  }
+  .menu-tabs__list::-webkit-scrollbar { display: none; }
+  /* Móvil: la fila queda fija bajo la cabecera mientras se lee un panel largo, y una flecha dorada
+     tenue avisa de que hay más pestañas a la derecha (script.js pone data-more cuando quedan). */
+  @media (max-width: 759px) {
+    .menu-tabs__bar { position: sticky; top: var(--header-h); z-index: 5; background: var(--white); }
+    .menu-tabs__more {
+      position: absolute; right: calc(var(--gutter) * -1); top: 14px; z-index: 6; width: 36px; height: 44px;
+      display: grid; place-items: center; pointer-events: none;
+      background: var(--white); border-left: 1px solid var(--line-soft); color: var(--gold-ink);
+      opacity: 0; transition: opacity .3s var(--ease);
+    }
+    .menu-tabs__more::before { content: ""; width: 7px; height: 7px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: translateX(-2px) rotate(45deg); }
+    .menu-tabs__list[data-more] + .menu-tabs__more { opacity: 1; }
+    .menu-tabs.is-ready .menu-tabs__panel { min-height: 22rem; }
+  }
+  @media (min-width: 760px) {
+    /* 8 pestañas = 2 filas de 4 iguales (sin una fila 5 + 3 descompensada) */
+    .menu-tabs__list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-inline: 0; padding-inline: 0; overflow: visible; }
+    .menu-tabs__list [role="tab"] { text-align: center; }
+    .menu-tabs__more { display: none; }
+  }
+  .menu-tabs__list [role="tab"] {
+    position: relative; flex: none; scroll-snap-align: start;
+    min-height: 44px; padding: 10px 14px 12px; border: 0; background: none; cursor: pointer;
+    font: 500 .88rem/1.2 var(--sans); color: var(--muted); white-space: nowrap;
+    transition: color .3s var(--ease);
+  }
+  .menu-tabs__list [role="tab"]::after {
+    content: ""; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 2px; background: var(--gold);
+    transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease);
+  }
+  .menu-tabs__list [role="tab"]:hover { color: var(--gold-ink); }
+  .menu-tabs__list [role="tab"][aria-selected="true"] { color: var(--gold-ink); }
+  .menu-tabs__list [role="tab"][aria-selected="true"]::after { transform: scaleX(1); }
+  .menu-tabs__panel { padding: 26px 0 8px; }
+  .menu-tabs__panel + .menu-tabs__panel { border-top: 1px solid var(--line); }
+  .menu-tabs__panel:focus-visible { outline-offset: 4px; }
+  .menu-tabs__title { font-size: clamp(1.2rem, 2vw, 1.45rem); margin-bottom: 10px; }
+  .menu-tabs.is-ready .menu-tabs__panel { border-top: 0; animation: fade-in .35s var(--ease); }
+  .menu-tabs.is-ready .menu-tabs__title {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .menu-tabs__cols { display: grid; gap: 24px 40px; }
+  @media (min-width: 640px) { .menu-tabs__cols { grid-template-columns: 1fr 1fr; } }
+  .menu-tabs__sub { font-family: var(--sans); font-size: .8rem; font-weight: 600; letter-spacing: .06em; color: var(--gold-ink); margin-bottom: 4px; }
+  .price-rows .tag-bono {
+    display: inline-block; margin-top: 6px; padding: 3px 10px;
+    border: 1px solid var(--gold); border-radius: 999px; background: var(--ivory);
+    font-size: .74rem; font-weight: 500; line-height: 1.3; color: var(--gold-ink);
+  }
+
   /* ----- Locales ----- */
   .locations { display: grid; gap: 24px; }
   @media (min-width: 900px) { .locations { grid-template-columns: 1fr 1fr; } }
@@ -601,6 +673,10 @@
   .site-footer address { font-style: normal; color: var(--muted); }
   .site-footer .footer-note { margin-top: 8px; font-size: .8rem; color: var(--muted); }
   .site-footer ul { list-style: none; display: grid; gap: 8px; }
+  @media (max-width: 899px), (pointer: coarse) {
+    .footer-grid ul { gap: 0; }
+    .footer-grid ul a { display: inline-flex; align-items: center; min-height: 44px; }
+  }
   .site-footer a { color: var(--ink); text-decoration: none; }
   .site-footer a:hover { color: var(--gold-ink); text-decoration: underline; }
   .footer-brand p { color: var(--muted); margin-top: 14px; max-width: 34ch; }
@@ -639,12 +715,22 @@
     .reviews__track { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; grid-auto-columns: calc((100% - 2 * var(--gap)) / 3); }
   }
 
+  /* Tarjeta con marco dorado doble (eco del marco del hero) y comillas decorativas tenues. */
   .review {
+    position: relative; isolation: isolate;
     scroll-snap-align: start; display: flex; flex-direction: column;
-    padding: clamp(24px, 3vw, 32px); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: clamp(28px, 3.2vw, 36px); background: var(--white); border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--white)); border-radius: var(--radius);
     transition: border-color .4s var(--ease);
   }
-  .review.is-current { border-color: var(--gold-soft); }
+  .review::before {
+    content: ""; position: absolute; inset: 6px; z-index: -1; pointer-events: none;
+    border: 1px solid var(--gold-soft); border-radius: 2px;
+  }
+  .review::after {
+    content: "\201C"; position: absolute; top: 2px; right: 18px; z-index: -1; pointer-events: none;
+    font-family: var(--serif); font-size: 6.5rem; line-height: 1; color: var(--gold); opacity: .16;
+  }
+  .review.is-current, .review:hover { border-color: var(--gold); }
   .review__stars { display: flex; gap: 3px; color: var(--gold); }
   .review__stars .icon { width: 15px; height: 15px; }
   .review__text {
@@ -661,7 +747,7 @@
   .review__name { display: block; font-weight: 600; font-size: .92rem; line-height: 1.3; color: var(--ink); }
   .review__src { display: block; font-size: .78rem; line-height: 1.3; color: var(--muted); }
 
-  .reviews__controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; }
+  .reviews__controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; }
   .reviews__dots { display: flex; flex-wrap: wrap; }
   .reviews__dots button {
     width: 32px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
@@ -682,6 +768,43 @@
   .reviews__nav button:hover:not(:disabled) { background: var(--gold-ink); color: var(--white); }
   .reviews__nav button:disabled { opacity: .4; border-color: var(--line); cursor: default; }
   .reviews__nav [data-dir="-1"] .icon { transform: rotate(180deg); }
+
+  /* Escritorio: desplazamiento continuo con transform. script.js duplica las tarjetas (clones inertes)
+     y fija --marquee-shift (ancho de una vuelta) y --marquee-dur. Pausa con hover, foco o botón. */
+  .reviews__toggle {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; margin-right: auto;
+    border: 1px solid var(--gold); border-radius: 999px; background: var(--white); color: var(--gold-ink);
+    font: 500 .82rem/1 var(--sans); cursor: pointer; transition: background-color .3s, color .3s;
+  }
+  .reviews__toggle:hover { background: var(--gold-ink); color: var(--white); }
+  .reviews__toggle-icon { width: 10px; height: 12px; border-inline: 3px solid currentColor; }
+  .reviews__toggle[aria-pressed="true"] .reviews__toggle-icon {
+    width: 0; height: 0; border-block: 6px solid transparent; border-inline: 10px solid currentColor; border-right-width: 0;
+  }
+  /* La pista llega a los bordes de la pantalla para que las tarjetas no se corten en seco en el
+     borde del contenedor; #opiniones recorta con overflow-x: clip (sin crear scroll). */
+  #opiniones { overflow-x: clip; }
+  .reviews.is-marquee .reviews__track {
+    overflow: hidden; scroll-snap-type: none;
+    margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%); padding-block: 4px 6px;
+  }
+  .reviews.is-marquee .reviews__controls { margin-top: 24px; }
+  .reviews.is-marquee .reviews__dots,
+  .reviews.is-marquee .reviews__nav { display: none; }
+  .reviews.is-marquee .review {
+    animation: reviews-marquee var(--marquee-dur, 60s) linear infinite;
+    will-change: transform;
+  }
+  .reviews.is-marquee:hover .review,
+  .reviews.is-marquee:focus-within .review,
+  .reviews.is-marquee.is-paused .review { animation-play-state: paused; }
+  @keyframes reviews-marquee {
+    from { transform: translateX(var(--marquee-start, 0px)); }
+    to { transform: translateX(calc(var(--marquee-start, 0px) + var(--marquee-shift, 0px))); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reviews.is-marquee .review { animation: none; }
+  }
 
   .reviews__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: clamp(28px, 4vw, 40px); padding-top: 24px; border-top: 1px solid var(--line); }
   .reviews__source { font-size: .85rem; color: var(--muted); max-width: 56ch; }
@@ -840,7 +963,9 @@
   .related a:hover { color: var(--gold-ink); }
 
   .media-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); align-items: start; }
-  .media-grid img, .media-grid video { width: 100%; height: auto; border: 1px solid var(--line); }
+  .media-grid img, .media-grid video { width: 100%; height: auto; border: 1px solid var(--line); background: var(--cream); object-fit: cover; }
+  .media-grid img { aspect-ratio: 4 / 5; }
+  .media-grid video { aspect-ratio: 9 / 16; }
 
   /* Textos legales */
   .prose { max-width: 760px; }

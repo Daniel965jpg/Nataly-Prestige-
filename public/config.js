@@ -24,8 +24,8 @@
    [ ] reservas.tipos.* ....... (opcional) evento concreto por tratamiento: URL completa
                                 o solo el slug ("hifu" → https://cal.com/natalyprestige/hifu).
    [ ] duraciones.* ........... minutos de HIFU, limpieza y micropigmentación.
-   [ ] precios.manicuraRusa ... precio (y actualizar el JSON-LD de manicura-rusa.html).
-   [ ] locales.lesCorts ....... transporte.
+   [x] precios.manicuraRusa ... 30 € confirmado (11/12/2026); JSON-LD de manicura-rusa.html actualizado.
+   [x] locales.lesCorts ....... zona Metro Entença / Sants (11/12/2026).
    [ ] equipo.* ............... experiencia y formación reales de Nataliya (sección "Quién te atiende").
    [ ] legal.autorizacionMicro  nº de autorización sanitaria de micropigmentación (Bellvitge).
    ===================================================================== */
@@ -108,9 +108,24 @@ window.NP_CONFIG = {
     lineaPestanas: "120 €",
     retoqueMicro: "70 €",
     radiofrecuencia: "35 €",
+    peelingQuimico: "70 €",
+    dermapen: "70 €",
     antiacne: "75 €",
     presoterapia: "30 €",
-    manicuraRusa: ""             // [CONFIRMAR] no está en la carta oficial; vacío = "Consultar"
+    masajes: "40 €",           // descontracturante, reductor con electroestimulación o con presoterapia (1 h)
+    // Pestañas, depilación con cera y el resto de la carta: ver #carta en index.html.
+    peelingCarbono: "70 €",
+    rejuvenecimientoLaser: "70 €",
+    eliminacionLaser: "45 €",
+    fotodepilacion: "Desde 30 €",
+    // Manicura y pedicura (carta oficial 11/12/2026)
+    esmaltadoSemipermanente: "15 €",
+    manicuraCompleta: "20 €",
+    manicuraRusa: "30 €",        // manicura completa con cutículas y semipermanente (técnica rusa)
+    pedicuraProfunda: "30 €",    // pedicura estética profunda (redacción acotada: ver CLAUDE.md §5)
+    pedicuraProfundaSemipermanente: "40 €",
+    packManosPies: "45 €",
+    unasGelAcrilicas: "Consultar"
   },
 
   /* --- Descuentos (NO acumulables): se muestran en index.html, limpieza-facial.html y condiciones.html --- */
@@ -141,7 +156,7 @@ window.NP_CONFIG = {
     bellvitge: {
       activo: true,
       nombre: "Nataly Prestige Bellvitge",
-      calle: "C/ de l'Ermita de Bellvitge, 27, Local 27A",
+      calle: "Carrer de l'Ermita de Bellvitge, 27, Loc 27A",
       cp: "08907",
       ciudad: "L'Hospitalet de Llobregat",
       transporte: "Metro L1 Bellvitge",
@@ -159,13 +174,13 @@ window.NP_CONFIG = {
       activo: true,          // false = se oculta el local en toda la web
       nombre: "Nataly Prestige Les Corts",
       calle: "C/ de Berlín, 86",
-      cp: "08029",           // [CONFIRMAR]
+      cp: "08029",
       ciudad: "Barcelona",
-      transporte: "",        // [CONFIRMAR] p. ej. "Metro L3 Les Corts"
+      transporte: "Zona Metro Entença / Sants",
       // Coordenadas de OpenStreetMap para C/ de Berlín, 86-88 (también en el JSON-LD "#lescorts")
       geo: { lat: 41.3850282, lng: 2.1420827 },
       // Local secundario: SOLO con cita previa por WhatsApp. No se reserva por Cal.com. Nunca anunciarlo como centro principal.
-      cita: "Solo con cita previa, por WhatsApp y con 24 h de antelación. No disponible en la reserva online.",
+      cita: "Solo con cita previa por WhatsApp.",
       horario: [],           // vacío = "Con cita previa"
       maps: "https://www.google.com/maps/search/?api=1&query=Nataly+Prestige+Carrer+de+Berl%C3%ADn+86+Barcelona",
       ruta: "https://www.google.com/maps/dir/?api=1&destination=Carrer+de+Berl%C3%ADn+86,+Barcelona"
@@ -176,7 +191,7 @@ window.NP_CONFIG = {
   legal: {
     titular: "Nataliya Perliy",
     nif: "Y1815551Z",
-    domicilio: "C/ de l'Ermita de Bellvitge, 27, Local 27A, 08907 L'Hospitalet de Llobregat (Barcelona)",
+    domicilio: "Carrer de l'Ermita de Bellvitge, 27, Loc 27A, 08907 L'Hospitalet de Llobregat, Barcelona",
     email: "info@natalyprestige.com",
     // [CONFIRMAR] Nº de la autorización sanitaria de micropigmentación del local de Bellvitge
     // (Decret 90/2008, Ajuntament de L'Hospitalet). Vacío = no se muestra en el aviso legal.
