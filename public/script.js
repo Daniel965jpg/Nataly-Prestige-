@@ -207,10 +207,22 @@
     }
   };
 
+  /* En EN/RU, los botones que irían al perfil general (solo en español) llevan a la carta:
+     en la portada, #carta con scroll suave (CSS); en el resto, /?lang=xx#carta. Se abren en la
+     misma pestaña; al volver a ES recuperan el perfil y su target original. */
+  var carta = document.getElementById("carta");
+  var isProfile = function (url) { return url.split(/[?#]/)[0].replace(/\/+$/, "") === calBase; };
   $$("[data-book]").forEach(function (a) {
     var key = a.getAttribute("data-book");
     var url = bookUrl(key);
-    if (url) {
+    if (!a.hasAttribute("data-book-target")) a.setAttribute("data-book-target", a.getAttribute("target") || "");
+    var target = a.getAttribute("data-book-target");
+    if (target) a.setAttribute("target", target); else a.removeAttribute("target");
+    if (url && lang !== "es" && isProfile(url)) {
+      a.href = carta ? "#carta" : "/?lang=" + lang + "#carta";
+      a.removeAttribute("target");
+      a.setAttribute("data-book-via", "carta");
+    } else if (url) {
       a.href = url;
       a.setAttribute("data-book-via", "calcom");
     } else if (wa.numero) {
