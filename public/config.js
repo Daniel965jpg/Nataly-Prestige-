@@ -82,6 +82,7 @@ window.NP_CONFIG = {
     idiomas: { es: "", en: "-en", ru: "-ru" },
     tipos: {
       general: "",                       // perfil con todos los eventos
+      faciales: "faciales",
       hifu: "faciales",
       limpieza: "faciales",
       micro: "micropigmentacion",        // incluye la valoración previa

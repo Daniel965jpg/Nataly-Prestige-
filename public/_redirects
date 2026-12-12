@@ -4,3 +4,4 @@
 # La redirección www → raíz se hace con una regla de Cloudflare (Rules → Redirect Rules), no aquí.
 /servicios.html  /#carta  301
 /servicios       /#carta  301
+/cita            https://cal.com/natalyprestige  301

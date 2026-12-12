@@ -718,6 +718,8 @@
   .menu-tabs.is-ready .menu-tabs__title {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
   }
+  .menu-tabs__cta { margin-top: 22px; }
+  @media (max-width: 479px) { .menu-tabs__cta .btn { width: 100%; } }
   .menu-tabs__cols { display: grid; gap: 24px 40px; }
   @media (min-width: 640px) { .menu-tabs__cols { grid-template-columns: 1fr 1fr; } }
   .menu-tabs__sub { font-family: var(--sans); font-size: .8rem; font-weight: 600; letter-spacing: .06em; color: var(--gold-ink); margin-bottom: 4px; }
