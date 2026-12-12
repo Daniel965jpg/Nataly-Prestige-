@@ -1,14 +1,153 @@
 /* Nataly Prestige · JS vanilla, sin dependencias.
-   1) Rellena datos desde config.js  2) Menú móvil  3) Cabecera al hacer scroll
+   0) Idiomas ES · EN · RU  1) Rellena datos desde config.js  2) Menú móvil  3) Cabecera al hacer scroll
    4) Entrada escalonada y líneas doradas con IntersectionObserver  5) Barra de progreso */
 (function () {
   "use strict";
 
   var C = window.NP_CONFIG || {};
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
-  var get = function (path) {
-    return path.split(".").reduce(function (o, k) { return o == null ? undefined : o[k]; }, C);
+
+  /* ---------- 0. Idiomas (ES base en el HTML · EN y RU en /i18n/*.json) ----------
+     · El español vive en el HTML: sin JS, buscadores y primera carga lo ven siempre.
+     · data-i18n="clave" traduce el contenido; los iconos <svg> del principio y del final se
+       conservan, y las etiquetas en línea de la traducción (<a>, <em>, <span>, <small>…) recuperan
+       los atributos del original por orden (href, data-cfg…), así los diccionarios no llevan URLs.
+     · data-i18n-aria / -alt / -label / -title / -content traducen aria-label, alt, data-label,
+       title y content (meta description).
+     · data-i18n-foreign: solo visible en EN y RU (aviso de texto legal vinculante en español).
+     · "cfg:<texto de config.js>" traduce valores de config.js; "wa:<clave>" los mensajes de WhatsApp;
+       "js:<clave>" los textos que crea este archivo.
+     · Prioridad: ?lang=en|ru|es en la URL (se guarda) > localStorage > español. No se usa el idioma
+       del navegador a propósito: Googlebot renderiza en inglés y debe indexar el español. */
+  var LANGS = ["es", "en", "ru"];
+  var STORE = "np-lang";
+  var root = document.documentElement;
+  var dict = null;            // null = español del HTML
+  var lang = "es";
+  var dictCache = {};
+  var langHooks = [];         // se vuelven a ejecutar tras cada cambio de idioma
+  var t = function (key, fallback) {
+    return dict && typeof dict[key] === "string" ? dict[key] : fallback;
   };
+  var fmt = function (str, vars) {
+    return String(str).replace(/\{(\w+)\}/g, function (m, k) { return k in vars ? vars[k] : m; });
+  };
+  var cfgText = function (v) {
+    return typeof v === "string" && dict && typeof dict["cfg:" + v] === "string" ? dict["cfg:" + v] : v;
+  };
+  var get = function (path) {
+    return cfgText(path.split(".").reduce(function (o, k) { return o == null ? undefined : o[k]; }, C));
+  };
+
+  var storeGet = function () { try { return localStorage.getItem(STORE); } catch (e) { return null; } };
+  var storeSet = function (v) { try { localStorage.setItem(STORE, v); } catch (e) { /* modo privado */ } };
+
+  function initialLang() {
+    var q = (location.search.match(/[?&]lang=([a-z]{2})\b/i) || [])[1];
+    q = q && q.toLowerCase();
+    if (LANGS.indexOf(q) > -1) { storeSet(q); return q; }
+    var s = storeGet();
+    return LANGS.indexOf(s) > -1 ? s : "es";
+  }
+
+  function loadDict(l) {
+    if (l === "es") return Promise.resolve(null);
+    if (!dictCache[l]) {
+      var early = window.NP_I18N && window.NP_I18N.lang === l ? window.NP_I18N.dict : null;
+      dictCache[l] = (early || fetch("/i18n/" + l + ".json").then(function (res) {
+        if (!res.ok) throw new Error("i18n " + res.status);
+        return res.json();
+      })).catch(function (err) { delete dictCache[l]; throw err; });
+    }
+    return dictCache[l];
+  }
+
+  var originals = new WeakMap();
+  var I18N_ATTRS = { aria: "aria-label", alt: "alt", label: "data-label", title: "title", content: "content" };
+  var remember = function (node) {
+    var o = originals.get(node);
+    if (!o) { o = { attrs: {} }; originals.set(node, o); }
+    return o;
+  };
+
+  // Pinta la traducción conservando los iconos de los extremos y los atributos de las etiquetas en línea.
+  function render(node, base, value) {
+    var ref = document.createElement("template");
+    ref.innerHTML = base;
+    var kids = Array.prototype.slice.call(ref.content.childNodes);
+    var edge = function (n) { return (n.nodeType === 1 && n.localName === "svg") || (n.nodeType === 3 && !n.nodeValue.trim()); };
+    var lead = [], trail = [], i = 0, j = kids.length - 1;
+    while (i < kids.length && edge(kids[i])) lead.push(kids[i++]);
+    while (j >= i && edge(kids[j])) trail.unshift(kids[j--]);
+    var hasIcon = function (list) { return list.some(function (n) { return n.nodeType === 1; }); };
+    if (!hasIcon(lead)) lead = [];
+    if (!hasIcon(trail)) trail = [];
+    var tpl = document.createElement("template");
+    tpl.innerHTML = value;
+    var pool = {}, used = {};
+    $$("*", ref.content).forEach(function (n) {
+      if (n.closest("svg")) return;
+      (pool[n.localName] = pool[n.localName] || []).push(n);
+    });
+    $$("*", tpl.content).forEach(function (n) {
+      var k = n.localName, idx = used[k] = (used[k] || 0);
+      used[k]++;
+      var src = pool[k] && pool[k][idx];
+      if (!src) return;
+      for (var a = 0; a < src.attributes.length; a++) n.setAttribute(src.attributes[a].name, src.attributes[a].value);
+    });
+    node.textContent = "";
+    lead.forEach(function (n) { node.appendChild(n); });
+    node.appendChild(tpl.content);
+    trail.forEach(function (n) { node.appendChild(n); });
+  }
+
+  function translatePage() {
+    $$("[data-i18n]").forEach(function (node) {
+      var o = remember(node);
+      if (o.html === undefined) o.html = node.innerHTML;
+      var v = t(node.getAttribute("data-i18n"));
+      if (typeof v === "string") render(node, o.html, v);
+      else if (node.innerHTML !== o.html) node.innerHTML = o.html;
+    });
+    Object.keys(I18N_ATTRS).forEach(function (k) {
+      var attr = I18N_ATTRS[k];
+      $$("[data-i18n-" + k + "]").forEach(function (node) {
+        var o = remember(node);
+        if (!(attr in o.attrs)) o.attrs[attr] = node.getAttribute(attr);
+        node.setAttribute(attr, t(node.getAttribute("data-i18n-" + k), o.attrs[attr]));
+      });
+    });
+    $$("[data-i18n-foreign]").forEach(function (node) { node.hidden = !dict; });
+    root.lang = lang;
+  }
+
+  function markSwitch() {
+    $$(".lang-switch [data-lang]").forEach(function (a) {
+      if (a.getAttribute("data-lang") === lang) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  }
+
+  function setLang(next) {
+    if (LANGS.indexOf(next) < 0) return;
+    storeSet(next);
+    // La URL refleja el idioma para poder copiarla y compartirla (sin parámetro = español).
+    try {
+      var u = new URL(location.href);
+      if (next === "es") u.searchParams.delete("lang"); else u.searchParams.set("lang", next);
+      history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+    } catch (e) { /* URL no disponible */ }
+    if (next === lang) { markSwitch(); return; }
+    loadDict(next).then(function (d) {
+      dict = d;
+      lang = next;
+      translatePage();
+      fillConfig();
+      langHooks.forEach(function (fn) { fn(); });
+      markSwitch();
+    }, function () { markSwitch(); });
+  }
 
   /* ---------- 1. Datos desde config.js ----------
      <body data-utm-source="instagram"> (p. ej. /links) cambia el origen de los enlaces de Cal.com
@@ -21,10 +160,12 @@
   var waSuffix = origenes[body.getAttribute("data-origen") || "web"] || "";
   var waUrl = function (key) {
     var msgs = wa.mensajes || {};
-    var text = (msgs[key] || msgs.general || "") + waSuffix;
+    var k = msgs[key] ? key : "general";
+    var text = t("wa:" + k, msgs[k] || "") + waSuffix;
     return "https://wa.me/" + wa.numero + "?text=" + encodeURIComponent(text);
   };
 
+  function fillConfig() {
   if (wa.numero) {
     $$("[data-wa]").forEach(function (a) { a.href = waUrl(a.getAttribute("data-wa")); });
   }
@@ -103,11 +244,11 @@
     rows.forEach(function (r) {
       var li = document.createElement("li");
       var d = document.createElement("span");
-      d.textContent = r[0];
+      d.textContent = cfgText(r[0]);
       li.appendChild(d);
       if (r[1]) {
         var h = document.createElement("span");
-        h.textContent = r[1];
+        h.textContent = cfgText(r[1]);
         li.appendChild(h);
       }
       ul.appendChild(li);
@@ -115,6 +256,11 @@
   });
 
   $$("[data-year]").forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
+  }
+
+  /* Arranque: el resto del archivo corre dentro de boot(), después de traducir si hace falta. */
+  function boot() {
+  fillConfig();
 
   /* Fotos reales dentro de los marcos (.media-photo): si el archivo aún no existe,
      se quita la imagen y queda el marco con el monograma, sin icono roto. */
@@ -157,12 +303,10 @@
     valid.forEach(function (r, i) {
       var li = el("li", "review");
       li.setAttribute("role", "group");
-      li.setAttribute("aria-roledescription", "reseña");
-      li.setAttribute("aria-label", (i + 1) + " de " + valid.length);
+      li.setAttribute("data-n", String(i + 1));
 
       var stars = el("p", "review__stars");
       stars.setAttribute("role", "img");
-      stars.setAttribute("aria-label", "5 de 5 estrellas");
       for (var s = 0; s < 5; s++) stars.appendChild(svgIcon("i-star-fill"));
 
       var q = el("blockquote", "review__text", "«" + String(r.texto).trim() + "»");
@@ -173,8 +317,9 @@
       initial.setAttribute("aria-hidden", "true");
       var meta = el("span");
       meta.appendChild(el("span", "review__name", nombre));
-      meta.appendChild(el("span", "review__src",
-        ["Publicada en Google", r.tratamiento, r.mes].filter(Boolean).join(" · ")));
+      var src = el("span", "review__src");
+      src.setAttribute("data-extra", [r.tratamiento, r.mes].filter(Boolean).join(" · "));
+      meta.appendChild(src);
       who.appendChild(initial);
       who.appendChild(meta);
 
@@ -183,6 +328,22 @@
       li.appendChild(who);
       track.appendChild(li);
     });
+
+    // Textos del lector de pantalla y "Publicada en Google" (las reseñas se citan siempre en el idioma original).
+    var labelReviews = function () {
+      var n = valid.length;
+      $$(".review", track).forEach(function (li) {
+        li.setAttribute("aria-roledescription", t("js:review", "reseña"));
+        if (!li.hasAttribute("aria-hidden")) li.setAttribute("aria-label", fmt(t("js:review-of", "{i} de {n}"), { i: li.getAttribute("data-n"), n: n }));
+        li.querySelector(".review__stars").setAttribute("aria-label", t("js:stars", "5 de 5 estrellas"));
+        var s = li.querySelector(".review__src");
+        s.textContent = [t("js:published", "Publicada en Google"), s.getAttribute("data-extra")].filter(Boolean).join(" · ");
+      });
+      var box = track.closest("[data-carousel]");
+      if (box) box.setAttribute("aria-roledescription", t("js:carousel", "carrusel"));
+    };
+    labelReviews();
+    langHooks.push(labelReviews);
 
     var carousel = track.closest("[data-carousel]");
     if (carousel && track.children.length) {
@@ -210,10 +371,10 @@
       return Math.min(maxScroll(), slides[Math.max(0, i)].offsetLeft - slides[0].offsetLeft);
     };
 
-    function buildDots() {
+    function buildDots(force) {
       var perView = Math.max(1, Math.round(track.clientWidth / step()));
       var n = maxScroll() <= 1 ? 1 : Math.max(1, slides.length - perView + 1);
-      if (n === positions && dots.length) return;
+      if (n === positions && dots.length && force !== true) return;
       positions = n;
       dotsBox.textContent = "";
       dots = [];
@@ -221,8 +382,8 @@
         var b = el("button");
         b.type = "button";
         b.setAttribute("aria-label", n === slides.length
-          ? "Ver reseña " + (i + 1) + " de " + slides.length
-          : "Ver reseñas desde la " + (i + 1));
+          ? fmt(t("js:dot-one", "Ver reseña {i} de {n}"), { i: i + 1, n: slides.length })
+          : fmt(t("js:dot-from", "Ver reseñas desde la {i}"), { i: i + 1 }));
         b.addEventListener("click", goTo.bind(null, i));
         dotsBox.appendChild(b);
         dots.push(b);
@@ -293,8 +454,12 @@
       if (!toggleBtn) return;
       carousel.classList.toggle("is-paused", paused);
       toggleBtn.setAttribute("aria-pressed", String(paused));
-      toggleLabel.textContent = paused ? "Reanudar reseñas" : "Pausar reseñas";
+      toggleLabel.textContent = paused ? t("js:resume", "Reanudar reseñas") : t("pausar-resenas", "Pausar reseñas");
     }
+    langHooks.push(function () {
+      buildDots(true);
+      if (toggleBtn && !toggleBtn.hidden) setPaused(toggleBtn.getAttribute("aria-pressed") === "true");
+    });
 
     function applyMarquee() {
       var on = mq.matches && slides.length > 3 && !!toggleBtn;
@@ -397,6 +562,7 @@
     box.classList.add("is-ready");
     select(fromHash > -1 ? fromHash : 0, false);
     updateMore();
+    langHooks.push(updateMore);
   });
 
   /* ---------- 2. Menú móvil ---------- */
@@ -407,7 +573,7 @@
   function setMenu(open) {
     if (!toggle || !menu) return;
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    toggle.setAttribute("aria-label", open ? t("js:menu-close", "Cerrar menú") : t("abrir-menu", "Abrir menú"));
     header.classList.toggle("is-open", open);
     document.body.classList.toggle("no-scroll", open);
     if (open) {
@@ -421,7 +587,11 @@
       setMenu(toggle.getAttribute("aria-expanded") !== "true");
     });
     menu.addEventListener("click", function (e) {
-      if (e.target.closest("a")) setMenu(false);
+      // El selector de idioma deja el menú abierto: se ve el cambio sin perder el sitio.
+      if (e.target.closest("a") && !e.target.closest(".lang-switch")) setMenu(false);
+    });
+    langHooks.push(function () {
+      if (toggle.getAttribute("aria-expanded") === "true") setMenu(true);
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
@@ -490,5 +660,31 @@
     window.addEventListener("resize", function () { measure(); update(); }, { passive: true });
     window.addEventListener("load", function () { measure(); update(); });
     window.addEventListener("scroll", update, { passive: true });
+  }
+
+  /* Selector ES · EN · RU: enlaces ?lang= (funcionan también al copiarlos), cambio en caliente con JS. */
+  $$(".lang-switch [data-lang]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+      e.preventDefault();
+      setLang(a.getAttribute("data-lang"));
+    });
+  });
+  markSwitch();
+  }
+
+  var startLang = initialLang();
+  var ready = function () {
+    boot();
+    root.classList.remove("i18n-wait");
+  };
+  if (startLang === "es") {
+    ready();
+  } else {
+    loadDict(startLang).then(function (d) {
+      dict = d;
+      lang = startLang;
+      translatePage();
+    }, function () { /* sin diccionario: se queda en español */ }).then(ready, ready);
   }
 })();
