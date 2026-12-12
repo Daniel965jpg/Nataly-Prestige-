@@ -173,6 +173,7 @@
   /* Reservas: Cal.com con UTM limpios si reservas.calcom está relleno; si no, WhatsApp.
      tipos[clave] admite URL completa o solo el slug del evento (se une a calcom).
      Si el slug está en reservas.eventos, se le añade el sufijo del idioma (faciales → faciales-ru).
+     Un tipo también puede ser un objeto { es, en, ru } con el slug exacto de cada idioma.
      fillConfig() se vuelve a ejecutar al cambiar de idioma, así que los href se actualizan. */
   var r = C.reservas || {};
   var isHttps = function (u) { return /^https:\/\/[^\s]+$/i.test(String(u || "").trim()); };
@@ -180,13 +181,15 @@
   var eventos = r.eventos || [];
   var calSuffix = String((r.idiomas || {})[lang] || "");
   var bookUrl = function (key) {
-    var tipo = String((r.tipos && r.tipos[key]) || "").trim();
+    var tipo = (r.tipos && r.tipos[key]) || "";
+    var porIdioma = typeof tipo === "object";
+    tipo = String((porIdioma ? tipo[lang] || tipo.es : tipo) || "").trim();
     var raw = isHttps(tipo) ? tipo : (calBase && tipo ? calBase + "/" + tipo.replace(/^\/+/, "") : calBase);
     if (!raw) return "";
     try {
       var u = new URL(raw);
       var slug = u.pathname.replace(/\/+$/, "").split("/").pop();
-      if (calSuffix && eventos.indexOf(slug) !== -1) {
+      if (!porIdioma && calSuffix && eventos.indexOf(slug) !== -1) {
         u.pathname = u.pathname.replace(/\/+$/, "") + calSuffix;
       }
       var utm = {};

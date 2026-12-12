@@ -73,26 +73,29 @@ window.NP_CONFIG = {
      "idiomas": sufijo que se añade al slug del evento según el idioma de la web
      ("faciales" → "faciales-en" / "faciales-ru", eventos ocultos en Cal.com). Solo se aplica
      a eventos de "eventos"; el perfil general (calcom) es el mismo en los tres idiomas.
+     Si el slug en español no sigue esa regla, el tipo puede ser un objeto con el slug de cada
+     idioma: { es: "laser-fotodepilacion", en: "laser-en", ru: "laser-ru" } (sin sufijo extra).
      "utm" se añade a todos los enlaces de Cal.com (sin duplicar parámetros ya presentes).
      Les Corts NO se reserva por Cal.com: solo por WhatsApp. */
   reservas: {
     calcom: "https://cal.com/natalyprestige",
     // Eventos creados en Cal.com (cada uno con su copia oculta -en y -ru).
-    eventos: ["faciales", "micropigmentacion", "laser", "pestanas", "manicura-pedicura", "depilacion", "masajes"],
+    eventos: ["faciales", "micropigmentacion", "pestanas", "manicura-pedicura", "depilacion"],
     idiomas: { es: "", en: "-en", ru: "-ru" },
     tipos: {
       general: "",                       // perfil con todos los eventos
       faciales: "faciales",
-      hifu: "faciales",
-      limpieza: "faciales",
+      hifu: { es: "hifu-facial-completo", en: "faciales-en", ru: "faciales-ru" },          // 120 € rostro y cuello
+      hifuRostro: { es: "hifu-facial-sin-cuello", en: "faciales-en", ru: "faciales-ru" },  // 100 € solo rostro
+      limpieza: { es: "limpieza-facial-profunda-8-pasos-60", en: "faciales-en", ru: "faciales-ru" },
       micro: "micropigmentacion",        // incluye la valoración previa
       plasmage: "",                      // solo valoración: perfil general
       manicura: "manicura-pedicura",
       valoracion: "",
-      laser: "laser",
+      laser: { es: "laser-fotodepilacion", en: "laser-en", ru: "laser-ru" },
       pestanas: "pestanas",
       depilacion: "depilacion",
-      masajes: "masajes"
+      masajes: { es: "masajes-presoterapia", en: "masajes-en", ru: "masajes-ru" }
     },
     utm: {
       utm_source: "web",
