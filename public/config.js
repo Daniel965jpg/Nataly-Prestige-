@@ -21,8 +21,8 @@
    PENDIENTE DE RELLENAR CON LA PROPIETARIA
    ---------------------------------------------------------------------
    [x] resenas.lista .......... 6 reseñas LITERALES de Google cargadas el 10/12/2026.
-   [ ] reservas.tipos.* ....... (opcional) evento concreto por tratamiento: URL completa
-                                o solo el slug ("hifu" → https://cal.com/natalyprestige/hifu).
+   [x] reservas.tipos.* ....... eventos de Cal.com por tratamiento, con versiones ocultas
+                                -en / -ru (12/12/2026). Plasmage y "general" van al perfil.
    [ ] duraciones.* ........... minutos de HIFU, limpieza y micropigmentación.
    [x] precios.manicuraRusa ... 30 € confirmado (11/12/2026); JSON-LD de manicura-rusa.html actualizado.
    [x] locales.lesCorts ....... zona Metro Entença / Sants (11/12/2026).
@@ -70,18 +70,28 @@ window.NP_CONFIG = {
      Debe empezar por https://. Si se vacía, TODOS los botones "Reservar" abren WhatsApp.
      En "tipos" puedes poner, por tratamiento, una URL completa o solo el slug del evento
      ("hifu" → calcom + "/hifu"); si un tipo está vacío se usa "calcom".
+     "idiomas": sufijo que se añade al slug del evento según el idioma de la web
+     ("faciales" → "faciales-en" / "faciales-ru", eventos ocultos en Cal.com). Solo se aplica
+     a eventos de "eventos"; el perfil general (calcom) es el mismo en los tres idiomas.
      "utm" se añade a todos los enlaces de Cal.com (sin duplicar parámetros ya presentes).
      Les Corts NO se reserva por Cal.com: solo por WhatsApp. */
   reservas: {
     calcom: "https://cal.com/natalyprestige",
+    // Eventos creados en Cal.com (cada uno con su copia oculta -en y -ru).
+    eventos: ["faciales", "micropigmentacion", "laser", "pestanas", "manicura-pedicura", "depilacion", "masajes"],
+    idiomas: { es: "", en: "-en", ru: "-ru" },
     tipos: {
-      general: "",
-      hifu: "",
-      limpieza: "",
-      micro: "",        // la micropigmentación se reserva como VALORACIÓN, no como tratamiento
-      plasmage: "",     // ídem: solo valoración
-      manicura: "",
-      valoracion: ""
+      general: "",                       // perfil con todos los eventos
+      hifu: "faciales",
+      limpieza: "faciales",
+      micro: "micropigmentacion",        // incluye la valoración previa
+      plasmage: "",                      // solo valoración: perfil general
+      manicura: "manicura-pedicura",
+      valoracion: "",
+      laser: "laser",
+      pestanas: "pestanas",
+      depilacion: "depilacion",
+      masajes: "masajes"
     },
     utm: {
       utm_source: "web",
