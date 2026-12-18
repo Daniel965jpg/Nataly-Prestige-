@@ -7,3 +7,9 @@ desktop.ini
 .idea/
 # Local de Claude Code
 .claude/settings.local.json
+# Local / despliegue
+.wrangler/
+*.zip
+.claude/
+# Fotos y vídeos originales (sin optimizar)
+material-bruto/
