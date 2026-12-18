@@ -711,7 +711,7 @@
       name: stage && stage.querySelector("[data-gift-name]"),
       price: stage && stage.querySelector("[data-gift-price]")
     };
-    var eur = function (n) { return fmt(t("js:eur", "{n} €"), { n: n }); };
+    var eur = function (n) { return fmt(t("js:eur", "{n} €"), { n: n }); };
     var minOf = function (o) { return Math.max(30, Number(o.minimo) || 30); };
 
     // Radios reales construidos desde config.js (sustituyen al respaldo del HTML).

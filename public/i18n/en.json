@@ -564,5 +564,14 @@
  "wa:manicura": "Hello Nataly, I'm interested in the Russian manicure. What slots do you have?",
  "wa:valoracion": "Hello Nataly, I'd like to book a consultation.",
  "wa:regaloElegida": "Hello Nataly, I'd like a gift card: {opcion} ({importe}).{para} How can I pay?",
- "wa:regaloPara": " It's for {nombre}."
+ "wa:regaloPara": " It's for {nombre}.",
+ "en-cabina": "In the treatment room",
+ "hifu-facial-en-nataly-prestige": "HIFU facial at Nataly Prestige",
+ "manicura-rusa-en-nataly-prestige": "Russian manicure at Nataly Prestige",
+ "mas-en-instagram-nataly-prestige": "More on Instagram @nataly.prestige",
+ "reel-de-hifu-facial-en-la-cabina": "HIFU facial reel in the Nataly Prestige Bellvitge treatment room",
+ "mesa-de-manicura-con-esmaltes": "Manicure table with gel polishes at Nataly Prestige Bellvitge, L'Hospitalet",
+ "reel-de-manicura-con-semipermanente": "Gel polish manicure reel at Nataly Prestige Bellvitge",
+ "zona-de-manicura-de-nataly-prestige": "Manicure area at Nataly Prestige in Bellvitge, L'Hospitalet",
+ "manicura-con-semipermanente-y-decoracion": "Gel polish manicure with rose nail art at Nataly Prestige Bellvitge, L'Hospitalet"
 }

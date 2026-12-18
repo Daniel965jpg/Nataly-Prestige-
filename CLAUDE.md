@@ -18,7 +18,7 @@
 
 ## 3. Medios Preparados (Vídeo Hero, Fotos y Reels)
 - **Hero editorial luminoso:** Fondo blanco/marfil, Playfair protagonista y marco en arco con doble línea dorada y monograma NP en marca de agua. Las fotos o vídeos reales del local se insertan DENTRO de ese marco (`.hero__frame`, ver comentario en `index.html`): `<img>` con `fetchpriority="high"` o `<video autoplay muted loop playsinline poster>` apuntando a `./assets/video/hero-loop.mp4`, sin capa oscura encima. Sin medios, el marco se ve terminado por sí solo.
-- **Nada de fotos de stock** (Unsplash y similares) en ninguna página, tampoco en `og:image`.
+- **Nada de fotos de stock** (Unsplash y similares) en ninguna página, tampoco en `og:image`. Única excepción autorizada: `img/og/og-cover.jpg` (1200×630), gráfico editorial de marca (monograma NP, arco dorado y bodegón de cosmética), solo como `og:image`; nunca como resultado, tratamiento ni clienta.
 - **Carpetas estructuradas en `public/assets/`:** `img/hero/`, `img/local/`, `img/tratamientos/`, `img/resultados/`, `img/og/` y `video/`. Todas las imágenes con `width`, `height`, `loading="lazy"` (excepto LCP con `fetchpriority="high"`) y `alt` de SEO local.
 
 ## 4. Negocio, Ubicaciones y Configuración (`public/config.js`)

@@ -6,7 +6,7 @@
   <title data-i18n="title-manicura-rusa-en-bellvitge-l">Manicura rusa en Bellvitge (L'Hospitalet) | Nataly Prestige</title>
   <meta name="description" content="Manicura rusa en seco en Bellvitge (L&#x27;Hospitalet): cutícula con fresas finas y esmaltado semipermanente de acabado limpio. Reserva por WhatsApp." data-i18n-content="meta-manicura-rusa-en-seco-en-bellvitge-l">
   <link rel="canonical" href="https://natalyprestige.com/manicura-rusa">
-  <!-- Precio confirmado (30 €). [CONFIRMAR] pasos del protocolo, duración y fotos. Mientras tanto, fuera del índice, del sitemap y del pie.
+  <!-- Precio confirmado (30 €). [CONFIRMAR] pasos del protocolo, duración y fotos. Mientras tanto, fuera del índice, del sitemap y del pie.
        Al confirmar: volver a "index, follow", añadirla a sitemap.xml y al pie de todas las páginas. -->
   <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#fffdf8">
@@ -19,7 +19,7 @@
   <meta property="og:image" content="https://natalyprestige.com/assets/img/og/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Cabina de Nataly Prestige en Bellvitge, L'Hospitalet">
+  <meta property="og:image:alt" content="Nataly Prestige · Bellvitge, L'Hospitalet: monograma NP y arco dorado">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/playfair-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -142,10 +142,10 @@
           </h1>
           <span class="hero__rule" data-hero="3" aria-hidden="true"></span>
           <p class="hero__lead" data-hero="4" data-i18n="una-manicura-en-seco-trabajamos-la">Una manicura en seco: trabajamos la cutícula con fresas finas en lugar de remojar las manos, y aplicamos el esmaltado semipermanente muy cerca de la cutícula para un acabado limpio.</p>
-          <!-- Precio oficial (11/12/2026): 30 € con cutículas y semipermanente. Sincronizar con config.js y JSON-LD. -->
+          <!-- Precio oficial (11/12/2026): 30 € con cutículas y semipermanente. Sincronizar con config.js y JSON-LD. -->
           <dl class="prices hero__prices" data-hero="5">
-            <div><dt data-i18n="manicura-con-cuticulas-y">manicura con cutículas y semipermanente</dt><dd data-cfg="precios.manicuraRusa">30 €</dd></div>
-            <div><dt data-i18n="solo-semipermanente">solo semipermanente</dt><dd data-cfg="precios.esmaltadoSemipermanente">15 €</dd></div>
+            <div><dt data-i18n="manicura-con-cuticulas-y">manicura con cutículas y semipermanente</dt><dd data-cfg="precios.manicuraRusa">30 €</dd></div>
+            <div><dt data-i18n="solo-semipermanente">solo semipermanente</dt><dd data-cfg="precios.esmaltadoSemipermanente">15 €</dd></div>
           </dl>
           <p class="treatment__meta hero__duration" data-cfg-wrap>
             <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-clock"></use></svg>
@@ -168,16 +168,16 @@
           </ul>
         </div>
 
-        <!-- MARCO · Para poner una foto o un reel real del tratamiento, pégalo DENTRO de .hero__media
-             (sustituye el monograma y el pie). Ejemplo:
-             <img src="./assets/img/tratamientos/manicura-rusa-bellvitge.webp" width="840" height="1050" fetchpriority="high" decoding="async"
-                  alt="Manicura rusa en Nataly Prestige Bellvitge, L'Hospitalet"> -->
-        <div class="hero__frame" data-hero="2" aria-hidden="true">
+        <!-- MARCO · Foto real del tratamiento (assets/img/tratamientos/manicura-rusa-bellvitge.webp, 840×1050).
+             Si falta el archivo, script.js quita la imagen y se ve el monograma. -->
+        <div class="hero__frame" data-hero="2">
           <div class="hero__media">
-            <span class="hero__mono" translate="no">NP</span>
-            <span class="hero__caption" data-i18n="manicura-en-seco">Manicura en seco</span>
+            <img class="media-photo" src="./assets/img/tratamientos/manicura-rusa-bellvitge.webp" width="840" height="1050" fetchpriority="high" decoding="async"
+                 alt="Manicura con semipermanente y decoración de rosas en Nataly Prestige Bellvitge, L'Hospitalet" data-i18n-alt="manicura-con-semipermanente-y-decoracion">
+            <span class="hero__mono" translate="no" aria-hidden="true">NP</span>
+            <span class="hero__caption" aria-hidden="true" data-i18n="manicura-en-seco">Manicura en seco</span>
           </div>
-          <svg class="hero__seal" viewBox="0 0 140 140" width="128" height="128" focusable="false">
+          <svg class="hero__seal" viewBox="0 0 140 140" width="128" height="128" focusable="false" aria-hidden="true">
             <defs><path id="seal-path" d="M70 70m-51 0a51 51 0 1 1 102 0a51 51 0 1 1-102 0"/></defs>
             <circle class="seal-bg" cx="70" cy="70" r="68"/>
             <circle class="seal-ring" cx="70" cy="70" r="62"/>
@@ -254,30 +254,28 @@
       </div>
     </section>
 
-    <!-- ================= FOTOS Y REELS (DESACTIVADO) =================
-         Fotos propias y reels de @nataly.prestige grabados en el centro de Bellvitge.
-         1. Sube las fotos WebP a assets/img/tratamientos/ (p. ej. manicura-rusa-cabina-bellvitge.webp, 1200x1500)
-            y los reels MP4 a assets/video/ (p. ej. manicura-rusa-reel.mp4 con su póster manicura-rusa-reel.webp). Ver README.md.
-         2. Quita las marcas de comentario y cambia nombres de archivo y textos alternativos.
-         Fotos de resultados SOLO con consentimiento firmado de la clienta. Nunca fotos de stock.
+    <!-- ================= FOTOS Y REELS =================
+         Fotos propias y reels de @nataly.prestige grabados en el centro de Bellvitge (ver README.md de
+         assets/img/tratamientos/ y assets/video/). Reels en 4:5, H.264 sin audio, < 4 MB, con póster WebP.
+         Fotos de resultados SOLO con consentimiento firmado de la clienta. Nunca fotos de stock. -->
     <section class="section" aria-labelledby="media-title">
       <div class="container">
         <header class="section__head reveal">
-          <p class="eyebrow">En cabina</p>
-          <h2 id="media-title">Manicura rusa en Nataly Prestige</h2>
+          <p class="eyebrow" data-i18n="en-cabina">En cabina</p>
+          <h2 id="media-title" data-i18n="manicura-rusa-en-nataly-prestige">Manicura rusa en Nataly Prestige</h2>
         </header>
-        <div class="media-grid" data-stagger>
+        <div class="media-grid media-grid--pair" data-stagger>
           <figure class="zoom reveal">
-            <img src="./assets/img/tratamientos/manicura-rusa-cabina-bellvitge.webp" width="1200" height="1500" loading="lazy" decoding="async"
-                 alt="Manicura rusa en la cabina de Nataly Prestige Bellvitge, L'Hospitalet">
+            <img class="media-photo" src="./assets/img/tratamientos/manicura-rusa-cabina-bellvitge.webp" width="1200" height="1500" loading="lazy" decoding="async"
+                 alt="Mesa de manicura con esmaltes semipermanentes en Nataly Prestige Bellvitge, L'Hospitalet" data-i18n-alt="mesa-de-manicura-con-esmaltes">
           </figure>
           <video class="reveal" src="./assets/video/manicura-rusa-reel.mp4" poster="./assets/video/manicura-rusa-reel.webp"
-                 width="1080" height="1920" controls muted playsinline preload="none"></video>
+                 width="720" height="900" controls muted playsinline preload="none"
+                 aria-label="Reel de manicura con semipermanente en Nataly Prestige Bellvitge" data-i18n-aria="reel-de-manicura-con-semipermanente"></video>
         </div>
-        <a class="row__link u-line mt-m" href="https://www.instagram.com/nataly.prestige/" target="_blank" rel="noopener">Más en Instagram @nataly.prestige</a>
+        <a class="row__link u-line mt-m" href="https://www.instagram.com/nataly.prestige/" target="_blank" rel="noopener" data-i18n="mas-en-instagram-nataly-prestige">Más en Instagram @nataly.prestige</a>
       </div>
     </section>
-    ================= FIN FOTOS Y REELS ================= -->
 
     <!-- ================= ANTES Y DESPUÉS ================= -->
     <section class="section" aria-labelledby="cuidados-title">

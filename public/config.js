@@ -25,7 +25,7 @@
                                 -en / -ru (12/12/2026). "general" va al perfil.
                                 Micropigmentación y Plasmage van a "valoracion-gratuita" (con copias -en / -ru).
    [ ] duraciones.* ........... minutos de HIFU, limpieza y micropigmentación.
-   [x] precios.manicuraRusa ... 30 € confirmado (11/12/2026); JSON-LD de manicura-rusa.html actualizado.
+   [x] precios.manicuraRusa ... 30 € confirmado (11/12/2026); JSON-LD de manicura-rusa.html actualizado.
    [x] locales.lesCorts ....... zona Metro Entença / Sants (11/12/2026).
    [ ] equipo.* ............... experiencia y formación reales de Nataliya (sección "Quién te atiende").
    [ ] legal.autorizacionMicro  nº de autorización sanitaria de micropigmentación (Bellvitge).
@@ -57,9 +57,9 @@ window.NP_CONFIG = {
       micro:      "Hola Nataly, quiero pedir la valoración gratuita de micropigmentación.",
       plasmage:   "Hola Nataly, quiero pedir una valoración gratuita de Plasmage.",
       bono:       "Hola Nataly, quiero comprar un bono 5+1. ¿Me cuentas cómo va?",
-      bonoRadiofrecuencia: "Hola Nataly, quiero el bono 5+1 de radiofrecuencia facial (175 €). ¿Cómo lo pago?",
-      bonoPresoterapia:    "Hola Nataly, quiero el bono 5+1 de presoterapia (150 €). ¿Cómo lo pago?",
-      bonoAntiacne:        "Hola Nataly, quiero el bono 5+1 del tratamiento antiacné (375 €). ¿Cómo lo pago?",
+      bonoRadiofrecuencia: "Hola Nataly, quiero el bono 5+1 de radiofrecuencia facial (175 €). ¿Cómo lo pago?",
+      bonoPresoterapia:    "Hola Nataly, quiero el bono 5+1 de presoterapia (150 €). ¿Cómo lo pago?",
+      bonoAntiacne:        "Hola Nataly, quiero el bono 5+1 del tratamiento antiacné (375 €). ¿Cómo lo pago?",
       regalo:     "Hola, quiero una tarjeta regalo. ¿Me cuentas cómo funciona?",
       // Selector de la tarjeta regalo (index.html #regalo): {opcion}, {importe} y {para} los rellena script.js.
       regaloElegida: "Hola Nataly, quiero una tarjeta regalo: {opcion} ({importe}).{para} ¿Cómo la pago?",
@@ -89,8 +89,8 @@ window.NP_CONFIG = {
     tipos: {
       general: "",                       // perfil con todos los eventos
       faciales: "faciales",
-      hifu: { es: "hifu-facial-completo", en: "faciales-en", ru: "faciales-ru" },          // 120 € rostro y cuello
-      hifuRostro: { es: "hifu-facial-sin-cuello", en: "hifu-facial-sin-cuello-en", ru: "hifu-facial-sin-cuello-ru" },  // 100 € solo rostro
+      hifu: { es: "hifu-facial-completo", en: "faciales-en", ru: "faciales-ru" },          // 120 € rostro y cuello
+      hifuRostro: { es: "hifu-facial-sin-cuello", en: "hifu-facial-sin-cuello-en", ru: "hifu-facial-sin-cuello-ru" },  // 100 € solo rostro
       limpieza: { es: "limpieza-facial-profunda-8-pasos-60", en: "faciales-en", ru: "faciales-ru" },
       micro: { es: "valoracion-gratuita", en: "valoracion-gratuita-en", ru: "valoracion-gratuita-ru" },      // nadie reserva la sesión de 2 h sin valoración previa
       plasmage: { es: "valoracion-gratuita", en: "valoracion-gratuita-en", ru: "valoracion-gratuita-ru" },   // solo valoración (20 min)
@@ -118,39 +118,39 @@ window.NP_CONFIG = {
 
   /* --- Carta oficial (IVA incluido). Referencia para mantener el HTML y el JSON-LD al día. --- */
   precios: {
-    hifuRostroCuello: "120 €",   // incluye limpieza profunda, HIFU en rostro y cuello, mascarilla y fototerapia LED
-    hifuRostro: "100 €",         // sin cuello
-    limpieza: "60 €",            // 8 pasos
-    limpiezaPrimeraVisita: "54 €", // con el 10 % de primera visita
-    micropigmentacion: "250 €",  // cejas, labios, eyeliner clásico o difuminado
-    lineaPestanas: "120 €",
-    retoqueMicro: "70 €",
-    radiofrecuencia: "35 €",
-    peelingQuimico: "70 €",
-    dermapen: "70 €",
-    antiacne: "75 €",
-    presoterapia: "30 €",
-    masajes: "40 €",           // descontracturante, reductor con electroestimulación o con presoterapia (1 h)
+    hifuRostroCuello: "120 €",   // incluye limpieza profunda, HIFU en rostro y cuello, mascarilla y fototerapia LED
+    hifuRostro: "100 €",         // sin cuello
+    limpieza: "60 €",            // 8 pasos
+    limpiezaPrimeraVisita: "54 €", // con el 10 % de primera visita
+    micropigmentacion: "250 €",  // cejas, labios, eyeliner clásico o difuminado
+    lineaPestanas: "120 €",
+    retoqueMicro: "70 €",
+    radiofrecuencia: "35 €",
+    peelingQuimico: "70 €",
+    dermapen: "70 €",
+    antiacne: "75 €",
+    presoterapia: "30 €",
+    masajes: "40 €",           // descontracturante, reductor con electroestimulación o con presoterapia (1 h)
     // Pestañas, depilación con cera y el resto de la carta: ver #carta en index.html.
-    peelingCarbono: "70 €",
-    rejuvenecimientoLaser: "70 €",
-    eliminacionLaser: "45 €",
-    fotodepilacion: "Desde 30 €",
+    peelingCarbono: "70 €",
+    rejuvenecimientoLaser: "70 €",
+    eliminacionLaser: "45 €",
+    fotodepilacion: "Desde 30 €",
     // Manicura y pedicura (carta oficial 11/12/2026)
-    esmaltadoSemipermanente: "15 €",
-    manicuraCompleta: "20 €",
-    manicuraRusa: "30 €",        // manicura completa con cutículas y semipermanente (técnica rusa)
-    pedicuraProfunda: "30 €",    // pedicura estética profunda (redacción acotada: ver CLAUDE.md §5)
-    pedicuraProfundaSemipermanente: "40 €",
-    packManosPies: "45 €",
+    esmaltadoSemipermanente: "15 €",
+    manicuraCompleta: "20 €",
+    manicuraRusa: "30 €",        // manicura completa con cutículas y semipermanente (técnica rusa)
+    pedicuraProfunda: "30 €",    // pedicura estética profunda (redacción acotada: ver CLAUDE.md §5)
+    pedicuraProfundaSemipermanente: "40 €",
+    packManosPies: "45 €",
     unasGelAcrilicas: "Consultar"
   },
 
   /* --- Descuentos (NO acumulables): se muestran en index.html, limpieza-facial.html y condiciones.html --- */
   descuentos: {
     primeraVisita: "10 %",       // se comprueba el teléfono en el centro antes de aplicarlo
-    amiga: "10 €",               // para cada una, solo en servicios de 40 € o más
-    amigaMinimo: "40 €"
+    amiga: "10 €",               // para cada una, solo en servicios de 40 € o más
+    amigaMinimo: "40 €"
   },
 
   /* --- Valoración previa --- */

@@ -483,7 +483,9 @@
   .prices { display: grid; gap: 10px; }
   .prices div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line-soft); }
   .prices dt { font-size: .84rem; color: var(--muted); order: 2; text-align: right; }
-  .prices dd { font-family: var(--serif); font-size: 2rem; line-height: 1; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+  .prices dd { font-family: var(--serif); font-size: 2rem; line-height: 1; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; flex-shrink: 0; }
+  /* Importes: «30 €» nunca se parte (en el texto corrido, espacio de no separación antes de €). */
+  .tag-bono, .gift__value { white-space: nowrap; }
   .row__actions { display: grid; gap: 14px; justify-items: start; }
   .row__actions .btn { width: 100%; }
   .row__link { font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); padding-block: 4px; }
@@ -1199,6 +1201,12 @@
   .media-grid img, .media-grid video { width: 100%; height: auto; border: 1px solid var(--line); background: var(--cream); object-fit: cover; }
   .media-grid img { aspect-ratio: 4 / 5; }
   .media-grid video { aspect-ratio: 9 / 16; }
+  /* Foto + reel del mismo alto (4:5) en las páginas de servicio; --solo = un único reel sin foto. */
+  .media-grid--pair video { aspect-ratio: 4 / 5; }
+  .media-grid--solo { max-width: 420px; }
+  /* Galería del local: fotos horizontales 4:3; un hueco sin foto no deja columna vacía. */
+  .gallery .media-grid img { aspect-ratio: 4 / 3; }
+  .media-grid figure:not(:has(img)) { display: none; }
 
   /* Textos legales */
   .prose { max-width: 760px; }
