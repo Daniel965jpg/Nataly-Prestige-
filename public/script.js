@@ -685,6 +685,195 @@
     window.addEventListener("scroll", update, { passive: true });
   }
 
+  /* Tarjeta regalo: radios desde tarjetaRegalo.opciones, importe libre (mínimo de config), campo
+     «Para» en vivo sobre la maqueta y enlace a WhatsApp con la opción, el importe y el nombre.
+     Escritorio con ratón: inclinación 3D (±8°) y brillo que sigue al puntero, solo con variables CSS.
+     Móvil o sin ratón: el brillo cruza una vez al entrar en pantalla y al cambiar de opción.
+     Movimiento reducido: ni inclinación ni brillo. */
+  var giftForm = document.querySelector("[data-gift-form]");
+  if (giftForm) initGift(giftForm);
+
+  function initGift(form) {
+    var tr = C.tarjetaRegalo || {};
+    var opciones = (tr.opciones || []).filter(function (o) { return o && o.concepto && (o.libre || o.importe > 0); });
+    var box = form.querySelector("[data-gift-options]");
+    var amountWrap = form.querySelector("[data-gift-amount]");
+    var amount = amountWrap.querySelector("input");
+    var help = form.querySelector("[data-gift-help]");
+    var toInput = form.querySelector("[data-gift-to]");
+    var waBtn = form.querySelector("[data-gift-wa]");
+    var stage = document.querySelector("[data-gift-stage]");
+    var card = stage && stage.querySelector("[data-gift-card]");
+    var shine = stage && stage.querySelector("[data-gift-shine]");
+    var out = {
+      concept: stage && stage.querySelector("[data-gift-concept]"),
+      detail: stage && stage.querySelector("[data-gift-detail]"),
+      name: stage && stage.querySelector("[data-gift-name]"),
+      price: stage && stage.querySelector("[data-gift-price]")
+    };
+    var noMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    var eur = function (n) { return fmt(t("js:eur", "{n} €"), { n: n }); };
+    var minOf = function (o) { return Math.max(30, Number(o.minimo) || 30); };
+
+    // Radios reales construidos desde config.js (sustituyen al respaldo del HTML).
+    if (opciones.length) {
+      box.textContent = "";
+      opciones.forEach(function (o, i) {
+        var label = el("label", "gift__choice");
+        var input = el("input");
+        input.type = "radio";
+        input.name = "gift-opcion";
+        input.value = String(i);
+        if (i === 0) input.checked = true;
+        label.appendChild(input);
+        label.appendChild(el("span", "gift__choice-name"));
+        label.appendChild(el("span", "gift__choice-price"));
+        box.appendChild(label);
+      });
+    } else {
+      opciones = $$("input", box).map(function () { return null; });   // sin config: solo el respaldo estático
+    }
+    var radios = $$("input[type=radio]", box);
+
+    var current = function () {
+      var i = 0;
+      radios.some(function (r, k) { if (r.checked) { i = k; return true; } return false; });
+      return { index: i, opcion: opciones[i] };
+    };
+
+    function labelOptions() {
+      radios.forEach(function (r, i) {
+        var o = opciones[i];
+        if (!o) return;
+        var label = r.parentNode;
+        label.querySelector(".gift__choice-name").textContent = cfgText(o.concepto);
+        label.querySelector(".gift__choice-price").textContent = o.libre ? "≥ " + eur(minOf(o)) : eur(o.importe);
+      });
+      toInput.placeholder = t("js:gift-to-ph", "Nombre de quien la recibe");
+    }
+
+    // Estado actual: importe válido o mensaje de error (solo se muestra cuando ya han escrito algo).
+    function state() {
+      var c = current();
+      var o = c.opcion;
+      if (!o) return null;
+      var min = minOf(o);
+      var value = o.libre ? Math.round(Number(amount.value)) : Number(o.importe);
+      var valid = !o.libre || (amount.value !== "" && value >= min);
+      return { o: o, min: min, value: value, valid: valid, name: toInput.value.trim().replace(/\s+/g, " ") };
+    }
+
+    function waHref(s) {
+      var msgs = (C.whatsapp || {}).mensajes || {};
+      var text = fmt(t("wa:regaloElegida", msgs.regaloElegida || "Hola Nataly, quiero una tarjeta regalo: {opcion} ({importe}).{para} ¿Cómo la pago?"), {
+        opcion: cfgText(s.o.concepto) + (s.o.detalle && !s.o.libre ? " · " + cfgText(s.o.detalle) : ""),
+        importe: eur(s.value),
+        para: s.name ? fmt(t("wa:regaloPara", msgs.regaloPara || " Es para {nombre}."), { nombre: s.name }) : ""
+      });
+      return "https://wa.me/" + wa.numero + "?text=" + encodeURIComponent(text + waSuffix);
+    }
+
+    function update() {
+      var s = state();
+      radios.forEach(function (r) { r.parentNode.classList.toggle("is-checked", r.checked); });
+      if (!s) return;
+      amountWrap.hidden = !s.o.libre;
+      amount.min = String(s.min);
+      amount.placeholder = String(s.min);
+      var showError = s.o.libre && !s.valid && amount.value !== "";
+      help.textContent = fmt(t("js:gift-min", "Mínimo {min}."), { min: eur(s.min) });
+      help.classList.toggle("is-error", showError);
+      if (showError) amount.setAttribute("aria-invalid", "true"); else amount.removeAttribute("aria-invalid");
+
+      if (out.concept) {
+        var concept = s.o.libre ? t("js:gift-free-title", "Un regalo a tu medida") : cfgText(s.o.concepto);
+        out.concept.textContent = concept;
+        out.concept.classList.toggle("is-long", concept.length > 22);
+        out.detail.textContent = s.o.detalle ? cfgText(s.o.detalle) : "";
+        out.name.textContent = s.name;
+        out.price.textContent = s.valid ? eur(s.value) : eur("—");
+      }
+
+      if (wa.numero) {
+        if (s.valid) {
+          waBtn.href = waHref(s);
+          waBtn.removeAttribute("aria-disabled");
+        } else {
+          waBtn.href = waUrl("regalo");
+          waBtn.setAttribute("aria-disabled", "true");
+        }
+      }
+    }
+
+    // Sin importe válido no se abre WhatsApp: se lleva el foco al campo y se explica el mínimo.
+    waBtn.addEventListener("click", function (e) {
+      var s = state();
+      if (s && !s.valid) {
+        e.preventDefault();
+        help.classList.add("is-error");
+        amount.setAttribute("aria-invalid", "true");
+        amount.focus();
+      }
+    });
+    form.addEventListener("submit", function (e) { e.preventDefault(); if (!waBtn.hasAttribute("aria-disabled")) waBtn.click(); });
+
+    form.addEventListener("change", function (e) {
+      if (e.target.name === "gift-opcion") {
+        update();
+        sweep();
+        if (current().opcion && current().opcion.libre && !amount.value) amount.focus();
+      }
+    });
+    amount.addEventListener("input", update);
+    toInput.addEventListener("input", update);
+
+    labelOptions();
+    update();
+    langHooks.push(function () { labelOptions(); update(); });
+
+    /* ----- Brillo e inclinación ----- */
+    if (!card || !shine) return;
+
+    function sweep() {
+      if (!shine || noMotion.matches || stage.classList.contains("is-tilt")) return;
+      shine.classList.remove("is-sweep");
+      void shine.offsetWidth;                       // reinicia la animación CSS
+      shine.classList.add("is-sweep");
+    }
+    shine.addEventListener("animationend", function () { shine.classList.remove("is-sweep"); });
+
+    if ("IntersectionObserver" in window) {
+      var seen = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          seen.disconnect();
+          setTimeout(sweep, 350);                     // tras la entrada .reveal
+        });
+      }, { threshold: 0.6 });
+      seen.observe(card);
+    }
+
+    var MAX = 8;
+    var reset = function () {
+      stage.classList.remove("is-tilt");
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+      card.style.setProperty("--sx", "-110%");
+    };
+    stage.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse" || !finePointer.matches || noMotion.matches) return;
+      var r = card.getBoundingClientRect();
+      var x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      var y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+      stage.classList.add("is-tilt");
+      card.style.setProperty("--ry", ((x - 0.5) * 2 * MAX).toFixed(2) + "deg");
+      card.style.setProperty("--rx", ((0.5 - y) * 2 * MAX).toFixed(2) + "deg");
+      card.style.setProperty("--sx", (-110 + x * 360).toFixed(1) + "%");
+    });
+    stage.addEventListener("pointerleave", reset);
+  }
+
   /* Selector ES · EN · RU: enlaces ?lang= (funcionan también al copiarlos), cambio en caliente con JS. */
   $$(".lang-switch [data-lang]").forEach(function (a) {
     a.addEventListener("click", function (e) {

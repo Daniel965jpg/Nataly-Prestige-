@@ -22,7 +22,8 @@
    ---------------------------------------------------------------------
    [x] resenas.lista .......... 6 reseñas LITERALES de Google cargadas el 10/12/2026.
    [x] reservas.tipos.* ....... eventos de Cal.com por tratamiento, con versiones ocultas
-                                -en / -ru (12/12/2026). Plasmage y "general" van al perfil.
+                                -en / -ru (12/12/2026). "general" va al perfil.
+                                Micropigmentación y Plasmage van a "valoracion-gratuita" (con copias -en / -ru).
    [ ] duraciones.* ........... minutos de HIFU, limpieza y micropigmentación.
    [x] precios.manicuraRusa ... 30 € confirmado (11/12/2026); JSON-LD de manicura-rusa.html actualizado.
    [x] locales.lesCorts ....... zona Metro Entença / Sants (11/12/2026).
@@ -60,6 +61,9 @@ window.NP_CONFIG = {
       bonoPresoterapia:    "Hola Nataly, quiero el bono 5+1 de presoterapia (150 €). ¿Cómo lo pago?",
       bonoAntiacne:        "Hola Nataly, quiero el bono 5+1 del tratamiento antiacné (375 €). ¿Cómo lo pago?",
       regalo:     "Hola, quiero una tarjeta regalo. ¿Me cuentas cómo funciona?",
+      // Selector de la tarjeta regalo (index.html #regalo): {opcion}, {importe} y {para} los rellena script.js.
+      regaloElegida: "Hola Nataly, quiero una tarjeta regalo: {opcion} ({importe}).{para} ¿Cómo la pago?",
+      regaloPara:    " Es para {nombre}.",
       lesCorts:   "Hola Nataly, quiero pedir cita en Les Corts (C/ de Berlín, 86).",
       manicura:   "Hola Nataly, me interesa la manicura rusa. ¿Qué huecos tienes?",
       valoracion: "Hola Nataly, quiero pedir una valoración."
@@ -86,12 +90,12 @@ window.NP_CONFIG = {
       general: "",                       // perfil con todos los eventos
       faciales: "faciales",
       hifu: { es: "hifu-facial-completo", en: "faciales-en", ru: "faciales-ru" },          // 120 € rostro y cuello
-      hifuRostro: { es: "hifu-facial-sin-cuello", en: "faciales-en", ru: "faciales-ru" },  // 100 € solo rostro
+      hifuRostro: { es: "hifu-facial-sin-cuello", en: "hifu-facial-sin-cuello-en", ru: "hifu-facial-sin-cuello-ru" },  // 100 € solo rostro
       limpieza: { es: "limpieza-facial-profunda-8-pasos-60", en: "faciales-en", ru: "faciales-ru" },
-      micro: "micropigmentacion",        // incluye la valoración previa
-      plasmage: "",                      // solo valoración: perfil general
+      micro: { es: "valoracion-gratuita", en: "valoracion-gratuita-en", ru: "valoracion-gratuita-ru" },      // nadie reserva la sesión de 2 h sin valoración previa
+      plasmage: { es: "valoracion-gratuita", en: "valoracion-gratuita-en", ru: "valoracion-gratuita-ru" },   // solo valoración (20 min)
       manicura: "manicura-pedicura",
-      valoracion: "",
+      valoracion: { es: "valoracion-gratuita", en: "valoracion-gratuita-en", ru: "valoracion-gratuita-ru" },
       laser: { es: "laser-fotodepilacion", en: "laser-en", ru: "laser-ru" },
       pestanas: "pestanas",
       depilacion: "depilacion",
@@ -161,7 +165,25 @@ window.NP_CONFIG = {
     nominativos: true       // [CONFIRMAR] true = solo para la persona titular
   },
   tarjetaRegalo: {
-    caducidadMeses: 12
+    caducidadMeses: 12,
+    /* Opciones del selector de la web (index.html #regalo) y del generador (herramientas/generador-tarjeta.html).
+       Importe en euros; "detalle" (opcional) va bajo el concepto. Si se cambian textos, traducirlos como "cfg:<texto>" en i18n. */
+    opciones: [
+      { concepto: "Limpieza facial profunda", detalle: "Poro a poro · 8 pasos", importe: 60 },
+      { concepto: "HIFU facial completo", detalle: "Rostro y cuello", importe: 120 },
+      { concepto: "Bono 5+1 Radiofrecuencia facial", detalle: "6 sesiones · la sexta gratis", importe: 175 },
+      { concepto: "Bono 5+1 Presoterapia", detalle: "6 sesiones · la sexta gratis", importe: 150 },
+      { concepto: "Bono 5+1 Tratamiento antiacné", detalle: "6 sesiones · la sexta gratis", importe: 375 },
+      { concepto: "Importe libre", libre: true, minimo: 30 }
+    ],
+    /* Textos de campaña con fecha (index.html, links.html y condiciones.html). Vacío = no se muestra.
+       Si se cambian, añadir su traducción como "cfg:<texto>" en i18n/en.json e i18n/ru.json. */
+    campana: {
+      etiqueta: "Navidad y Reyes",
+      enlace: "Tarjeta regalo de Navidad y Reyes",
+      plazo: "Encargos digitales hasta el 5 de enero.",
+      plazoCondiciones: "Los encargos digitales de Navidad se atienden hasta el 5 de enero."
+    }
   },
 
   /* --- Locales ---
@@ -253,6 +275,6 @@ window.NP_CONFIG = {
   /* --- Redes --- */
   redes: {
     instagram: "https://www.instagram.com/nataly.prestige/",
-    resenasGoogle: "https://g.page/r/CSb-3YBS3acOEBM/review"   // ficha de Google de Bellvitge (ver y escribir reseñas)
+    resenasGoogle: "https://g.page/r/CSb-3YBS3acOEBM/review"   // formulario para escribir reseña (QR del mostrador y WhatsApp post-cita); /links usa locales.bellvitge.maps para leerlas
   }
 };
