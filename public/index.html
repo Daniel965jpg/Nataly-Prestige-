@@ -296,7 +296,7 @@
                   <li data-i18n="hifu-en-cuello-y-papada">HIFU en cuello y papada</li>
                   <li data-i18n="mascarilla">Mascarilla</li>
                   <li data-i18n="fototerapia-led">Fototerapia LED</li>
-                </ol>
+              </ol>
               </div>
             </div>
             <div class="row__aside">
@@ -361,12 +361,12 @@
               <details class="more">
                 <summary data-i18n="ver-todos-los-precios">Ver todos los precios <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-plus"></use></svg></summary>
                 <ul class="price-rows">
-                  <li><span data-i18n="cejas">Cejas</span><span>250 €</span></li>
-                  <li><span data-i18n="labios">Labios</span><span>250 €</span></li>
-                  <li><span data-i18n="eyeliner-clasico">Eyeliner clásico</span><span>250 €</span></li>
-                  <li><span data-i18n="eyeliner-difuminado">Eyeliner difuminado</span><span>250 €</span></li>
-                  <li><span data-i18n="linea-entre-pestanas">Línea entre pestañas</span><span>120 €</span></li>
-                  <li><span data-i18n="retoque">Retoque</span><span>70 €</span></li>
+                <li><span data-i18n="cejas">Cejas</span><span>250 €</span></li>
+                <li><span data-i18n="labios">Labios</span><span>250 €</span></li>
+                <li><span data-i18n="eyeliner-clasico">Eyeliner clásico</span><span>250 €</span></li>
+                <li><span data-i18n="eyeliner-difuminado">Eyeliner difuminado</span><span>250 €</span></li>
+                <li><span data-i18n="linea-entre-pestanas">Línea entre pestañas</span><span>120 €</span></li>
+                <li><span data-i18n="retoque">Retoque</span><span>70 €</span></li>
                 </ul>
                 <p class="note" data-i18n="siempre-con-valoracion-previa-gratuita">Siempre con valoración previa gratuita de 20 minutos.</p>
               </details>
@@ -550,8 +550,8 @@
 
     <!-- ================= TARJETA REGALO =================
          Las opciones salen de tarjetaRegalo.opciones (config.js); las de abajo son el respaldo sin JS.
-         La tarjeta de la derecha es una maqueta decorativa (estética «Sello» de herramientas/generador-tarjeta.html):
-         se actualiza en vivo con la opción, el importe y el nombre. El código NP-7K4M-26 es solo de ejemplo. -->
+         La tarjeta es una maqueta decorativa de las dos caras de herramientas/generador-tarjeta.html (anverso y reverso
+         con el QR a /cita): el anverso se actualiza en vivo con la opción, el importe y el nombre; el botón la gira. El código NP-7K4M-26 es solo de ejemplo. -->
     <section class="section section--cream section--gift" id="regalo" aria-labelledby="regalo-title">
       <div class="container gift">
         <div class="gift__intro reveal">
@@ -560,24 +560,55 @@
           <p class="lead mt-s" data-i18n="regala-un-tratamiento-de-verdad-la">Regala un tratamiento de verdad. La preparamos en el centro o te la enviamos por WhatsApp para que llegue a tiempo.</p>
         </div>
 
-        <div class="gift__stage reveal" data-gift-stage aria-hidden="true">
-          <div class="gift__card" data-gift-card>
-            <span class="gift__shine" data-gift-shine></span>
-            <div class="gift__inner">
-              <span class="gift__seal" translate="no">NP</span>
-              <span class="gift__label" data-i18n="tarjeta-regalo">Tarjeta regalo</span>
-              <span class="gift__tagline" data-i18n="un-momento-para-ti">Un momento para ti</span>
-              <span class="gift__concept" data-gift-concept>Limpieza facial profunda</span>
-              <span class="gift__detail" data-gift-detail>Poro a poro · 8 pasos</span>
-              <span class="gift__rule"></span>
-              <span class="gift__fields">
-                <span class="gift__field"><span data-i18n="para">Para</span><span class="gift__value" data-gift-name></span></span>
-                <span class="gift__field"><span data-i18n="importe">Importe</span><span class="gift__value" data-gift-price>60 €</span></span>
-              </span>
-              <span class="gift__code" translate="no">NP-7K4M-26</span>
-              <span class="gift__foot" data-i18n="nataly-prestige-bellvitge">Nataly Prestige · Bellvitge</span>
+        <div class="gift__stage reveal" data-gift-stage>
+          <div class="gift__flip" aria-hidden="true">
+            <div class="gift__aura">
+              <svg class="gift__spark gift__spark--1" viewBox="0 0 24 24" focusable="false"><path d="M12 0C12.5 7.6 16.4 11.5 24 12 16.4 12.5 12.5 16.4 12 24 11.5 16.4 7.6 12.5 0 12 7.6 11.5 11.5 7.6 12 0Z"/></svg>
+              <svg class="gift__spark gift__spark--2" viewBox="0 0 24 24" focusable="false"><path d="M12 0C12.5 7.6 16.4 11.5 24 12 16.4 12.5 12.5 16.4 12 24 11.5 16.4 7.6 12.5 0 12 7.6 11.5 11.5 7.6 12 0Z"/></svg>
+              <svg class="gift__spark gift__spark--3" viewBox="0 0 24 24" focusable="false"><path d="M12 0C12.5 7.6 16.4 11.5 24 12 16.4 12.5 12.5 16.4 12 24 11.5 16.4 7.6 12.5 0 12 7.6 11.5 11.5 7.6 12 0Z"/></svg>
+              <svg class="gift__spark gift__spark--4" viewBox="0 0 24 24" focusable="false"><path d="M12 0C12.5 7.6 16.4 11.5 24 12 16.4 12.5 12.5 16.4 12 24 11.5 16.4 7.6 12.5 0 12 7.6 11.5 11.5 7.6 12 0Z"/></svg>
+              <svg class="gift__spark gift__spark--5" viewBox="0 0 24 24" focusable="false"><path d="M12 0C12.5 7.6 16.4 11.5 24 12 16.4 12.5 12.5 16.4 12 24 11.5 16.4 7.6 12.5 0 12 7.6 11.5 11.5 7.6 12 0Z"/></svg>
+            </div>
+            <div class="gift__card" data-gift-card>
+              <div class="gift__face gift__face--front">
+                <div class="gift__inner">
+                  <span class="gift__seal" translate="no">NP</span>
+                  <span class="gift__label" data-i18n="tarjeta-regalo">Tarjeta regalo</span>
+                  <span class="gift__tagline" data-i18n="un-momento-para-ti">Un momento para ti</span>
+                  <span class="gift__concept" data-gift-concept>Limpieza facial profunda</span>
+                  <span class="gift__detail" data-gift-detail>Poro a poro · 8 pasos</span>
+                  <span class="gift__rule"></span>
+                  <span class="gift__fields">
+                    <span class="gift__field"><span data-i18n="para">Para</span><span class="gift__value" data-gift-name></span></span>
+                    <span class="gift__field"><span data-i18n="importe">Importe</span><span class="gift__value" data-gift-price>60 €</span></span>
+                  </span>
+                  <span class="gift__code" translate="no">NP-7K4M-26</span>
+                  <span class="gift__foot" data-i18n="nataly-prestige-bellvitge">Nataly Prestige · Bellvitge</span>
+                </div>
+              </div>
+              <div class="gift__face gift__face--back">
+                <div class="gift__inner gift__inner--back">
+                  <svg class="gift__qr" viewBox="0 0 37 37" focusable="false"><path d="M4 4h7v1h-7zM13 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM22 4h3v1h-3zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h2v1h-2zM17 5h1v1h-1zM19 5h1v1h-1zM21 5h2v1h-2zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h2v1h-2zM15 6h1v1h-1zM17 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM18 7h4v1h-4zM23 7h2v1h-2zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM15 8h2v1h-2zM18 8h1v1h-1zM20 8h2v1h-2zM23 8h1v1h-1zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM18 9h2v1h-2zM21 9h1v1h-1zM23 9h2v1h-2zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM17 11h1v1h-1zM20 11h3v1h-3zM24 11h1v1h-1zM5 12h3v1h-3zM9 12h2v1h-2zM14 12h4v1h-4zM21 12h3v1h-3zM30 12h2v1h-2zM4 13h1v1h-1zM6 13h4v1h-4zM13 13h1v1h-1zM15 13h2v1h-2zM20 13h1v1h-1zM22 13h2v1h-2zM25 13h2v1h-2zM28 13h1v1h-1zM32 13h1v1h-1zM4 14h4v1h-4zM9 14h2v1h-2zM12 14h2v1h-2zM16 14h1v1h-1zM21 14h1v1h-1zM26 14h1v1h-1zM29 14h1v1h-1zM31 14h1v1h-1zM4 15h3v1h-3zM8 15h1v1h-1zM11 15h2v1h-2zM16 15h1v1h-1zM18 15h3v1h-3zM22 15h3v1h-3zM27 15h1v1h-1zM32 15h1v1h-1zM5 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM29 16h4v1h-4zM4 17h1v1h-1zM8 17h1v1h-1zM11 17h3v1h-3zM16 17h1v1h-1zM18 17h1v1h-1zM23 17h1v1h-1zM26 17h2v1h-2zM29 17h4v1h-4zM4 18h1v1h-1zM7 18h1v1h-1zM9 18h2v1h-2zM12 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM23 18h1v1h-1zM25 18h1v1h-1zM27 18h3v1h-3zM31 18h2v1h-2zM4 19h4v1h-4zM11 19h2v1h-2zM17 19h1v1h-1zM20 19h1v1h-1zM23 19h4v1h-4zM28 19h2v1h-2zM6 20h1v1h-1zM10 20h1v1h-1zM12 20h2v1h-2zM18 20h2v1h-2zM22 20h4v1h-4zM27 20h3v1h-3zM31 20h1v1h-1zM6 21h1v1h-1zM8 21h2v1h-2zM14 21h1v1h-1zM16 21h1v1h-1zM20 21h3v1h-3zM24 21h1v1h-1zM27 21h1v1h-1zM4 22h1v1h-1zM9 22h4v1h-4zM14 22h1v1h-1zM16 22h1v1h-1zM19 22h1v1h-1zM24 22h1v1h-1zM26 22h2v1h-2zM7 23h2v1h-2zM14 23h1v1h-1zM16 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM25 23h2v1h-2zM29 23h4v1h-4zM5 24h2v1h-2zM8 24h3v1h-3zM13 24h4v1h-4zM18 24h1v1h-1zM21 24h2v1h-2zM24 24h8v1h-8zM12 25h3v1h-3zM16 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM24 25h1v1h-1zM28 25h2v1h-2zM31 25h2v1h-2zM4 26h7v1h-7zM13 26h2v1h-2zM17 26h2v1h-2zM21 26h4v1h-4zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h3v1h-3zM16 27h2v1h-2zM20 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM15 28h2v1h-2zM19 28h1v1h-1zM21 28h1v1h-1zM24 28h8v1h-8zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM18 29h1v1h-1zM23 29h1v1h-1zM28 29h1v1h-1zM31 29h1v1h-1zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h2v1h-2zM17 30h1v1h-1zM24 30h1v1h-1zM27 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h2v1h-2zM15 31h1v1h-1zM17 31h1v1h-1zM19 31h1v1h-1zM24 31h2v1h-2zM28 31h2v1h-2zM31 31h1v1h-1zM4 32h7v1h-7zM13 32h1v1h-1zM15 32h4v1h-4zM20 32h1v1h-1zM22 32h6v1h-6zM31 32h1v1h-1z"/></svg>
+                  <span class="gift__scan" data-i18n="escanea-para-reservar-tu-cita-e-indica">Escanea para reservar tu cita<br>e indica tu código en Notas.</span>
+                  <span class="gift__url" translate="no">natalyprestige.com/cita</span>
+                  <span class="gift__rule"></span>
+                  <span class="gift__label" data-i18n="condiciones">Condiciones</span>
+                  <span class="gift__terms">
+                    <span data-i18n="valida-12-meses-desde-su-emision-un-solo">Válida 12 meses desde su emisión · Un solo uso</span>
+                    <span data-i18n="canjeable-unicamente-presentando-el-codigo">Canjeable únicamente presentando el código</span>
+                    <span data-i18n="no-acumulable-con-otras-promociones-ni">No acumulable con otras promociones ni descuentos</span>
+                  </span>
+                  <span class="gift__foot"><span data-i18n="metro-l1-bellvitge">Metro L1 Bellvitge</span> · <span translate="no">@nataly.prestige</span></span>
+                </div>
+              </div>
             </div>
           </div>
+
+          <button class="gift__turn" type="button" data-gift-turn hidden>
+            <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-turn"></use></svg>
+            <span data-gift-turn-front data-i18n="ver-reverso">Ver reverso</span>
+            <span data-gift-turn-back data-i18n="ver-anverso" hidden>Ver anverso</span>
+          </button>
         </div>
 
         <form class="gift__form reveal" data-gift-form novalidate>
@@ -615,7 +646,9 @@
               <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-arrow"></use></svg>
             </a>
           </div>
+        </form>
 
+        <div class="gift__info reveal">
           <ol class="gift__steps">
             <li><span data-i18n="elige-tratamiento-bono-o-importe"><strong>Elige</strong> tratamiento, bono o importe</span></li>
             <li><span data-i18n="paga-por-bizum-desde-whatsapp"><strong>Paga por Bizum</strong> desde WhatsApp</span></li>
@@ -623,7 +656,7 @@
           </ol>
           <p class="gift__deadline" data-cfg="tarjetaRegalo.campana.plazo" data-cfg-wrap>Encargos digitales hasta el 5 de enero.</p>
           <p class="note" data-i18n="valida-12-meses-envio-digital-el-mismo">Válida 12 meses. Envío digital el mismo día por WhatsApp o email, o impresa en el centro. Sin descuentos adicionales.</p>
-        </form>
+        </div>
       </div>
     </section>
 
@@ -717,12 +750,12 @@
           <section class="menu-tabs__panel" id="carta-micro" aria-labelledby="carta-micro-title">
             <h3 class="menu-tabs__title" id="carta-micro-title" data-i18n="micropigmentacion">Micropigmentación</h3>
             <ul class="price-rows">
-              <li><span data-i18n="ojos-linea-entre-pestanas">Ojos · Línea entre pestañas</span><span>120 €</span></li>
-              <li><span data-i18n="ojos-eyeliner-clasico">Ojos · Eyeliner clásico</span><span>250 €</span></li>
-              <li><span data-i18n="ojos-eyeliner-difuminado">Ojos · Eyeliner difuminado</span><span>250 €</span></li>
-              <li><span data-i18n="cejas-micropigmentacion">Cejas · Micropigmentación</span><span>250 €</span></li>
-              <li><span data-i18n="labios-micropigmentacion">Labios · Micropigmentación</span><span>250 €</span></li>
-              <li><span data-i18n="retoque-de-micropigmentacion">Retoque de micropigmentación</span><span>70 €</span></li>
+            <li><span data-i18n="ojos-linea-entre-pestanas">Ojos · Línea entre pestañas</span><span>120 €</span></li>
+            <li><span data-i18n="ojos-eyeliner-clasico">Ojos · Eyeliner clásico</span><span>250 €</span></li>
+            <li><span data-i18n="ojos-eyeliner-difuminado">Ojos · Eyeliner difuminado</span><span>250 €</span></li>
+            <li><span data-i18n="cejas-micropigmentacion">Cejas · Micropigmentación</span><span>250 €</span></li>
+            <li><span data-i18n="labios-micropigmentacion">Labios · Micropigmentación</span><span>250 €</span></li>
+            <li><span data-i18n="retoque-de-micropigmentacion">Retoque de micropigmentación</span><span>70 €</span></li>
             </ul>
             <p class="note" data-i18n="siempre-con-valoracion-previa-gratuita-2">Siempre con valoración previa gratuita de 20 minutos. <a href="/micropigmentacion">Cómo trabajamos la micropigmentación</a></p>
             <p class="menu-tabs__cta"><a class="btn btn--primary" href="https://cal.com/natalyprestige/valoracion-gratuita" data-book="micro" target="_blank" rel="noopener" data-i18n="reservar-valoracion-de-micro">Reservar valoración</a></p>
@@ -734,10 +767,10 @@
               <li><span><a href="/hifu" data-i18n="hifu-facial-completo-con-cuello">HIFU facial completo con cuello</a> <small data-i18n="incluye-limpieza-profunda-rostro">Incluye limpieza profunda, rostro completo y cuello, mascarilla y fototerapia</small></span><span>120 €</span></li>
               <li><span><a href="/hifu" data-i18n="hifu-facial-sin-cuello">HIFU facial sin cuello</a></span><span>100 €</span></li>
               <li><span><a href="/limpieza-facial" data-i18n="limpieza-facial-profunda-poro-a-poro">Limpieza facial profunda poro a poro</a> <small data-i18n="preparacion-exfoliacion-con-particulas">Preparación, exfoliación con partículas, espátula ultrasónica, extracción poro a poro, alta frecuencia, ampolla con radiofrecuencia, mascarilla y fototerapia · 54 € en tu primera visita (-10 %)</small></span><span>60 €</span></li>
-              <li><span data-i18n="radiofrecuencia-facial-bono-5-1-175">Radiofrecuencia facial <small class="tag-bono">Bono 5+1 · 175 €</small></span><span>35 €</span></li>
-              <li><span data-i18n="peeling-quimico-con-acidos">Peeling químico con ácidos</span><span>70 €</span></li>
+            <li><span data-i18n="radiofrecuencia-facial-bono-5-1-175">Radiofrecuencia facial <small class="tag-bono">Bono 5+1 · 175 €</small></span><span>35 €</span></li>
+            <li><span data-i18n="peeling-quimico-con-acidos">Peeling químico con ácidos</span><span>70 €</span></li>
               <li><span>Dermapen</span><span>70 €</span></li>
-              <li><span data-i18n="tratamiento-antiacne-bono-5-1-375">Tratamiento antiacné <small class="tag-bono">Bono 5+1 · 375 €</small></span><span>75 €</span></li>
+            <li><span data-i18n="tratamiento-antiacne-bono-5-1-375">Tratamiento antiacné <small class="tag-bono">Bono 5+1 · 375 €</small></span><span>75 €</span></li>
             </ul>
             <p class="note" data-i18n="bono-5-1-compra-5-sesiones-y-recibe-1">Bono 5+1: compra 5 sesiones y recibe 1 de regalo. <a href="#bonos">Ver los bonos</a></p>
             <p class="menu-tabs__cta"><a class="btn btn--primary" href="https://cal.com/natalyprestige/faciales" data-book="faciales" target="_blank" rel="noopener" data-i18n="reservar-tratamiento-facial">Reservar tratamiento facial</a></p>
@@ -746,10 +779,10 @@
           <section class="menu-tabs__panel" id="carta-laser" aria-labelledby="carta-laser-title">
             <h3 class="menu-tabs__title" id="carta-laser-title" data-i18n="laser-y-fotodepilacion">Láser y fotodepilación</h3>
             <ul class="price-rows">
-              <li><span data-i18n="peeling-de-carbono">Peeling de carbono</span><span>70 €</span></li>
-              <li><span data-i18n="rejuvenecimiento-facial-con-laser">Rejuvenecimiento facial con láser</span><span>70 €</span></li>
-              <li><span data-i18n="eliminacion-con-laser">Eliminación con láser</span><span>45 €</span></li>
-              <li><span data-i18n="fotodepilacion">Fotodepilación</span><span data-i18n="desde-30">Desde 30 €</span></li>
+            <li><span data-i18n="peeling-de-carbono">Peeling de carbono</span><span>70 €</span></li>
+            <li><span data-i18n="rejuvenecimiento-facial-con-laser">Rejuvenecimiento facial con láser</span><span>70 €</span></li>
+            <li><span data-i18n="eliminacion-con-laser">Eliminación con láser</span><span>45 €</span></li>
+            <li><span data-i18n="fotodepilacion">Fotodepilación</span><span data-i18n="desde-30">Desde 30 €</span></li>
             </ul>
             <p class="menu-tabs__cta"><a class="btn btn--primary" href="https://cal.com/natalyprestige/laser-fotodepilacion" data-book="laser" target="_blank" rel="noopener" data-i18n="reservar-laser">Reservar láser</a></p>
           </section>
@@ -757,9 +790,9 @@
           <section class="menu-tabs__panel" id="carta-plasmage" aria-labelledby="carta-plasmage-title">
             <h3 class="menu-tabs__title" id="carta-plasmage-title">Plasmage</h3>
             <ul class="price-rows">
-              <li><span data-i18n="parpados-sin-cirugia">Párpados sin cirugía</span><span data-i18n="valoracion-gratuita">Valoración gratuita</span></li>
-              <li><span data-i18n="cicatrices">Cicatrices</span><span data-i18n="valoracion-gratuita">Valoración gratuita</span></li>
-              <li><span data-i18n="manchas">Manchas</span><span data-i18n="valoracion-gratuita">Valoración gratuita</span></li>
+            <li><span data-i18n="parpados-sin-cirugia">Párpados sin cirugía</span><span data-i18n="valoracion-gratuita">Valoración gratuita</span></li>
+            <li><span data-i18n="cicatrices">Cicatrices</span><span data-i18n="valoracion-gratuita">Valoración gratuita</span></li>
+            <li><span data-i18n="manchas">Manchas</span><span data-i18n="valoracion-gratuita">Valoración gratuita</span></li>
             </ul>
             <p class="note" data-i18n="sin-precio-cerrado-te-damos">Sin precio cerrado: te damos presupuesto después de ver la zona. <a href="#plasmage">Cómo es la valoración</a></p>
             <p class="menu-tabs__cta"><a class="btn btn--primary" href="https://cal.com/natalyprestige/valoracion-gratuita" data-book="plasmage" target="_blank" rel="noopener" data-i18n="pedir-valoracion-gratuita">Pedir valoración gratuita</a></p>
@@ -768,10 +801,10 @@
           <section class="menu-tabs__panel" id="carta-pestanas" aria-labelledby="carta-pestanas-title">
             <h3 class="menu-tabs__title" id="carta-pestanas-title" data-i18n="pestanas">Pestañas</h3>
             <ul class="price-rows">
-              <li><span data-i18n="lifting-de-pestanas">Lifting de pestañas</span><span>45 €</span></li>
-              <li><span data-i18n="extensiones-1d">Extensiones 1D</span><span>45 €</span></li>
-              <li><span data-i18n="extensiones-23d">Extensiones 2–3D</span><span>55 €</span></li>
-              <li><span data-i18n="extensiones-35d">Extensiones 3–5D</span><span>65 €</span></li>
+            <li><span data-i18n="lifting-de-pestanas">Lifting de pestañas</span><span>45 €</span></li>
+            <li><span data-i18n="extensiones-1d">Extensiones 1D</span><span>45 €</span></li>
+            <li><span data-i18n="extensiones-23d">Extensiones 2–3D</span><span>55 €</span></li>
+            <li><span data-i18n="extensiones-35d">Extensiones 3–5D</span><span>65 €</span></li>
             </ul>
             <p class="menu-tabs__cta"><a class="btn btn--primary" href="https://cal.com/natalyprestige/pestanas" data-book="pestanas" target="_blank" rel="noopener" data-i18n="reservar-pestanas">Reservar pestañas</a></p>
           </section>
@@ -782,22 +815,22 @@
               <div>
                 <h4 class="menu-tabs__sub" data-i18n="femenina">Femenina</h4>
                 <ul class="price-rows">
-                  <li><span data-i18n="cejas">Cejas</span><span>10 €</span></li>
-                  <li><span data-i18n="piernas-completas">Piernas completas</span><span>15 €</span></li>
-                  <li><span data-i18n="axilas">Axilas</span><span>8 €</span></li>
-                  <li><span data-i18n="ingles-completas">Ingles completas</span><span>20 €</span></li>
-                  <li><span data-i18n="ingles-brasilenas">Ingles brasileñas</span><span>12 €</span></li>
+                <li><span data-i18n="cejas">Cejas</span><span>10 €</span></li>
+                <li><span data-i18n="piernas-completas">Piernas completas</span><span>15 €</span></li>
+                <li><span data-i18n="axilas">Axilas</span><span>8 €</span></li>
+                <li><span data-i18n="ingles-completas">Ingles completas</span><span>20 €</span></li>
+                <li><span data-i18n="ingles-brasilenas">Ingles brasileñas</span><span>12 €</span></li>
                 </ul>
               </div>
               <div>
                 <h4 class="menu-tabs__sub" data-i18n="masculina">Masculina</h4>
                 <ul class="price-rows">
-                  <li><span data-i18n="cejas">Cejas</span><span>10 €</span></li>
-                  <li><span data-i18n="piernas">Piernas</span><span>20 €</span></li>
-                  <li><span data-i18n="pubis-completo">Pubis completo</span><span>25 €</span></li>
-                  <li><span data-i18n="espalda">Espalda</span><span>20 €</span></li>
-                  <li><span data-i18n="pecho">Pecho</span><span>10 €</span></li>
-                  <li><span data-i18n="axilas">Axilas</span><span>10 €</span></li>
+                <li><span data-i18n="cejas">Cejas</span><span>10 €</span></li>
+                <li><span data-i18n="piernas">Piernas</span><span>20 €</span></li>
+                <li><span data-i18n="pubis-completo">Pubis completo</span><span>25 €</span></li>
+                <li><span data-i18n="espalda">Espalda</span><span>20 €</span></li>
+                <li><span data-i18n="pecho">Pecho</span><span>10 €</span></li>
+                <li><span data-i18n="axilas">Axilas</span><span>10 €</span></li>
                 </ul>
               </div>
             </div>
@@ -807,10 +840,10 @@
           <section class="menu-tabs__panel" id="carta-corporal" aria-labelledby="carta-corporal-title">
             <h3 class="menu-tabs__title" id="carta-corporal-title" data-i18n="masajes-y-tratamientos-corporales">Masajes y tratamientos corporales</h3>
             <ul class="price-rows">
-              <li><span data-i18n="masaje-descontracturante-1-h">Masaje descontracturante <small>1 h</small></span><span>40 €</span></li>
-              <li><span data-i18n="masaje-reductor-con">Masaje reductor con electroestimulación <small>1 h</small></span><span>40 €</span></li>
-              <li><span data-i18n="masaje-reductor-con-presoterapia-1-h">Masaje reductor con presoterapia <small>1 h</small></span><span>40 €</span></li>
-              <li><span data-i18n="presoterapia-bono-5-1-150">Presoterapia <small class="tag-bono">Bono 5+1 · 150 €</small></span><span>30 €</span></li>
+            <li><span data-i18n="masaje-descontracturante-1-h">Masaje descontracturante <small>1 h</small></span><span>40 €</span></li>
+            <li><span data-i18n="masaje-reductor-con">Masaje reductor con electroestimulación <small>1 h</small></span><span>40 €</span></li>
+            <li><span data-i18n="masaje-reductor-con-presoterapia-1-h">Masaje reductor con presoterapia <small>1 h</small></span><span>40 €</span></li>
+            <li><span data-i18n="presoterapia-bono-5-1-150">Presoterapia <small class="tag-bono">Bono 5+1 · 150 €</small></span><span>30 €</span></li>
             </ul>
             <p class="note" data-i18n="bono-5-1-compra-5-sesiones-y-recibe-1">Bono 5+1: compra 5 sesiones y recibe 1 de regalo. <a href="#bonos">Ver los bonos</a></p>
             <p class="menu-tabs__cta"><a class="btn btn--primary" href="https://cal.com/natalyprestige/masajes-presoterapia" data-book="masajes" target="_blank" rel="noopener" data-i18n="reservar-masaje-o-corporal">Reservar masaje o corporal</a></p>
@@ -819,13 +852,13 @@
           <section class="menu-tabs__panel" id="carta-manicura" aria-labelledby="carta-manicura-title">
             <h3 class="menu-tabs__title" id="carta-manicura-title" data-i18n="manicura-y-pedicura">Manicura y pedicura</h3>
             <ul class="price-rows">
-              <li><span data-i18n="esmaltado-semipermanente">Esmaltado semipermanente</span><span>15 €</span></li>
-              <li><span data-i18n="manicura-completa">Manicura completa</span><span>20 €</span></li>
+            <li><span data-i18n="esmaltado-semipermanente">Esmaltado semipermanente</span><span>15 €</span></li>
+            <li><span data-i18n="manicura-completa">Manicura completa</span><span>20 €</span></li>
               <li><span><a href="/manicura-rusa" data-i18n="manicura-completa-con-cuticulas-y">Manicura completa con cutículas y semipermanente</a> <small data-i18n="tecnica-rusa-en-seco">Técnica rusa, en seco</small></span><span>30 €</span></li>
-              <li><span data-i18n="pedicura-estetica-profunda-retirada-de">Pedicura estética profunda <small>Retirada de durezas, callosidades superficiales y cuidado completo de uñas y cutículas</small></span><span>30 €</span></li>
-              <li><span data-i18n="pedicura-estetica-profunda-con">Pedicura estética profunda con esmaltado semipermanente</span><span>40 €</span></li>
-              <li><span data-i18n="pack-manos-y-pies">Pack manos y pies</span><span>45 €</span></li>
-              <li><span data-i18n="unas-de-gel-acrilicas-y-decoracion">Uñas de gel, acrílicas y decoración</span><span data-i18n="consultar">Consultar</span></li>
+            <li><span data-i18n="pedicura-estetica-profunda-retirada-de">Pedicura estética profunda <small>Retirada de durezas, callosidades superficiales y cuidado completo de uñas y cutículas</small></span><span>30 €</span></li>
+            <li><span data-i18n="pedicura-estetica-profunda-con">Pedicura estética profunda con esmaltado semipermanente</span><span>40 €</span></li>
+            <li><span data-i18n="pack-manos-y-pies">Pack manos y pies</span><span>45 €</span></li>
+            <li><span data-i18n="unas-de-gel-acrilicas-y-decoracion">Uñas de gel, acrílicas y decoración</span><span data-i18n="consultar">Consultar</span></li>
             </ul>
             <p class="note"><a href="/manicura-rusa" data-i18n="ver-como-es-la-manicura-rusa">Ver cómo es la manicura rusa</a></p>
             <p class="menu-tabs__cta"><a class="btn btn--primary" href="https://cal.com/natalyprestige/manicura-pedicura" data-book="manicura" target="_blank" rel="noopener" data-i18n="reservar-manicura-o-pedicura">Reservar manicura o pedicura</a></p>

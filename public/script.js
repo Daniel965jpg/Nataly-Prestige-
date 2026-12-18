@@ -687,9 +687,9 @@
 
   /* Tarjeta regalo: radios desde tarjetaRegalo.opciones, importe libre (mínimo de config), campo
      «Para» en vivo sobre la maqueta y enlace a WhatsApp con la opción, el importe y el nombre.
-     Escritorio con ratón: inclinación 3D (±8°) y brillo que sigue al puntero, solo con variables CSS.
-     Móvil o sin ratón: el brillo cruza una vez al entrar en pantalla y al cambiar de opción.
-     Movimiento reducido: ni inclinación ni brillo. */
+     El botón «Ver reverso / Ver anverso» gira la maqueta (rotateY en CSS); al cambiar de opción o de
+     nombre vuelve al anverso para ver el cambio. En reposo la tarjeta es plana (nítida): solo durante el
+     giro lleva .is-turning (3D). Los destellos dan dos pulsos al entrar en pantalla (.is-lit, una vez). */
   var giftForm = document.querySelector("[data-gift-form]");
   if (giftForm) initGift(giftForm);
 
@@ -704,15 +704,13 @@
     var waBtn = form.querySelector("[data-gift-wa]");
     var stage = document.querySelector("[data-gift-stage]");
     var card = stage && stage.querySelector("[data-gift-card]");
-    var shine = stage && stage.querySelector("[data-gift-shine]");
+    var turn = stage && stage.querySelector("[data-gift-turn]");
     var out = {
       concept: stage && stage.querySelector("[data-gift-concept]"),
       detail: stage && stage.querySelector("[data-gift-detail]"),
       name: stage && stage.querySelector("[data-gift-name]"),
       price: stage && stage.querySelector("[data-gift-price]")
     };
-    var noMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     var eur = function (n) { return fmt(t("js:eur", "{n} €"), { n: n }); };
     var minOf = function (o) { return Math.max(30, Number(o.minimo) || 30); };
 
@@ -821,57 +819,55 @@
     form.addEventListener("change", function (e) {
       if (e.target.name === "gift-opcion") {
         update();
-        sweep();
+        showSide(false);
         if (current().opcion && current().opcion.libre && !amount.value) amount.focus();
       }
     });
     amount.addEventListener("input", update);
-    toInput.addEventListener("input", update);
+    toInput.addEventListener("input", function () { update(); showSide(false); });
 
     labelOptions();
     update();
     langHooks.push(function () { labelOptions(); update(); });
 
-    /* ----- Brillo e inclinación ----- */
-    if (!card || !shine) return;
-
-    function sweep() {
-      if (!shine || noMotion.matches || stage.classList.contains("is-tilt")) return;
-      shine.classList.remove("is-sweep");
-      void shine.offsetWidth;                       // reinicia la animación CSS
-      shine.classList.add("is-sweep");
+    /* ----- Giro de la tarjeta y atmósfera ----- */
+    // Sin transición: fija el estado de partida (o vuelve a plano) y fuerza un reflow antes de seguir.
+    function instant(fn) {
+      card.classList.add("is-instant");
+      fn();
+      void card.offsetWidth;
+      card.classList.remove("is-instant");
     }
-    shine.addEventListener("animationend", function () { shine.classList.remove("is-sweep"); });
-
-    if ("IntersectionObserver" in window) {
-      var seen = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (!en.isIntersecting) return;
-          seen.disconnect();
-          setTimeout(sweep, 350);                     // tras la entrada .reveal
-        });
-      }, { threshold: 0.6 });
-      seen.observe(card);
+    function settle() {
+      if (card.classList.contains("is-turning")) instant(function () { card.classList.remove("is-turning"); });
+    }
+    var settleTimer;
+    function showSide(back) {
+      if (!card || !turn || card.classList.contains("is-back") === back) return;
+      if (!card.classList.contains("is-turning")) instant(function () { card.classList.add("is-turning"); });
+      card.classList.toggle("is-back", back);
+      turn.classList.toggle("is-back", back);
+      turn.querySelector("[data-gift-turn-front]").hidden = back;
+      turn.querySelector("[data-gift-turn-back]").hidden = !back;
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(settle, 1200);         // respaldo si no llega transitionend
+    }
+    if (card && turn) {
+      turn.hidden = false;
+      turn.addEventListener("click", function () { showSide(!card.classList.contains("is-back")); });
+      card.addEventListener("transitionend", function (e) {
+        if (e.target === card && e.propertyName === "transform") { clearTimeout(settleTimer); settle(); }
+      });
     }
 
-    var MAX = 8;
-    var reset = function () {
-      stage.classList.remove("is-tilt");
-      card.style.setProperty("--rx", "0deg");
-      card.style.setProperty("--ry", "0deg");
-      card.style.setProperty("--sx", "-110%");
-    };
-    stage.addEventListener("pointermove", function (e) {
-      if (e.pointerType !== "mouse" || !finePointer.matches || noMotion.matches) return;
-      var r = card.getBoundingClientRect();
-      var x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-      var y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
-      stage.classList.add("is-tilt");
-      card.style.setProperty("--ry", ((x - 0.5) * 2 * MAX).toFixed(2) + "deg");
-      card.style.setProperty("--rx", ((0.5 - y) * 2 * MAX).toFixed(2) + "deg");
-      card.style.setProperty("--sx", (-110 + x * 360).toFixed(1) + "%");
-    });
-    stage.addEventListener("pointerleave", reset);
+    if (stage && "IntersectionObserver" in window) {
+      var lit = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (en) { return en.isIntersecting; })) return;
+        lit.disconnect();
+        stage.classList.add("is-lit");
+      }, { threshold: 0.5 });
+      lit.observe(stage);
+    }
   }
 
   /* Selector ES · EN · RU: enlaces ?lang= (funcionan también al copiarlos), cambio en caliente con JS. */
