@@ -205,13 +205,9 @@
   /* Barra de progreso de lectura (2 px, dorado champán) */
   .scroll-progress {
     position: fixed; inset: 0 0 auto 0; z-index: 1100; height: 2px;
-    background: var(--gold); transform: scaleX(0); transform-origin: 0 50%;
-    pointer-events: none;
+    background: var(--gold); transform: scaleX(0); transform-origin: left center;
+    pointer-events: none; will-change: transform; contain: strict;
   }
-  @supports (animation-timeline: scroll()) {
-    .scroll-progress { animation: progress-grow linear both; animation-timeline: scroll(root block); }
-  }
-  @keyframes progress-grow { to { transform: scaleX(1); } }
 
   /* ----- Cabecera y navegación ----- */
   .site-header {
@@ -827,7 +823,11 @@
   .menu-tabs { border-top: 1px solid var(--gold); }
   .menu-tabs__bar { position: relative; }
   .menu-tabs__list {
-    display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+    display: flex; align-items: stretch; gap: 6px; scrollbar-width: none;
+    /* Solo eje X: con overflow-x: auto el eje Y pasaba a auto y el subrayado (bottom: -1px) dejaba
+       1 px de scroll vertical, así que la fila subía y bajaba al deslizar en diagonal. */
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
     margin-inline: calc(var(--gutter) * -1); padding: 14px var(--gutter) 0; scroll-padding-inline: var(--gutter);
     border-bottom: 1px solid var(--line);
   }
@@ -859,7 +859,7 @@
     transition: color .3s var(--ease);
   }
   .menu-tabs__list [role="tab"]::after {
-    content: ""; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 2px; background: var(--gold);
+    content: ""; position: absolute; left: 14px; right: 14px; bottom: 0; height: 2px; background: var(--gold);
     transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease);
   }
   .menu-tabs__list [role="tab"]:hover { color: var(--gold-ink); }
@@ -941,7 +941,8 @@
     position: relative; list-style: none;
     display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: var(--gap);
     margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 6px; scroll-padding-inline: var(--gutter);
-    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; touch-action: pan-x pan-y; scrollbar-width: none;
+    align-items: stretch;
   }
   .reviews__track::-webkit-scrollbar { display: none; }
   .reviews__track:focus-visible { outline-offset: -2px; border-radius: 0; }

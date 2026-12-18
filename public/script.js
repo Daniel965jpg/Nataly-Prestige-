@@ -662,28 +662,38 @@
   }
 
   /* ---------- 5. Barra de progreso de scroll (2 px) ----------
-     Con scroll-driven animations (CSS) no hace falta JS. Si el navegador no las soporta,
-     un listener pasivo actualiza solo transform; la altura se mide únicamente al redimensionar. */
+     Solo transform: scaleX (GPU). Un listener pasivo pide como mucho un cálculo por fotograma con
+     requestAnimationFrame; el recorrido se mide en ese momento (la altura cambia al abrir pestañas o
+     desplegables y la barra de direcciones móvil cambia innerHeight). El valor se limita a 0–1: el
+     rebote elástico de iOS da scrollY negativo o mayor que el máximo, y sin límite la barra se volteaba. */
   var progress = document.createElement("div");
   progress.className = "scroll-progress";
   progress.setAttribute("aria-hidden", "true");
   document.body.appendChild(progress);
 
-  var cssDriven = window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()");
-  if (!cssDriven) {
-    var scrollable = 1;
-    var measure = function () {
-      scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    };
-    var update = function () {
-      progress.style.transform = "scaleX(" + Math.min(1, window.scrollY / scrollable) + ")";
-    };
-    measure();
-    update();
-    window.addEventListener("resize", function () { measure(); update(); }, { passive: true });
-    window.addEventListener("load", function () { measure(); update(); });
-    window.addEventListener("scroll", update, { passive: true });
-  }
+  var progressTicking = false;
+  var lastRatio = -1;
+  var paintProgress = function () {
+    progressTicking = false;
+    var root = document.documentElement;
+    var maxScroll = root.scrollHeight - window.innerHeight;
+    var ratio = maxScroll > 0 ? (window.scrollY || root.scrollTop) / maxScroll : 0;
+    ratio = Math.min(1, Math.max(0, ratio));
+    if (Math.abs(ratio - lastRatio) < 0.0005) return;          // sin escrituras inútiles
+    lastRatio = ratio;
+    progress.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+  };
+  var requestProgress = function () {
+    if (progressTicking) return;
+    progressTicking = true;
+    window.requestAnimationFrame(paintProgress);
+  };
+  requestProgress();
+  window.addEventListener("scroll", requestProgress, { passive: true });
+  window.addEventListener("resize", requestProgress, { passive: true });
+  window.addEventListener("load", requestProgress);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", requestProgress, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(requestProgress).observe(document.body);
 
   /* Tarjeta regalo: radios desde tarjetaRegalo.opciones, importe libre (mínimo de config), campo
      «Para» en vivo sobre la maqueta y enlace a WhatsApp con la opción, el importe y el nombre.
