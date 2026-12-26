@@ -519,6 +519,29 @@
     applyMarquee();
   }
 
+  /* Reseñas junto al precio en las páginas de tratamiento: <aside data-proof="hifu"> muestra las 3 primeras
+     reseñas de resenas.lista con pagina: "hifu" (literales, en su idioma original). Sin ninguna, sigue oculto. */
+  $$("[data-proof]").forEach(function (box) {
+    var key = box.getAttribute("data-proof");
+    var list = box.querySelector(".proof__list");
+    var mine = reviews.filter(function (r) {
+      return r && r.pagina === key && r.texto && !/^\s*\[PEGAR/i.test(r.texto);
+    }).slice(0, 3);
+    if (!list || !mine.length) return;
+    mine.forEach(function (r) {
+      var li = el("li", "proof__item");
+      var q = el("blockquote", "", "«" + String(r.texto).trim() + "»");
+      q.setAttribute("lang", "es");
+      var who = el("p", "proof__who", String(r.nombre || "").trim());
+      who.appendChild(document.createTextNode(" "));
+      who.appendChild(el("span", "", "· Google"));
+      li.appendChild(q);
+      li.appendChild(who);
+      list.appendChild(li);
+    });
+    box.hidden = false;
+  });
+
   /* Carta por pestañas (patrón ARIA tabs). Sin JS se ven todas las categorías con su título.
      Flechas izquierda/derecha, Inicio y Fin mueven entre pestañas; #carta-xxx en la URL abre esa pestaña. */
   $$("[data-tabs]").forEach(function (box) {

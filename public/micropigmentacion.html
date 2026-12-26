@@ -189,13 +189,19 @@
             <span data-cfg="duraciones.micropigmentacion"></span>
           </p>
           <div class="btn-row" data-hero="6">
-            <a class="btn btn--primary" href="https://cal.com/natalyprestige/valoracion-gratuita" data-book="micro" target="_blank" rel="noopener" data-i18n="pedir-valoracion">
-              <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-calendar"></use></svg>Pedir valoración
+            <a class="btn btn--primary" href="https://wa.me/34640642555" data-wa="micro" target="_blank" rel="noopener" data-i18n="cuentame-que-quieres-hacerte">
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-whatsapp"></use></svg>Cuéntame qué quieres hacerte
             </a>
-            <a class="btn btn--wa" href="https://wa.me/34640642555" data-wa="micro" target="_blank" rel="noopener" data-i18n="preguntar-por-whatsapp">
-              <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-whatsapp"></use></svg>Preguntar por WhatsApp
+            <a class="btn btn--outline" href="https://cal.com/natalyprestige/valoracion-gratuita" data-book="micro" target="_blank" rel="noopener" data-i18n="valoracion-gratuita-20-min">
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-calendar"></use></svg>Valoración gratuita · 20 min
             </a>
           </div>
+          <!-- Reseñas reales de Google sobre este tratamiento, junto al precio. Se rellenan desde config.js
+               (resenas.lista con pagina: "micro", máximo 3). Sin ninguna, el bloque queda oculto. Aún no hay reseñas de micropigmentación: añádelas en config.js cuando lleguen. -->
+          <aside class="proof" data-proof="micro" aria-label="Opiniones de clientas en Google" data-i18n-aria="opiniones-de-clientas-en-google" hidden>
+            <p class="proof__head"><a class="u-line" href="https://www.google.com/maps/place/Nataly+Prestige+Bellvitge/@41.3478632,2.1060124,17z/data=!3m1!4b1!4m6!3m5!1s0x12a499f0b7741961:0xea7dd5280ddfe26!8m2!3d41.3478632!4d2.1085873" data-cfg-href="locales.bellvitge.maps" target="_blank" rel="noopener" data-i18n="4-9-95-resenas-en-google"><span data-cfg="confianza.notaGoogle">4,9</span> ★ · <span data-cfg="confianza.numResenas">95</span> reseñas en Google</a></p>
+            <ul class="proof__list" role="list"></ul>
+          </aside>
           <ul class="hero__meta" data-hero="6">
             <li>
               <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-pin"></use></svg>
@@ -286,30 +292,34 @@
       </div>
     </section>
 
-    <!-- ================= FOTOS Y REELS (DESACTIVADO) =================
-         Fotos propias y reels de @nataly.prestige grabados en el centro de Bellvitge.
-         1. Sube las fotos WebP a assets/img/tratamientos/ (p. ej. micropigmentacion-cabina-bellvitge.webp, 1200x1500)
-            y los reels MP4 a assets/video/ (p. ej. micropigmentacion-reel.mp4 con su póster micropigmentacion-reel.webp). Ver README.md.
-         2. Quita las marcas de comentario y cambia nombres de archivo y textos alternativos.
-         Fotos de resultados SOLO con consentimiento firmado de la clienta. Nunca fotos de stock.
-    <section class="section" aria-labelledby="media-title">
+    <!-- ================= GALERÍA DE TRABAJOS (preparada para 6–10 fotos) =================
+         Fotos PROPIAS de trabajos hechos en Bellvitge, SOLO con consentimiento firmado de la clienta. Nunca stock.
+         1. Exporta cada foto en WebP 1200×1500 (4:5), < 250 KB, y súbela a assets/img/resultados/
+            con el nombre micropigmentacion-01.webp … micropigmentacion-10.webp.
+         2. En cada <figure> de abajo quita las marcas de comentario de su <img> y ajusta el alt (zona tratada).
+         Mientras no haya ninguna foto, la sección entera queda oculta (CSS: .gallery sin img). Las casillas
+         sin foto tampoco se ven, así que puedes publicar 6 y añadir el resto más adelante. -->
+    <section class="section gallery gallery--works" aria-labelledby="galeria-title">
       <div class="container">
         <header class="section__head reveal">
-          <p class="eyebrow">En cabina</p>
-          <h2 id="media-title">Micropigmentación en Nataly Prestige</h2>
+          <p class="eyebrow" data-i18n="trabajos-reales">Trabajos reales</p>
+          <h2 id="galeria-title" data-i18n="micropigmentacion-hecha-en-bellvitge">Micropigmentación hecha en Bellvitge</h2>
         </header>
-        <div class="media-grid" data-stagger>
-          <figure class="zoom reveal">
-            <img src="./assets/img/tratamientos/micropigmentacion-cabina-bellvitge.webp" width="1200" height="1500" loading="lazy" decoding="async"
-                 alt="Micropigmentación en la cabina de Nataly Prestige Bellvitge, L'Hospitalet">
-          </figure>
-          <video class="reveal" src="./assets/video/micropigmentacion-reel.mp4" poster="./assets/video/micropigmentacion-reel.webp"
-                 width="1080" height="1920" controls muted playsinline preload="none"></video>
+        <div class="media-grid">
+          <figure class="zoom"><!-- <img class="media-photo" src="./assets/img/resultados/micropigmentacion-01.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Micropigmentación de [cejas / labios / eyeliner] realizada en Nataly Prestige Bellvitge, L'Hospitalet"> --></figure>
+          <figure class="zoom"><!-- <img class="media-photo" src="./assets/img/resultados/micropigmentacion-02.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Micropigmentación de [cejas / labios / eyeliner] realizada en Nataly Prestige Bellvitge, L'Hospitalet"> --></figure>
+          <figure class="zoom"><!-- <img class="media-photo" src="./assets/img/resultados/micropigmentacion-03.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Micropigmentación de [cejas / labios / eyeliner] realizada en Nataly Prestige Bellvitge, L'Hospitalet"> --></figure>
+          <figure class="zoom"><!-- <img class="media-photo" src="./assets/img/resultados/micropigmentacion-04.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Micropigmentación de [cejas / labios / eyeliner] realizada en Nataly Prestige Bellvitge, L'Hospitalet"> --></figure>
+          <figure class="zoom"><!-- <img class="media-photo" src="./assets/img/resultados/micropigmentacion-05.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Micropigmentación de [cejas / labios / eyeliner] realizada en Nataly Prestige Bellvitge, L'Hospitalet"> --></figure>
+          <figure class="zoom"><!-- <img class="media-photo" src="./assets/img/resultados/micropigmentacion-06.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Micropigmentación de [cejas / labios / eyeliner] realizada en Nataly Prestige Bellvitge, L'Hospitalet"> --></figure>
+          <figure class="zoom"><!-- <img class="media-photo" src="./assets/img/resultados/micropigmentacion-07.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Micropigmentación de [cejas / labios / eyeliner] realizada en Nataly Prestige Bellvitge, L'Hospitalet"> --></figure>
+          <figure class="zoom"><!-- <img class="media-photo" src="./assets/img/resultados/micropigmentacion-08.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Micropigmentación de [cejas / labios / eyeliner] realizada en Nataly Prestige Bellvitge, L'Hospitalet"> --></figure>
+          <figure class="zoom"><!-- <img class="media-photo" src="./assets/img/resultados/micropigmentacion-09.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Micropigmentación de [cejas / labios / eyeliner] realizada en Nataly Prestige Bellvitge, L'Hospitalet"> --></figure>
+          <figure class="zoom"><!-- <img class="media-photo" src="./assets/img/resultados/micropigmentacion-10.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Micropigmentación de [cejas / labios / eyeliner] realizada en Nataly Prestige Bellvitge, L'Hospitalet"> --></figure>
         </div>
-        <a class="row__link u-line mt-m" href="https://www.instagram.com/nataly.prestige/" target="_blank" rel="noopener">Más en Instagram @nataly.prestige</a>
+        <a class="row__link u-line mt-m" href="https://www.instagram.com/nataly.prestige/" data-cfg-href="redes.instagram" target="_blank" rel="noopener" data-i18n="mas-en-instagram-nataly-prestige">Más en Instagram @nataly.prestige</a>
       </div>
     </section>
-    ================= FIN FOTOS Y REELS ================= -->
 
     <!-- ================= ANTES Y DESPUÉS ================= -->
     <section class="section" aria-labelledby="cuidados-title">
@@ -378,11 +388,11 @@
         <h2 id="cta-title" class="reveal" data-i18n="reserva-en-bellvitge">Reserva en Bellvitge</h2>
         <p class="lead mt-s reveal" data-i18n="carrer-de-l-ermita-de-bellvitge-27-a">Carrer de l'Ermita de Bellvitge, 27, a un paso del metro L1. Escríbenos y te buscamos hueco.</p>
         <div class="btn-row mt-m reveal">
-          <a class="btn btn--primary" href="https://cal.com/natalyprestige/valoracion-gratuita" data-book="micro" target="_blank" rel="noopener" data-i18n="pedir-valoracion">
-            <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-calendar"></use></svg>Pedir valoración
+          <a class="btn btn--primary" href="https://wa.me/34640642555" data-wa="micro" target="_blank" rel="noopener" data-i18n="cuentame-que-quieres-hacerte">
+            <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-whatsapp"></use></svg>Cuéntame qué quieres hacerte
           </a>
-          <a class="btn btn--wa" href="https://wa.me/34640642555" data-wa="micro" target="_blank" rel="noopener" data-i18n="escribenos-por-whatsapp">
-            <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-whatsapp"></use></svg>Escríbenos por WhatsApp
+          <a class="btn btn--outline" href="https://cal.com/natalyprestige/valoracion-gratuita" data-book="micro" target="_blank" rel="noopener" data-i18n="valoracion-gratuita-20-min">
+            <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-calendar"></use></svg>Valoración gratuita · 20 min
           </a>
         </div>
         <span class="draw related__line" aria-hidden="true"></span>

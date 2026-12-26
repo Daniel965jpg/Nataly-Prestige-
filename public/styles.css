@@ -1161,6 +1161,59 @@
   .hero__includes { max-width: 46ch; margin-top: 14px; font-size: .9rem; color: var(--muted); }
   .hero__includes strong { color: var(--gold-ink); }
   .hero__duration { margin-top: 14px; }
+  /* Móvil: en las páginas de tratamiento el texto, el precio y los botones se ven al instante
+     (sin entrada escalonada). Solo el marco de la foto conserva un fundido suave. */
+  @media (max-width: 899.98px) {
+    .js .hero--service [data-hero] { opacity: 1; transform: none; animation: none; }
+    .js .hero--service .hero__frame[data-hero] { opacity: 0; animation: hero-in .6s var(--ease) .1s forwards; }
+    /* Cabecera más compacta para que precio y botón principal entren en el primer pantallazo. */
+    .hero--service { padding-top: calc(var(--header-h) + 16px); }
+    .hero--service .crumbs { margin-bottom: 14px; }
+    .hero--service .hero__rule { margin-block: 18px; }
+    .hero--service .hero__prices { margin-top: 20px; gap: 6px; }
+    .hero--service .hero__prices div { padding-bottom: 6px; }
+    .hero--service .hero__prices dd { font-size: 1.75rem; }
+    .hero--service .btn-row { margin-top: 22px; }
+  }
+  .prices__time { white-space: nowrap; }
+  /* Enlace directo para quien ya sabe qué quiere (bajo los botones principales). */
+  .hero__direct { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; margin-top: 14px; font-size: .86rem; line-height: 1.6; color: var(--muted); }
+  .hero__direct > span[aria-hidden] { display: none; }
+  .hero__direct a { display: inline-block; padding-block: 8px; color: var(--gold-ink); font-weight: 500; white-space: nowrap; }
+  .center .hero__direct { justify-content: center; }
+  .hero--service .hero__includes { margin-top: 18px; }
+  /* Móvil: botones principales a todo el ancho, en una sola línea cada uno. */
+  @media (max-width: 559.98px) {
+    .hero--service .btn-row .btn { width: 100%; padding-inline: 16px; letter-spacing: .08em; }
+  }
+
+  /* Reseñas de Google junto al precio: fila deslizable en móvil (asoma la siguiente), apiladas en escritorio. */
+  .proof { margin-top: 26px; max-width: 560px; }
+  .proof__head { font-size: .86rem; font-weight: 500; color: var(--ink); }
+  .proof__head a { color: inherit; padding-block: 4px; display: inline-block; }
+  .proof__head span:first-child { font-family: var(--serif); font-size: 1.15rem; }
+  .proof__list {
+    list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: 12px; margin-top: 10px;
+    margin-inline: calc(var(--gutter) * -1); padding: 2px var(--gutter) 4px; scroll-padding-inline: var(--gutter);
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y;
+    scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .proof__list::-webkit-scrollbar { display: none; }
+  .proof__item {
+    scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px;
+    padding: 16px 18px; background: var(--ivory); border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .proof__item blockquote {
+    flex: 1; font-family: var(--serif); font-style: italic; font-size: .98rem; line-height: 1.55; color: var(--ink);
+    white-space: pre-line; overflow-wrap: anywhere;
+  }
+  .proof__who { font-size: .76rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-ink); }
+  .proof__who span { font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
+  @media (min-width: 900px) {
+    .proof__list { grid-auto-flow: row; grid-auto-columns: auto; margin-inline: 0; padding-inline: 0; overflow: visible; }
+    .proof__item { padding: 14px 18px; }
+    .proof__item blockquote { font-size: .94rem; }
+  }
   .split__sub { margin-top: 36px; font-size: 1.35rem; }
   .split__sub + .checks, .split__sub + .price-rows { margin-top: 12px; }
 
@@ -1208,6 +1261,10 @@
   /* Galería del local: fotos horizontales 4:3; un hueco sin foto no deja columna vacía. */
   .gallery .media-grid img { aspect-ratio: 4 / 3; }
   .media-grid figure:not(:has(img)) { display: none; }
+  /* Galería de trabajos (micropigmentación): retratos 4:5, 2 columnas en móvil, hasta 5 en escritorio. */
+  .gallery--works .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .gallery--works .media-grid img { aspect-ratio: 4 / 5; }
+  @media (min-width: 760px) { .gallery--works .media-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; } }
 
   /* Textos legales */
   .prose { max-width: 760px; }

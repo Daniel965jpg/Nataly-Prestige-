@@ -144,21 +144,23 @@
           <span class="hero__rule" data-hero="3" aria-hidden="true"></span>
           <p class="hero__lead" data-hero="4" data-i18n="la-limpieza-de-siempre-sin-prisas">La limpieza de siempre, sin prisas: preparación, exfoliación, espátula ultrasónica, extracción poro a poro, alta frecuencia, ampolla con radiofrecuencia, mascarilla y fototerapia. Ocho pasos, siempre en el mismo orden.</p>
           <dl class="prices hero__prices" data-hero="5">
-            <div><dt data-i18n="sesion-completa">sesión completa</dt><dd>60 €</dd></div>
+            <div><dt><span data-i18n="sesion-completa">sesión completa</span><span class="prices__time" data-cfg-wrap> · <span data-cfg="duraciones.limpieza">60 min</span></span></dt><dd>60 €</dd></div>
             <div><dt data-i18n="primera-visita-10-no-acumulable">primera visita (10 %, no acumulable)</dt><dd>54 €</dd></div>
           </dl>
-          <p class="treatment__meta hero__duration" data-cfg-wrap>
-            <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-clock"></use></svg>
-            <span data-cfg="duraciones.limpieza"></span>
-          </p>
           <div class="btn-row" data-hero="6">
-            <a class="btn btn--primary" href="https://cal.com/natalyprestige/limpieza-facial-profunda-8-pasos-60" data-book="limpieza" target="_blank" rel="noopener" data-i18n="reservar-limpieza">
-              <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-calendar"></use></svg>Reservar limpieza
+            <a class="btn btn--primary" href="https://cal.com/natalyprestige/limpieza-facial-profunda-8-pasos-60" data-book="limpieza" target="_blank" rel="noopener" data-i18n="reservar-limpieza-54">
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-calendar"></use></svg>Reservar · 54 € primera visita
             </a>
             <a class="btn btn--wa" href="https://wa.me/34640642555" data-wa="limpieza" target="_blank" rel="noopener" data-i18n="preguntar-por-whatsapp">
               <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-whatsapp"></use></svg>Preguntar por WhatsApp
             </a>
           </div>
+          <!-- Reseñas reales de Google sobre este tratamiento, junto al precio. Se rellenan desde config.js
+               (resenas.lista con pagina: "limpieza", máximo 3). Sin ninguna, el bloque queda oculto. -->
+          <aside class="proof" data-proof="limpieza" aria-label="Opiniones de clientas en Google" data-i18n-aria="opiniones-de-clientas-en-google" hidden>
+            <p class="proof__head"><a class="u-line" href="https://www.google.com/maps/place/Nataly+Prestige+Bellvitge/@41.3478632,2.1060124,17z/data=!3m1!4b1!4m6!3m5!1s0x12a499f0b7741961:0xea7dd5280ddfe26!8m2!3d41.3478632!4d2.1085873" data-cfg-href="locales.bellvitge.maps" target="_blank" rel="noopener" data-i18n="4-9-95-resenas-en-google"><span data-cfg="confianza.notaGoogle">4,9</span> ★ · <span data-cfg="confianza.numResenas">95</span> reseñas en Google</a></p>
+            <ul class="proof__list" role="list"></ul>
+          </aside>
           <ul class="hero__meta" data-hero="6">
             <li>
               <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-pin"></use></svg>
@@ -349,8 +351,8 @@
         <h2 id="cta-title" class="reveal" data-i18n="reserva-en-bellvitge">Reserva en Bellvitge</h2>
         <p class="lead mt-s reveal" data-i18n="carrer-de-l-ermita-de-bellvitge-27-a">Carrer de l'Ermita de Bellvitge, 27, a un paso del metro L1. Escríbenos y te buscamos hueco.</p>
         <div class="btn-row mt-m reveal">
-          <a class="btn btn--primary" href="https://cal.com/natalyprestige/limpieza-facial-profunda-8-pasos-60" data-book="limpieza" target="_blank" rel="noopener" data-i18n="reservar-limpieza">
-            <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-calendar"></use></svg>Reservar limpieza
+          <a class="btn btn--primary" href="https://cal.com/natalyprestige/limpieza-facial-profunda-8-pasos-60" data-book="limpieza" target="_blank" rel="noopener" data-i18n="reservar-limpieza-54">
+            <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-calendar"></use></svg>Reservar · 54 € primera visita
           </a>
           <a class="btn btn--wa" href="https://wa.me/34640642555" data-wa="limpieza" target="_blank" rel="noopener" data-i18n="escribenos-por-whatsapp">
             <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-whatsapp"></use></svg>Escríbenos por WhatsApp
